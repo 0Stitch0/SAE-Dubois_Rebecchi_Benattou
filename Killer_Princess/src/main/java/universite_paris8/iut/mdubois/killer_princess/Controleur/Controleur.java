@@ -20,9 +20,9 @@ import java.util.ResourceBundle;
 public class Controleur implements Initializable {
 
     @FXML
-    private Pane gamePane; // Conteneur pour afficher les ennemis et tours
+    private Pane gamePane;
     @FXML
-    private Text goldDisplay; // Texte FXML pour l'or
+    private Text goldDisplay;
     @FXML
     private Text waveDisplay;
     private int temps;
@@ -77,86 +77,3 @@ public class Controleur implements Initializable {
         gameLoop.getKeyFrames().add(kf);
     }
 }
-    /*private void initAnimation() {
-        gameLoop = new Timeline();
-        gameLoop.setCycleCount(Timeline.INDEFINITE);
-
-        KeyFrame kf = new KeyFrame(
-                Duration.seconds(0.017), // Environ 60 FPS
-                (ev -> {
-                    if (!isPaused) {
-                        updateGame();
-                    }
-                })
-        );
-        gameLoop.getKeyFrames().add(kf);
-    }
-
-    private void updateGame() {
-        // 1. Apparition des ennemis (Logique simplifiée pour l'exemple)
-        if (Math.random() < 0.01 && currentWave <= 5) {
-            spawnEnemy();
-        }
-
-        // 2. Mise à jour des ennemis (Déplacement vers la gauche)
-        Iterator<Enemy> enemyIter = enemies.iterator();
-        while (enemyIter.hasNext()) {
-            Enemy e = enemyIter.next();
-            e.move();
-
-            // Condition de DÉFAITE : Ennemi entre dans la tour (bord gauche)
-            if (e.getX() < 50) {
-                gameOver();
-            }
-
-            // Si l'ennemi meurt (PV <= 0)
-            if (e.getHp() <= 0) {
-                gold += e.getReward();
-                enemiesKilled++;
-                gamePane.getChildren().remove(e.getView()); // Retire l'image du jeu
-                enemyIter.remove();
-                updateHUD();
-            }
-        }
-
-        // 3. Mise à jour des défenses (Attaque)
-        for (Defense d : defenses) {
-            d.attack(enemies);
-        }
-
-        // 4. Condition de VICTOIRE
-        if (currentWave > 5 && enemies.isEmpty()) {
-            victory();
-        }
-    }
-
-    // --- MÉTHODES UTILITAIRES ---
-
-    private void spawnEnemy() {
-        // Ici on pourrait instancier Rat, Chevalier, Shrek selon la vague
-        Enemy newEnemy = new Enemy("Rat", 15, 2, 15);
-        enemies.add(newEnemy);
-        gamePane.getChildren().add(newEnemy.getView());
-    }
-
-    private void updateHUD() {
-        goldDisplay.setText("Or : " + gold);
-        waveDisplay.setText("Vague : " + currentWave);
-    }
-
-    @FXML
-    private void handlePause() {
-        isPaused = !isPaused;
-        System.out.println(isPaused ? "Jeu en Pause" : "Reprise du jeu");
-    }
-
-    private void gameOver() {
-        gameLoop.stop();
-        System.out.println("GAME OVER");
-    }
-
-    private void victory() {
-        gameLoop.stop();
-        System.out.println("VICTOIRE !");
-    }*/
-
