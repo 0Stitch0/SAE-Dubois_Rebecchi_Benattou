@@ -9,7 +9,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
-import universite_paris8.iut.mdubois.killer_princess.Modele.Personnage;
 import universite_paris8.iut.mdubois.killer_princess.Controleur.*;
 
 import java.net.URL;
@@ -31,14 +30,11 @@ public class Controleur implements Initializable {
     private int enemiesKilled = 0;
     private int currentWave = 1;
     private boolean isPaused = false;
-    private Personnage p1;
     private Circle c1;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        p1 = new Personnage(1,2);
         c1 = new Circle();
-        gamePane.getChildren().add(c1);
         initAnimation();
         gameLoop.play();
     }
@@ -65,11 +61,8 @@ public class Controleur implements Initializable {
                         gameLoop.stop();
                     } else if (temps % 5 == 0) {
                         System.out.println("un tour");
-                        p1.setX(p1.getX() + 10);
-                        p1.setY(p1.getY() + 10);
-                        c1.setTranslateX(p1.getX());
-                        c1.setTranslateY(p1.getY());
-                        System.out.println("Position P1 : " + p1.getX());
+                        c1.setTranslateX(c1.getLayoutX()+5);
+                        c1.setTranslateY(c1.getLayoutY()+5);
                     }
                     temps++;
                 })
