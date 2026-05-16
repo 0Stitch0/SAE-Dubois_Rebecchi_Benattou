@@ -1,4 +1,4 @@
-package universite_paris8.iut.mdubois.killer_princess;
+package universite_paris8.iut.lrebecchi.killer_princess;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -7,13 +7,13 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class Launcher extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/universite_paris8/iut/mdubois/killer_princess/vue.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Launcher.class.getResource("/universite_paris8/iut/lrebecchi/killer_princess/Vue/vue.fxml"));
 
-        Scene scene = new Scene(fxmlLoader.load());
+        Scene scene = new Scene(fxmlLoader.load(),1920,1080);
 
         stage.setTitle("Killer Princess - Tower Defense");
         stage.setScene(scene);
