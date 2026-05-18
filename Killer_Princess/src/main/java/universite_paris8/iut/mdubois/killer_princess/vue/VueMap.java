@@ -1,20 +1,38 @@
 package universite_paris8.iut.mdubois.killer_princess.vue;
 
 
+import javafx.fxml.FXML;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.TilePane;
 import universite_paris8.iut.mdubois.killer_princess.modele.Map;
-
 import java.net.URL;
 import java.util.HashMap;
 
 public class VueMap {
     private HashMap<Integer, Image> tileImage;
     private Map map;
+    @FXML
+    private TilePane tileMap;
+    private ImageView[][] imageViewsTiles;;
 
     public VueMap(TilePane panneauTuile, Map map){
         tileImage = new HashMap<>();
         this.map = map;
+        tileMap = panneauTuile;
+        this.tileMap.setPrefTileWidth(32);
+        this.tileMap.setPrefTileHeight(32);
+        this.tileMap.setPrefColumns(map.getColonne()); // ← ajoute ici
+        this.imageViewsTiles = new ImageView[map.getLigne()][map.getColonne()];
+        initialaseTuile();
+        affichage();
+    }
+
+    public void ajoutTuile(int id, String chemin){
+        Image image = creerImage(chemin);
+        if(image != null){
+            tileImage.put(id, image);
+        }
     }
 
     public Image creerImage(String chemin){
@@ -26,16 +44,30 @@ public class VueMap {
         return new Image(urlIm.toString());
     }
 
-    public void ajoutTuile(int id, String chemin){
-        Image image = creerImage(chemin);
-        if(image != null){
-            tileImage.put(id, image);
+    public void initialaseTuile(){
+        ajoutTuile(1,"/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
+        ajoutTuile(2,"/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        ajoutTuile(3,"/universite_paris8/iut/mdubois/killer_princess/Tile/herbes.png");
+    }
+
+    public void affichage(){
+        tileMap.getChildren().clear();
+        for (int i = 0; i < map.getLigne(); i++) {
+            for (int j = 0; j < map.getColonne(); j++) {
+                int tileId = map.getCase(i, j);
+                Image image = tileImage.get(tileId);
+                if (image != null) {
+                    ImageView imageView = new ImageView(image);
+                    imageView.setFitHeight(32);
+                    imageView.setFitWidth(32);
+                    imageViewsTiles[i][j] = imageView;
+                    tileMap.getChildren().add(imageView);
+                } else {
+                    System.out.println("ID de tile inconnu: " + tileId + " à la position [" + i + ", " + j + "]");
+                }
+            }
         }
     }
 
-    public void initialaseTile(){
-        ajoutTuile(1,"/Tile/fer.png");
-        ajoutTuile(1,"/Tile/chemin.png");
-        ajoutTuile(3,"/Tile/herbe.png");
-    }
+
 }

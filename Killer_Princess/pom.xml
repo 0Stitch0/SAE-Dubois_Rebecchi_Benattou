@@ -71,7 +71,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                universite_paris8.iut.mdubois.killer_princess/universite_paris8.iut.mdubois.killer_princess.HelloApplication
+                                universite_paris8.iut.mdubois.killer_princess/universite_paris8.iut.mdubois.killer_princess.Lanceur
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

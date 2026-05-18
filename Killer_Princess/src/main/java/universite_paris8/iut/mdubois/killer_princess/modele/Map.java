@@ -29,7 +29,7 @@ public class Map {
             {1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
             {1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
             {1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
-            {1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
+            {1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3}
     };
 
     public int[][] getMap() {
@@ -39,5 +39,43 @@ public class Map {
     public int getTailleTuile(){
         return tailleTuile;
     }
+
+    public int getCase(int x, int y){
+        if (x >= 0 && x < map.length && y >= 0 && y < map[0].length){
+            return map[x][y];
+        }
+        return 0;
+    }
+
+    public  int getColonne(){
+        return map[0].length;
+    }
+
+    public int getLigne(){
+        return map.length;
+    }
+
+    public int getLigneId(int id){
+        for(int i = 0; i < map.length; i++){
+            for(int j = 0; j < map[0].length ;j++){
+                if (map[i][j] == id) {
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
+    public int getColId(int id){
+        for(int i = 0; i < map.length; i++){
+            for(int j = 0; j < map[0].length ;j++){
+                if (map[i][j] == id) {
+                    return j;
+                }
+            }
+        }
+        return -1;
+    }
+
 
 }
