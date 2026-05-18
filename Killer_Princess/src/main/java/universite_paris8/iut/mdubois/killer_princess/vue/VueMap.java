@@ -13,16 +13,16 @@ public class VueMap {
     private HashMap<Integer, Image> tileImage;
     private Map map;
     @FXML
-    private TilePane tileMap;
+    private TilePane panneauTuile;
     private ImageView[][] imageViewsTiles;;
 
     public VueMap(TilePane panneauTuile, Map map){
         tileImage = new HashMap<>();
         this.map = map;
-        tileMap = panneauTuile;
-        this.tileMap.setPrefTileWidth(32);
-        this.tileMap.setPrefTileHeight(32);
-        this.tileMap.setPrefColumns(map.getColonne()); // ← ajoute ici
+        this.panneauTuile = panneauTuile;
+        this.panneauTuile.setPrefTileWidth(32);
+        this.panneauTuile.setPrefTileHeight(32);
+        this.panneauTuile.setPrefColumns(map.getColonne()); // ← ajoute ici
         this.imageViewsTiles = new ImageView[map.getLigne()][map.getColonne()];
         initialaseTuile();
         affichage();
@@ -51,7 +51,7 @@ public class VueMap {
     }
 
     public void affichage(){
-        tileMap.getChildren().clear();
+        panneauTuile.getChildren().clear();
         for (int i = 0; i < map.getLigne(); i++) {
             for (int j = 0; j < map.getColonne(); j++) {
                 int tileId = map.getCase(i, j);
@@ -61,13 +61,11 @@ public class VueMap {
                     imageView.setFitHeight(32);
                     imageView.setFitWidth(32);
                     imageViewsTiles[i][j] = imageView;
-                    tileMap.getChildren().add(imageView);
+                    panneauTuile.getChildren().add(imageView);
                 } else {
                     System.out.println("ID de tile inconnu: " + tileId + " à la position [" + i + ", " + j + "]");
                 }
             }
         }
     }
-
-
 }

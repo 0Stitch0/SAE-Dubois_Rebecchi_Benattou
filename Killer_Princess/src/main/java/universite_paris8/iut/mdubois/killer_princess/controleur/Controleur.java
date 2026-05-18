@@ -13,13 +13,13 @@ import java.util.ResourceBundle;
 public class Controleur implements Initializable {
 
     @FXML
-    private TilePane tileMap;
+    private TilePane panneauTuile;
     private Map map;
     private VueMap vueMap;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         map = new Map();
-        vueMap = new VueMap(tileMap, map);
+        vueMap = new VueMap(panneauTuile, map);
     }
 }
