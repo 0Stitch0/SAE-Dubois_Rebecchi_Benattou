@@ -54,12 +54,11 @@ public class Controleur implements Initializable {
                 // c'est un eventHandler d'ou le lambda
                 (ev -> {
                     if (temps % 5 == 0) {
-                        System.out.println("un tour");
+                       // System.out.println("un tour");
                         ennemie.setLayoutX(ennemie.getLayoutX() - 5);
                     }
                     temps++;
                 })
-
         );
         gameLoop.getKeyFrames().add(kf);
     }
