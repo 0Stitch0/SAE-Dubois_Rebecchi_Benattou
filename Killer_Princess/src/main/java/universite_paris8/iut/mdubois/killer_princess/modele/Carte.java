@@ -1,14 +1,21 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
-public class Map {
+import javafx.geometry.Rectangle2D;
+
+import java.util.ArrayList;
+
+public class Carte {
 
     private int tailleTuile, id;
+    private Rectangle2D hitBoxRect;
+    private ArrayList<Rectangle2D> listHitBox;
+    private ArrayList<Rectangle2D> listPiegeHitBox;
 
-    public Map(){
+    public Carte(){
         tailleTuile= 32;
     }
 
-    private static int[][] map={
+    private static int[][] carte ={
             {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
             {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
             {10, 10, 10, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
@@ -33,7 +40,7 @@ public class Map {
     };
 
     public int[][] getMap() {
-        return map;
+        return carte;
     }
 
     public int getTailleTuile(){
@@ -41,24 +48,24 @@ public class Map {
     }
 
     public int getCase(int x, int y){
-        if (x >= 0 && x < map.length && y >= 0 && y < map[0].length){
-            return map[x][y];
+        if (x >= 0 && x < carte.length && y >= 0 && y < carte[0].length){
+            return carte[x][y];
         }
         return 0;
     }
 
     public  int getColonne(){
-        return map[0].length;
+        return carte[0].length;
     }
 
     public int getLigne(){
-        return map.length;
+        return carte.length;
     }
 
     public int getLigneId(int id){
-        for(int i = 0; i < map.length; i++){
-            for(int j = 0; j < map[0].length ;j++){
-                if (map[i][j] == id) {
+        for(int i = 0; i < carte.length; i++){
+            for(int j = 0; j < carte[0].length ; j++){
+                if (carte[i][j] == id) {
                     return i;
                 }
             }
@@ -67,13 +74,31 @@ public class Map {
     }
 
     public int getColId(int id){
-        for(int i = 0; i < map.length; i++){
-            for(int j = 0; j < map[0].length ;j++){
-                if (map[i][j] == id) {
+        for(int i = 0; i < carte.length; i++){
+            for(int j = 0; j < carte[0].length ; j++){
+                if (carte[i][j] == id) {
                     return j;
                 }
             }
         }
         return -1;
+    }
+
+    //hitbox des tile entre >=20 et <=29, des "boites" pour les collisions
+    public void creeHitbox(){
+
+        for(int i=0; i<carte.length; i++){
+            for(int j=0; j< carte[i].length; i++){
+                int x= i*tailleTuile;
+                int y= j*tailleTuile;
+                hitBoxRect = new Rectangle2D(x, y, tailleTuile, tailleTuile);
+                if(carte[i][j]>19 && carte[i][j]<30){
+                    listHitBox.add(hitBoxRect);
+                }
+                else if(carte[i][j]>9 && carte[i][j]<20){
+                    listPiegeHitBox.add(hitBoxRect);
+                }
+            }
+        }
     }
 }

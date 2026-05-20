@@ -5,25 +5,25 @@ import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.TilePane;
-import universite_paris8.iut.mdubois.killer_princess.modele.Map;
+import universite_paris8.iut.mdubois.killer_princess.modele.Carte;
 import java.net.URL;
 import java.util.HashMap;
 
-public class VueMap {
+public class VueCarte {
     private HashMap<Integer, Image> tileImage;
-    private Map map;
+    private Carte carte;
     @FXML
     private TilePane panneauTuile;
     private ImageView[][] imageViewsTiles;;
 
-    public VueMap(TilePane panneauTuile, Map map){
+    public VueCarte(TilePane panneauTuile, Carte carte){
         tileImage = new HashMap<>();
-        this.map = map;
+        this.carte = carte;
         this.panneauTuile = panneauTuile;
         this.panneauTuile.setPrefTileWidth(32);
         this.panneauTuile.setPrefTileHeight(32);
-        this.panneauTuile.setPrefColumns(map.getColonne()); // ← ajoute ici
-        this.imageViewsTiles = new ImageView[map.getLigne()][map.getColonne()];
+        this.panneauTuile.setPrefColumns(carte.getColonne()); // ← ajoute ici
+        this.imageViewsTiles = new ImageView[carte.getLigne()][carte.getColonne()];
         initialaseTuile();
         affichage();
     }
@@ -34,7 +34,7 @@ public class VueMap {
             tileImage.put(id, image);
         }
     }
-
+    //sencé recup le chemin
     public Image creerImage(String chemin){
         URL urlIm= getClass().getResource(chemin);
         if(urlIm == null){
@@ -43,22 +43,25 @@ public class VueMap {
         }
         return new Image(urlIm.toString());
     }
+
     //tile qui sont entre 10 et 19 compris = sol (10=fer, 11=sable, 12=herbe, ...)
-    //tile entre 20 et 29 compris = obstacle (20=arbe, 21=buisson, ...)
+    //tile entre 20 et 29 compris = obstacle (20=arbe, 21=buisson, 22=eau?...)
     //tile entre 30 et 39 compris = piege (30= trappe, 31=magma, ...)
 
+    //va chercher les image dans ressources
     public void initialaseTuile(){
         ajoutTuile(10,"/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
         ajoutTuile(11,"/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
         ajoutTuile(12,"/universite_paris8/iut/mdubois/killer_princess/Tile/herbes.png");
-        ajoutTuile(20,"/universite_paris8/iut/mdubois/killer_princess/Obstacle/arbre.png");
+        ajoutTuile(20, "/universite_paris8/iut/mdubois/killer_princess/Obstacle/arbreTest.png");
     }
 
+    //remplace l'id par l'image dans Carte pour sont affichage
     public void affichage(){
         panneauTuile.getChildren().clear();
-        for (int i = 0; i < map.getLigne(); i++) {
-            for (int j = 0; j < map.getColonne(); j++) {
-                int tileId = map.getCase(i, j);
+        for (int i = 0; i < carte.getLigne(); i++) {
+            for (int j = 0; j < carte.getColonne(); j++) {
+                int tileId = carte.getCase(i, j);
                 Image image = tileImage.get(tileId);
                 if (image != null) {
                     ImageView imageView = new ImageView(image);
@@ -72,4 +75,5 @@ public class VueMap {
             }
         }
     }
+
 }
