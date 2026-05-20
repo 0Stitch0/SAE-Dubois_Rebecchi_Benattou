@@ -8,10 +8,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.TilePane;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
-import universite_paris8.iut.mdubois.killer_princess.modele.Map;
-import universite_paris8.iut.mdubois.killer_princess.vue.VueMap;
+import universite_paris8.iut.mdubois.killer_princess.modele.Carte;
+import universite_paris8.iut.mdubois.killer_princess.vue.VueCarte;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -19,8 +18,8 @@ public class Controleur implements Initializable {
 
     @FXML
     private TilePane panneauTuile;
-    private Map map;
-    private VueMap vueMap;
+    private Carte map;
+    private VueCarte vueMap;
     @FXML
     private Text goldDisplay;
     @FXML
@@ -36,8 +35,8 @@ public class Controleur implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        map = new Map();
-        vueMap = new VueMap(panneauTuile, map);
+        map = new Carte();
+        vueMap = new VueCarte(panneauTuile, map);
         initAnimation();
         gameLoop.play();
     }

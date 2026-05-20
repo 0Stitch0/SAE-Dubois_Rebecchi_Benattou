@@ -25,7 +25,7 @@
     </top>
 
     <center>
-        <StackPane>
+        <StackPane><!-- le 1ere  -->
             <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
 
                 <!-- ajout image ennemie-->
