@@ -43,11 +43,15 @@ public class VueMap {
         }
         return new Image(urlIm.toString());
     }
+    //tile qui sont entre 10 et 19 compris = sol (10=fer, 11=sable, 12=herbe, ...)
+    //tile entre 20 et 29 compris = obstacle (20=arbe, 21=buisson, ...)
+    //tile entre 30 et 39 compris = piege (30= trappe, 31=magma, ...)
 
     public void initialaseTuile(){
-        ajoutTuile(1,"/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
-        ajoutTuile(2,"/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
-        ajoutTuile(3,"/universite_paris8/iut/mdubois/killer_princess/Tile/herbes.png");
+        ajoutTuile(10,"/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
+        ajoutTuile(11,"/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        ajoutTuile(12,"/universite_paris8/iut/mdubois/killer_princess/Tile/herbes.png");
+        ajoutTuile(20,"/universite_paris8/iut/mdubois/killer_princess/Obstacle/arbre.png");
     }
 
     public void affichage(){
