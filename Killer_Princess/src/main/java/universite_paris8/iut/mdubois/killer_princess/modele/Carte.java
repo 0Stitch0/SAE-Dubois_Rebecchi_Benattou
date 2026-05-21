@@ -1,7 +1,6 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import javafx.geometry.Rectangle2D;
-
 import java.util.ArrayList;
 
 public class Carte {
@@ -13,6 +12,9 @@ public class Carte {
 
     public Carte(){
         tailleTuile= 32;
+        listHitBox = new ArrayList<>();
+        listPiegeHitBox = new ArrayList<>();
+        creeHitbox();
     }
 
     private static int[][] carte ={
@@ -39,6 +41,27 @@ public class Carte {
             {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
     };
 
+    //tile qui sont entre 10 et 19 compris = sol (10=fer, 11=sable, 12=herbe, ...)
+    //tile entre 20 et 29 compris = obstacle (20=arbe, 21=buisson, 22=eau?...)
+    //tile entre 30 et 39 compris = piege (30= trappe, 31=magma, ...)
+
+    //hitbox des tile entre >=20 et <=29, des "boites" pour les collisions
+    public void creeHitbox(){
+        for(int i=0; i<carte.length; i++){
+            for(int j=0; j< carte[i].length; i++){
+                int x= i*tailleTuile;
+                int y= j*tailleTuile;
+                hitBoxRect = new Rectangle2D(x, y, tailleTuile, tailleTuile);
+                if(carte[i][j]>19 && carte[i][j]<30){
+                    listHitBox.add(hitBoxRect);
+                }
+                else if(carte[i][j]>9 && carte[i][j]<20){
+                    listPiegeHitBox.add(hitBoxRect);
+                }
+            }
+        }
+    }
+
     public int[][] getMap() {
         return carte;
     }
@@ -47,19 +70,31 @@ public class Carte {
         return tailleTuile;
     }
 
-    public int getCase(int x, int y){
-        if (x >= 0 && x < carte.length && y >= 0 && y < carte[0].length){
-            return carte[x][y];
-        }
-        return 0;
-    }
-
     public  int getColonne(){
         return carte[0].length;
     }
 
     public int getLigne(){
         return carte.length;
+    }
+
+    public Rectangle2D getHitBoxRect(){
+        return hitBoxRect;
+    }
+
+    public ArrayList<Rectangle2D> getListHitBox(){
+        return listHitBox;
+    }
+
+    public ArrayList<Rectangle2D> getListPiegeHitBox(){
+        return listPiegeHitBox;
+    }
+
+    public int getCase(int x, int y){
+        if (x >= 0 && x < carte.length && y >= 0 && y < carte[0].length){
+            return carte[x][y];
+        }
+        return 0;
     }
 
     public int getLigneId(int id){
@@ -82,23 +117,5 @@ public class Carte {
             }
         }
         return -1;
-    }
-
-    //hitbox des tile entre >=20 et <=29, des "boites" pour les collisions
-    public void creeHitbox(){
-
-        for(int i=0; i<carte.length; i++){
-            for(int j=0; j< carte[i].length; i++){
-                int x= i*tailleTuile;
-                int y= j*tailleTuile;
-                hitBoxRect = new Rectangle2D(x, y, tailleTuile, tailleTuile);
-                if(carte[i][j]>19 && carte[i][j]<30){
-                    listHitBox.add(hitBoxRect);
-                }
-                else if(carte[i][j]>9 && carte[i][j]<20){
-                    listPiegeHitBox.add(hitBoxRect);
-                }
-            }
-        }
     }
 }
