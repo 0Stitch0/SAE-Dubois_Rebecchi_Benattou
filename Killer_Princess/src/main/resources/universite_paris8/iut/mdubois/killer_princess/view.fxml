@@ -29,7 +29,7 @@
             <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
 
                 <!-- ajout image ennemie-->
-            <Pane>
+            <Pane fx:id="paneEnnemie">
                 <ImageView fx:id="ennemie" fitWidth="64" fitHeight="64" layoutX="650" layoutY="350">
                     <image>
                         <Image url="@Ennemie/chevalierTest.png"/>

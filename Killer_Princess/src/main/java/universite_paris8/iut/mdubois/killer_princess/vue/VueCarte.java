@@ -14,7 +14,7 @@ public class VueCarte {
     private Carte carte;
     @FXML
     private TilePane panneauTuile;
-    private ImageView[][] imageViewsTiles;;
+    private ImageView[][] imageViewsTiles;
 
     public VueCarte(TilePane panneauTuile, Carte carte){
         tileImage = new HashMap<>();
