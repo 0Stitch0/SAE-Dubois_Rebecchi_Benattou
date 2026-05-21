@@ -48,7 +48,7 @@ public class Carte {
     //hitbox des tile entre >=20 et <=29, des "boites" pour les collisions
     public void creeHitbox(){
         for(int i=0; i<carte.length; i++){
-            for(int j=0; j< carte[i].length; i++){
+            for(int j=0; j< carte[i].length; j++){
                 int x= i*tailleTuile;
                 int y= j*tailleTuile;
                 hitBoxRect = new Rectangle2D(x, y, tailleTuile, tailleTuile);
