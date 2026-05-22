@@ -35,6 +35,11 @@
                         <Image url="@Ennemie/chevalierTest.png"/>
                     </image>
                 </ImageView>
+                <ImageView fx:id="pi" fitWidth="64" fitHeight="64" layoutX="650" layoutY="350">
+                    <image>
+                        <Image url="@Ennemie/chevalierTest.png"/>
+                    </image>
+                </ImageView>
             </Pane>
         </StackPane>
     </center>

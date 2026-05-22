@@ -14,7 +14,7 @@ public class VueMap {
     private Map map;
     @FXML
     private TilePane panneauTuile;
-    private ImageView[][] imageViewsTiles;;
+    private ImageView[][] imageViewsTiles;
 
     public VueMap(TilePane panneauTuile, Map map){
         tileImage = new HashMap<>();
