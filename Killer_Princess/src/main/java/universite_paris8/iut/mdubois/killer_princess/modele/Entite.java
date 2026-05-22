@@ -3,7 +3,7 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 public class Entite {
 
     private int x; //x =  droite gauche en deplacement
-    private int y; //uy = haut bas en deplacement
+    private int y; //y = haut bas en deplacement
     private Carte carte;
     //private int ptVie;
     int vitesse; // a voir si certain vont plus vite ex rat plus rapide que soldat ??
