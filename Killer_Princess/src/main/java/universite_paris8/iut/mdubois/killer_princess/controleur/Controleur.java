@@ -8,13 +8,12 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.TilePane;
 import javafx.util.Duration;
+import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.modele.Map;
-import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
 import universite_paris8.iut.mdubois.killer_princess.vue.VueMap;
 import javafx.scene.layout.Pane;
 
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Controleur implements Initializable {
@@ -28,19 +27,20 @@ public class Controleur implements Initializable {
     private VueMap vueMap;
     private int temps;
     private Timeline gameLoop;
-    private int or = 200;
     private int currentWave = 1;
     private boolean isPaused = false;
-    private ArrayList<Piege> listePieges = new ArrayList<>();
     private FabriquePiege fabriquePiege;
+    private Jeu partie;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         map = new Map();
         vueMap = new VueMap(panneauTuile, map);
+        partie = new Jeu();
+
         Pane conteneurObjets = (Pane) BARRICADE_BOIS.getParent();
         this.fabriquePiege = new FabriquePiege();
-        DragAndDrop gnd = new DragAndDrop(this, map, panneauTuile, fabriquePiege, listePieges, conteneurObjets);
+        DragAndDrop gnd = new DragAndDrop(map, panneauTuile, fabriquePiege, conteneurObjets, partie);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS,B);
         gnd.configurerCibleDrag();
@@ -51,6 +51,10 @@ public class Controleur implements Initializable {
         if (conteneurObjets != null) {
             conteneurObjets.setPickOnBounds(false);
         }
+
+        goldDisplay.textProperty().bind(
+                partie.getOr().asString("Or : %d")
+        );
 
         initAnimation();
         gameLoop.play();

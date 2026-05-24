@@ -31,6 +31,15 @@ public class FabriquePiege {
         }
     }
 
+    public int getCoutPour(String type) {
+        Piege piegeTemporaire = this.creerInstancePiege(type);
+
+        if (piegeTemporaire != null) {
+            return piegeTemporaire.getCout();
+        }
+        return 0;
+    }
+
     public Image getImagePour(String type) {
         return imagesPieges.get(type);
     }
