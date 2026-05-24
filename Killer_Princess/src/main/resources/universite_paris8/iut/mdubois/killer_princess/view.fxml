@@ -14,10 +14,10 @@
     <top>
         <HBox alignment="CENTER" prefHeight="50.0" spacing="50.0" BorderPane.alignment="CENTER">
             <children>
-                <Label fx:id="credits" text="Pièces : 200" textFill="WHITE">
+                <Label fx:id="goldDisplay" text="Pièces : 200" textFill="WHITE">
                     <font> <Font name="System Bold" size="18.0" /> </font>
                 </Label>
-                <Label fx:id="labelWave" text="Vague : 1 / 5" textFill="WHITE">
+                <Label fx:id="waveDisplay" text="Vague : 1 / 5" textFill="WHITE">
                     <font> <Font name="System Bold" size="18.0" /> </font>
                 </Label>
             </children>
@@ -28,16 +28,20 @@
         <StackPane>
             <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
 
-                <!-- ajout image ennemie-->
             <Pane>
                 <ImageView fx:id="ennemie" fitWidth="64" fitHeight="64" layoutX="650" layoutY="350">
                     <image>
                         <Image url="@Ennemie/chevalierTest.png"/>
                     </image>
                 </ImageView>
-                <ImageView fx:id="pi" fitWidth="64" fitHeight="64" layoutX="650" layoutY="350">
+                <ImageView fx:id="BARRICADE_BOIS" fitWidth="64" fitHeight="64" layoutX="650" layoutY="350">
                     <image>
-                        <Image url="@Ennemie/chevalierTest.png"/>
+                        <Image url="@Tile/fer.png"/>
+                    </image>
+                </ImageView>
+                <ImageView fx:id="B" fitWidth="64" fitHeight="64" layoutX="550" layoutY="350">
+                    <image>
+                        <Image url="@Tile/sable.png"/>
                     </image>
                 </ImageView>
             </Pane>
