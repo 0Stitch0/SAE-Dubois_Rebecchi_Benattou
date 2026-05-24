@@ -1,42 +1,40 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
+import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.modele.Map;
 import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
 import universite_paris8.iut.mdubois.killer_princess.controleur.FabriquePiege;
-
-import java.util.ArrayList;
 
 public class DragAndDrop {
     private Map map;
     private TilePane panneauTuile;
     private FabriquePiege fabriquePiege;
-    private ArrayList<Piege> listePieges;
-    private Controleur controleur;
     private Pane pan;
+    private Jeu partie;
 
-    public DragAndDrop(Controleur controleur, Map map, TilePane panneauTuile, FabriquePiege fabriquePiege, ArrayList<Piege> listePieges, Pane pan) {
-        this.controleur = controleur;
+    public DragAndDrop(Map map, TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie) {
         this.map = map;
         this.panneauTuile = panneauTuile;
         this.fabriquePiege = fabriquePiege;
-        this.listePieges = listePieges;
         this.pan = pan;
+        this.partie = partie;
     }
 
     public void configurerSourceDrag(ImageView... boutonsBoutique) {
-        javafx.event.EventHandler<javafx.scene.input.MouseEvent> auClicSurBoutonBoutique = event -> {
+        javafx.event.EventHandler<javafx.scene.input.MouseEvent> auDragSurBouton = event -> {
             ImageView boutonClique = (ImageView) event.getSource();
-
             String libelleObjet = boutonClique.getId();
+
+            if (partie.getOr().get() < fabriquePiege.getCoutPour(libelleObjet)) {
+                event.consume();
+                return;
+            }
             Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
             String urlImage = boutonClique.getImage().getUrl();
             javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(urlImage, 64, 64, true, true);
@@ -52,21 +50,34 @@ public class DragAndDrop {
             event.consume();
         };
         for (ImageView bouton : boutonsBoutique) {
-            bouton.setOnDragDetected(auClicSurBoutonBoutique);
+            bouton.setOnDragDetected(auDragSurBouton);
         }
     }
 
-    public boolean caseOccupee(int ligne, int colonne){
-        boolean caseOcc = false;
+    private void placerPiege(String type, int col, int lig) {
+        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
 
-        int i=0;
-        while (i < listePieges.size() && !caseOcc) {
-            if (listePieges.get(i).getX() == colonne && listePieges.get(i).getY() == ligne) {
-                caseOcc = true;
-            }
-            i++;
+        if (nouveauPiege != null) {
+            nouveauPiege.setX(col);
+            nouveauPiege.setY(lig);
+            partie.ajouterPiege(nouveauPiege);
+            partie.depenserOr(nouveauPiege.getCout());
+            afficherPiegeSurMap(col, lig, type);
         }
-        return caseOcc;
+    }
+
+    private void afficherPiegeSurMap(int col, int lig, String type) {
+        int tailleTuile = map.getTailleTuile();
+        ImageView imageSurMap = new ImageView(fabriquePiege.getImagePour(type));
+        imageSurMap.setFitWidth(tailleTuile);
+        imageSurMap.setFitHeight(tailleTuile);
+        imageSurMap.setLayoutX(col * tailleTuile);
+        imageSurMap.setLayoutY(lig * tailleTuile);
+
+        if (pan != null) {
+            pan.getChildren().add(imageSurMap);
+        }
+        System.out.println(" créé [" + col + "," + lig + "]");
     }
 
     public void configurerCibleDrag() {
@@ -90,32 +101,9 @@ public class DragAndDrop {
                 int col = (int) (xSouris / tailleTuile);
                 int lig = (int) (ySouris / tailleTuile);
 
-                if (!caseOccupee(lig, col)) {
-                    Piege nouveauPiege = fabriquePiege.creerInstancePiege(typePiegeEnCours);
-
-                    if (nouveauPiege != null) {
-                        nouveauPiege.setX(col);
-                        nouveauPiege.setY(lig);
-                        listePieges.add(nouveauPiege);
-
-                        double xIm = col * tailleTuile;
-                        double yIm = lig * tailleTuile;
-
-                        Image imageCorrespondante = fabriquePiege.getImagePour(typePiegeEnCours);
-
-                        ImageView imageSurMap = new ImageView(imageCorrespondante);
-                        imageSurMap.setFitWidth(tailleTuile);
-
-                        imageSurMap.setFitHeight(tailleTuile);
-                        imageSurMap.setLayoutX(xIm);
-                        imageSurMap.setLayoutY(yIm);
-
-                        if (pan != null) {
-                            pan.getChildren().add(imageSurMap);
-                        }
-                        succes = true;
-                        System.out.println(typePiegeEnCours + " créé [" + col + "," + lig + "]");
-                    }
+                if (!partie.caseOccupee(lig, col)) {
+                    placerPiege(typePiegeEnCours, col, lig);
+                    succes = true;
                 } else {
                     System.out.println("Case occupée !");
                 }
