@@ -12,32 +12,34 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.Controleur">
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.Controleur">
     <top>
         <HBox alignment="CENTER" prefHeight="50.0" spacing="50.0" BorderPane.alignment="CENTER">
             <children>
-                <Label fx:id="credits" text="Pièces : 200" textFill="WHITE">
+                <Label fx:id="goldDisplay" text="Pièces : 200" textFill="WHITE">
                     <font> <Font name="System Bold" size="18.0" /> </font>
                 </Label>
-                <Label fx:id="labelWave" text="Vague : 1 / 5" textFill="WHITE">
+                <Label fx:id="waveDisplay" text="Vague : 1 / 5" textFill="WHITE">
                     <font> <Font name="System Bold" size="18.0" /> </font>
                 </Label>
+
             </children>
         </HBox>
     </top>
 
     <center>
         <StackPane><!-- le 1ere  -->
-            <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
-
                 <!-- ajout image ennemie-->
-            <Pane>
+            <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER"/>
+            <Pane fx:id="conteneurObjets">
                 <ImageView fx:id="ennemie" fitHeight="64" fitWidth="64" layoutX="650" layoutY="350">
                     <image>
                         <Image url="@Ennemie/chevalierTest.png" />
                     </image>
                 </ImageView>
             </Pane>
+
+
         </StackPane>
     </center>
 
@@ -45,9 +47,11 @@
    <bottom>
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" BorderPane.alignment="BOTTOM_CENTER">
          <children>
+
+             <!-- Squelette -->
             <VBox prefHeight="109.0" prefWidth="90.0">
                <children>
-                  <ImageView fitHeight="69.0" fitWidth="78.0" pickOnBounds="true">
+                  <ImageView fx:id="squelette" fitHeight="69.0" fitWidth="78.0" pickOnBounds="true">
                      <image>
                         <Image url="@Piege/Squelette.png" />
                      </image>
@@ -73,9 +77,11 @@
                   <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
                </HBox.margin>
             </VBox>
+
+             <!-- Barricade Bois -->
             <VBox prefHeight="109.0" prefWidth="90.0">
                <children>
-                  <ImageView fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
+                  <ImageView fx:id="BARRICADE_BOIS" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                      <image>
                         <Image url="@Piege/Barricade.png" />
                      </image>
@@ -98,9 +104,11 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </VBox>
+
+             <!-- Piège 3 -->
             <VBox prefHeight="109.0" prefWidth="90.0">
                <children>
-                  <ImageView fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
+                  <ImageView fx:id="B" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                      <image>
                         <Image url="@Piege/Squelette.png" />
                      </image>
@@ -123,9 +131,11 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </VBox>
-            <VBox prefHeight="109.0" prefWidth="90.0">
+
+             <!-- Piège 4 -->
+             <VBox prefHeight="109.0" prefWidth="90.0">
                <children>
-                  <ImageView fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
+                  <ImageView fx:id="piege4" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                      <image>
                         <Image url="@Piege/Barricade.png" />
                      </image>
@@ -148,9 +158,11 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </VBox>
+
+             <!-- Piège 5 -->
             <VBox prefHeight="109.0" prefWidth="90.0">
                <children>
-                  <ImageView fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
+                  <ImageView fx:id="piege5" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                      <image>
                         <Image url="@Piege/Squelette.png" />
                      </image>
@@ -173,9 +185,11 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </VBox>
+
+             <!-- Piège 6 -->
             <VBox prefHeight="109.0" prefWidth="90.0">
                <children>
-                  <ImageView fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
+                  <ImageView fx:id="piege6" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                      <image>
                         <Image url="@Piege/Barricade.png" />
                      </image>
@@ -198,6 +212,8 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </VBox>
+
+             <!-- Fire -->
             <VBox prefHeight="200.0" prefWidth="100.0">
                <children>
                   <ImageView fitHeight="106.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
