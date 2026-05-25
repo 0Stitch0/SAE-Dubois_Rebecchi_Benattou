@@ -7,6 +7,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.TilePane;
+import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.modele.Carte;
@@ -33,6 +34,14 @@ public class Controleur implements Initializable {
     private Jeu partie;
     @FXML private Pane conteneurObjets;
 
+    @FXML private VBox carte1;
+    @FXML private VBox carte2;
+    @FXML private VBox carte3;
+    @FXML private VBox carte4;
+    @FXML private VBox carte5;
+    @FXML private VBox carte6;
+
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         map = new Carte();
@@ -55,6 +64,14 @@ public class Controleur implements Initializable {
         goldDisplay.textProperty().bind(
                 partie.getOr().asString("Or : %d")
         );
+
+        // Hover sur les cartes
+        Style.styleCarteHover(carte1);
+        Style.styleCarteHover(carte2);
+        Style.styleCarteHover(carte3);
+        Style.styleCarteHover(carte4);
+        Style.styleCarteHover(carte5);
+        Style.styleCarteHover(carte6);
 
         initAnimation();
         gameLoop.play();
