@@ -1,5 +1,7 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
+import java.util.ArrayList;
+
 public abstract class Piege extends Entite {
     private int cout;
     private int degat;
@@ -17,4 +19,6 @@ public abstract class Piege extends Entite {
     public int getDegat() {
         return degat;
     }
+
+    //public abstract boolean enPlace();
 }
