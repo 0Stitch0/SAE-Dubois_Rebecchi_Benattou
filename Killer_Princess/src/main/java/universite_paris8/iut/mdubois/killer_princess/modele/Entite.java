@@ -31,4 +31,9 @@ public abstract class Entite {
     public void setY(double nvY){
         this.y = nvY;
     }
+
+    public String getIdType(){
+        return this.IdType;
+    }
+
 }

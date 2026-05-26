@@ -22,7 +22,8 @@ public class Controleur implements Initializable {
     @FXML private Label waveDisplay;
     @FXML private ImageView ennemie;
     @FXML private ImageView BARRICADE_BOIS;
-    @FXML private ImageView B;
+    @FXML private ImageView TRAPPE;
+    //@FXML private ImageView MAGMA;
     private Map map;
     private VueMap vueMap;
     private int temps;
@@ -38,11 +39,11 @@ public class Controleur implements Initializable {
         vueMap = new VueMap(panneauTuile, map);
         partie = new Jeu();
 
-        Pane conteneurObjets = (Pane) BARRICADE_BOIS.getParent();
         this.fabriquePiege = new FabriquePiege();
+        Pane conteneurObjets = (Pane) BARRICADE_BOIS.getParent();
         DragAndDrop gnd = new DragAndDrop(map, panneauTuile, fabriquePiege, conteneurObjets, partie);
 
-        gnd.configurerSourceDrag(BARRICADE_BOIS,B);
+        gnd.configurerSourceDrag(BARRICADE_BOIS,TRAPPE);
         gnd.configurerCibleDrag();
 
         panneauTuile.setPickOnBounds(true);

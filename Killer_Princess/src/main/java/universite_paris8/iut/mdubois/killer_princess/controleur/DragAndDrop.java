@@ -62,22 +62,32 @@ public class DragAndDrop {
             nouveauPiege.setY(lig);
             partie.ajouterPiege(nouveauPiege);
             partie.depenserOr(nouveauPiege.getCout());
-            afficherPiegeSurMap(col, lig, type);
+            afficherPiegeSurMap(col, lig, type, nouveauPiege);
         }
     }
 
-    private void afficherPiegeSurMap(int col, int lig, String type) {
+    private void afficherPiegeSurMap(int col, int lig, String type, Piege p) {
         int tailleTuile = map.getTailleTuile();
+
         ImageView imageSurMap = new ImageView(fabriquePiege.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
         imageSurMap.setLayoutX(col * tailleTuile);
         imageSurMap.setLayoutY(lig * tailleTuile);
 
+        imageSurMap.setOnMouseClicked(clickEvent -> {
+            partie.selectionnerPiege(p);
+
+            executerActionSurPiegeSelectionne();
+
+            clickEvent.consume();
+        });
+
         if (pan != null) {
             pan.getChildren().add(imageSurMap);
         }
         System.out.println(" créé [" + col + "," + lig + "]");
+        partie.affichage();
     }
 
     public void configurerCibleDrag() {
@@ -111,5 +121,23 @@ public class DragAndDrop {
             event.setDropCompleted(succes);
             event.consume();
         });
+    }
+
+    public void executerActionSurPiegeSelectionne() {
+        Piege cible = partie.getPiegeSelectionne();
+
+        if (cible == null) {
+            return;
+        }
+
+        int coutUpgrade = cible.getCoutAmelioration();
+        if (partie.getOr().get() >= coutUpgrade) {
+            partie.depenserOr(coutUpgrade);
+            cible.amelioration();
+        } else {
+            System.out.println("Pas assez d'or pour améliorer !");
+        }
+
+        partie.deselectionner();
     }
 }

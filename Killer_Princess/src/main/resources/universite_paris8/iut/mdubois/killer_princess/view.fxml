@@ -39,7 +39,7 @@
                         <Image url="@Tile/fer.png"/>
                     </image>
                 </ImageView>
-                <ImageView fx:id="B" fitWidth="64" fitHeight="64" layoutX="550" layoutY="350">
+                <ImageView fx:id="TRAPPE" fitWidth="64" fitHeight="64" layoutX="550" layoutY="350">
                     <image>
                         <Image url="@Tile/sable.png"/>
                     </image>
