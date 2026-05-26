@@ -1,8 +1,8 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.scene.image.Image;
-import universite_paris8.iut.mdubois.killer_princess.modele.BarricadeBois;
-import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
+import universite_paris8.iut.mdubois.killer_princess.modele.*;
+
 import java.util.HashMap;
 
 public class FabriquePiege {
@@ -15,13 +15,12 @@ public class FabriquePiege {
 
     //Crée l'image
     private void initialiserImages() {
-        System.out.println(
-                getClass().getResource(
-                        "/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png"
-                )
-        );
         imagesPieges.put("BARRICADE_BOIS", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
-        imagesPieges.put("B", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
+        imagesPieges.put("TOUR_ARCHERS", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
+        imagesPieges.put("CANON", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
+        imagesPieges.put("DRAGON", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
+        imagesPieges.put("MAGMA", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
+        imagesPieges.put("TRAPPE", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
     }
 
     //Crée le piège
@@ -29,8 +28,16 @@ public class FabriquePiege {
         switch (type) {
             case "BARRICADE_BOIS":
                 return new BarricadeBois();
-            case "B":
-                return new BarricadeBois();
+            case "TOUR_ARCHERS":
+                return new TourDarchers();
+            case "CANON":
+                return new Canon();
+            case "DRAGON":
+                return new Dragon();
+            case "MAGMA":
+                return new Magma();
+            case "TRAPPE":
+                return new Trappe();
             default:
                 return null;
         }

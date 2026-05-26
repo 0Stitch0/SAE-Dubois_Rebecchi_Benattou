@@ -109,7 +109,7 @@
                   <!-- Piège 3 -->
                   <VBox fx:id="carte3" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
-                          <ImageView fx:id="B" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
+                          <ImageView fx:id="TRAPPE" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
                                   <Image url="@Piege/Squelette.png" />
                               </image>
@@ -136,7 +136,7 @@
                   <!-- Piège 4 -->
                   <VBox fx:id="carte4" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
-                          <ImageView fx:id="piege4" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
+                          <ImageView fx:id="MAGMA" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
                                   <Image url="@Piege/Barricade.png" />
                               </image>
@@ -163,7 +163,7 @@
                   <!-- Piège 5 -->
                   <VBox fx:id="carte5" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
-                          <ImageView fx:id="piege5" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
+                          <ImageView fx:id="TOUR_ARCHERS" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
                                   <Image url="@Piege/Squelette.png" />
                               </image>
@@ -190,7 +190,7 @@
                   <!-- Piège 6 -->
                   <VBox fx:id="carte6" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
-                          <ImageView fx:id="piege6" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
+                          <ImageView fx:id="CANON" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
                                   <Image url="@Piege/Barricade.png" />
                               </image>
