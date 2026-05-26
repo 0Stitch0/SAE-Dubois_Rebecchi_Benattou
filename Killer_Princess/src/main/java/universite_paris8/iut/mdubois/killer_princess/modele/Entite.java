@@ -1,9 +1,12 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
-public class Entite {
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 
-    private int x; //x =  droite gauche en deplacement
-    private int y; //y = haut bas en deplacement
+public abstract class Entite {
+
+    private IntegerProperty xProp; //x =  droite gauche en deplacement
+    private IntegerProperty yProp; //y = haut bas en deplacement
     private Carte carte;
     //private int ptVie;
     int vitesse; // a voir si certain vont plus vite ex rat plus rapide que soldat ??
@@ -15,8 +18,8 @@ public class Entite {
     private final int maxCarteY=200;
 
     public Entite(int x, int y, Carte carte, int vitesse){
-       this.x=x;
-       this.y=y;
+       xProp= new SimpleIntegerProperty(x);//quand initial = point depart
+       yProp=new SimpleIntegerProperty(y);
        this.carte=carte;
        this.vitesse=vitesse;
     }
@@ -24,25 +27,28 @@ public class Entite {
     // mouvement hitboxObst
 
     public void deplacment(int deplaX, int deplaY){
-        int nextPosiX=getX()+vitesse*deplaX;
-        int nextPosiY=getY()+vitesse*deplaY;
+        int nextPosiX=getXProp().getValue()+vitesse*deplaX;
+        int nextPosiY=getYProp().getValue()+vitesse*deplaY;
 
         if(nextPosiX < minCarteX && nextPosiY < minCarteY){
             nextPosiX=minCarteX;
             nextPosiY=minCarteY;
         }
-        else if(nextPosiX + largEntit >maxCarteX && nextPosiY+largEntit>maxCarteY){
+        else if(nextPosiX + largEntit >maxCarteX && nextPosiY+hautEntit>maxCarteY){
             nextPosiX=maxCarteX-largEntit;
-            nextPosiY=maxCarteY+largEntit;
+            nextPosiY=maxCarteY+hautEntit;
         }
-
     }
 
-    public int getX(){
-        return x;
+    public IntegerProperty getXProp(){
+        return xProp;
     }
 
-    public int getY(){
-        return y;
+    public IntegerProperty getYProp(){
+        return yProp;
     }
+
+    public abstract void mouvementAutoVersObjctif();
+
+
 }

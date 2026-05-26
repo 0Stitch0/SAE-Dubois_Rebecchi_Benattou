@@ -7,20 +7,21 @@ import javafx.fxml.Initializable;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
-import javafx.scene.text.Text;
 import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.Carte;
 import universite_paris8.iut.mdubois.killer_princess.modele.Ennemis;
+import universite_paris8.iut.mdubois.killer_princess.modele.Entite;
 import universite_paris8.iut.mdubois.killer_princess.vue.VueCarte;
 import universite_paris8.iut.mdubois.killer_princess.vue.VueEnnemis;
 
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Controleur implements Initializable {
 
-    private Carte map;
-    private VueCarte vueMap;
+    private Carte carte;
+    private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
     private Ennemis ennemis;
     private int temps;
@@ -29,19 +30,24 @@ public class Controleur implements Initializable {
     private int enemiesKilled = 0;
     private int currentWave = 1;
     private boolean isPaused = false;
+    private ArrayList<Entite> listEntite;
     @FXML
     private TilePane panneauTuile;
     @FXML
     private Pane paneEntitee;
     @FXML
-    private ImageView ennemie;
+ //   private ImageView ennemie;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        map = new Carte();
-        vueMap = new VueCarte(panneauTuile, map);
+        carte = new Carte();
+        vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-       // ennemie = new Ennemis();
+        ennemis = new Ennemis(50, 155, carte, 1);
+        vueEnnemis.getImageViewsEn().translateXProperty().bind(ennemis.getXProp());
+        vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
+        listEntite = new ArrayList<>();
+        listEntite.add(ennemis);
         initAnimation();
         gameLoop.play();
     }
@@ -59,7 +65,7 @@ public class Controleur implements Initializable {
                 (ev -> {
                     if (temps % 5 == 0) {
                        // System.out.println("un tour");
-                        ennemie.setLayoutX(ennemie.getLayoutX() - 5);
+                        ennemis.mouvementAutoVersObjctif();
                     }
                     temps++;
                 })

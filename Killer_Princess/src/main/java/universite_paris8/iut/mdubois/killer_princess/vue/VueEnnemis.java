@@ -18,11 +18,11 @@ public class VueEnnemis {
         imageEn = new HashMap<>();
         this.paneEntitee= paneEntitee;
         this.imageViewsEn = new ImageView();
-        imageViewsEn.setFitHeight(34);
+        imageViewsEn.setFitHeight(35);
         imageViewsEn.setFitWidth(32);
         paneEnnemie.getChildren().add(imageViewsEn);
         initializeEnnemis();
-        affichageEn(0); //image de base où il fait rien
+        affichageEn(40); //image de base où il fait rien
     }
 
     //sencé recup le chemin
@@ -49,7 +49,7 @@ public class VueEnnemis {
 
     //va chercher les images dans ressources
     public void initializeEnnemis(){
-        ajoutPoses(0,"/universite_paris8/iut/mdubois/killer_princess/Ennemie/chevalierTest.png");
+        ajoutPoses(40,"/universite_paris8/iut/mdubois/killer_princess/Ennemie/chevalierTest.png");
     }
 
     //affiche les images via leurs id
@@ -58,5 +58,9 @@ public class VueEnnemis {
         if(nouvIm != null){
             imageViewsEn.setImage(nouvIm);
         }
+    }
+
+    public ImageView getImageViewsEn(){
+        return imageViewsEn;
     }
 }

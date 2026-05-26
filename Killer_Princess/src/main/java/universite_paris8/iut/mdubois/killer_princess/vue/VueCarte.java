@@ -22,7 +22,7 @@ public class VueCarte {
         this.panneauTuile = panneauTuile;
         this.panneauTuile.setPrefTileWidth(32);
         this.panneauTuile.setPrefTileHeight(32);
-        this.panneauTuile.setPrefColumns(carte.getColonne()); // ← ajoute ici
+        this.panneauTuile.setPrefColumns(carte.getColonne()); // ajoute ici
         this.imageViewsTiles = new ImageView[carte.getLigne()][carte.getColonne()];
         initialaseTuile();
         affichage();
