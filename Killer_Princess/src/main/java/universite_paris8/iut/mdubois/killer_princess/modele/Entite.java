@@ -5,6 +5,7 @@ import javafx.beans.property.SimpleIntegerProperty;
 
 public abstract class Entite {
 
+    private int x, y;
     private IntegerProperty xProp; //x =  droite gauche en deplacement
     private IntegerProperty yProp; //y = haut bas en deplacement
     private Carte carte;
@@ -23,21 +24,28 @@ public abstract class Entite {
        this.carte=carte;
        this.vitesse=vitesse;
     }
-
+//manque un metre a jour?? je penses pas vue que y a la loop animation
     // mouvement hitboxObst
 
-    public void deplacment(int deplaX, int deplaY){
-        int nextPosiX=getXProp().getValue()+vitesse*deplaX;
-        int nextPosiY=getYProp().getValue()+vitesse*deplaY;
+    public void deplacement(int deplaX, int deplaY){
+        int nextPosiX=getX()+vitesse*deplaX;
+        int nextPosiY=getY()+vitesse*deplaY;
 
-        if(nextPosiX < minCarteX && nextPosiY < minCarteY){
+        if( nextPosiX < minCarteX){//nextPosiX < minCarteX &&
             nextPosiX=minCarteX;
-            nextPosiY=minCarteY;
+           // nextPosiY=minCarteY;
         }
-        else if(nextPosiX + largEntit >maxCarteX && nextPosiY+hautEntit>maxCarteY){
-            nextPosiX=maxCarteX-largEntit;
+        else if( nextPosiY+hautEntit>maxCarteY){//nextPosiX + largEntit >maxCarteX &&
+          //  nextPosiX=maxCarteX-largEntit;
             nextPosiY=maxCarteY+hautEntit;
         }
+    }
+    public int getX(){
+        return x;
+    }
+
+    public int getY(){
+        return y;
     }
 
     public IntegerProperty getXProp(){
@@ -49,6 +57,5 @@ public abstract class Entite {
     }
 
     public abstract void mouvementAutoVersObjctif();
-
 
 }

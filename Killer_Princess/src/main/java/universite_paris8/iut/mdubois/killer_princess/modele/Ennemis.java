@@ -11,6 +11,6 @@ public class Ennemis extends Entite {
         int deplY=0; //pour aller en haut ou en bas
 
         //faudra un if Colision
-        deplacment(deplX, deplY);
+        super.deplacement(deplX, deplY);
     }
 }

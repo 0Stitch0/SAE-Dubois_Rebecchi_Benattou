@@ -43,7 +43,7 @@ public class Controleur implements Initializable {
         carte = new Carte();
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-        ennemis = new Ennemis(50, 155, carte, 1);
+        ennemis = new Ennemis(50, 155, carte, 20);
         vueEnnemis.getImageViewsEn().translateXProperty().bind(ennemis.getXProp());
         vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
         listEntite = new ArrayList<>();
@@ -63,7 +63,7 @@ public class Controleur implements Initializable {
                 // on définit ce qui se passe à chaque frame
                 // c'est un eventHandler d'ou le lambda
                 (ev -> {
-                    if (temps % 5 == 0) {
+                    if (temps % 5 == 0) { //ici mettre truc qui "arrive" tel que le deplacment??
                        // System.out.println("un tour");
                         ennemis.mouvementAutoVersObjctif();
                     }
