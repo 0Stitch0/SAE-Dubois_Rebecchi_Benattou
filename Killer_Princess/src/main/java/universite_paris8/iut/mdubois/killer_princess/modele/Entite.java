@@ -30,31 +30,46 @@ public abstract class Entite {
     public void deplacement(int deplaX, int deplaY){
         int nextPosiX=getX()+vitesse*deplaX;
         int nextPosiY=getY()+vitesse*deplaY;
-
-        if( nextPosiX < minCarteX){//nextPosiX < minCarteX &&
+        //en X
+        if( nextPosiX < minCarteX){
             nextPosiX=minCarteX;
-           // nextPosiY=minCarteY;
         }
-        else if( nextPosiY+hautEntit>maxCarteY){//nextPosiX + largEntit >maxCarteX &&
-          //  nextPosiX=maxCarteX-largEntit;
+        else if(nextPosiX + largEntit >maxCarteX){
+            nextPosiX=maxCarteX-largEntit;
+        }
+        //en Y
+        if(nextPosiY < minCarteY){
+            nextPosiY=minCarteY;
+        }
+        else if( nextPosiY+hautEntit>maxCarteY){
             nextPosiY=maxCarteY+hautEntit;
         }
+        xProp.set(nextPosiX);
+        yProp.set(nextPosiY);
     }
     public int getX(){
-        return x;
+        return getXProp().getValue();
     }
 
     public int getY(){
-        return y;
+        return getYProp().getValue();
     }
 
     public IntegerProperty getXProp(){
         return xProp;
     }
 
+//    public IntegerProperty setXProp(int xProp){
+//        this.xProp=xProp;
+//    }
+
     public IntegerProperty getYProp(){
         return yProp;
     }
+
+//    public IntegerProperty setYProp(int yProp){
+//        this.yProp=yProp;
+//    }
 
     public abstract void mouvementAutoVersObjctif();
 
