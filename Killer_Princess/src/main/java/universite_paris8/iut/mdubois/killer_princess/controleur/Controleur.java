@@ -39,12 +39,12 @@ public class Controleur implements Initializable {
     private Jeu partie;
     @FXML private Pane conteneurObjets;
 
-    @FXML private VBox carte1;
-    @FXML private VBox carte2;
-    @FXML private VBox carte3;
-    @FXML private VBox carte4;
-    @FXML private VBox carte5;
-    @FXML private VBox carte6;
+    @FXML private VBox cartePiege1;
+    @FXML private VBox cartePiege2;
+    @FXML private VBox cartePiege3;
+    @FXML private VBox cartePiege4;
+    @FXML private VBox cartePiege5;
+    @FXML private VBox cartePiege6;
 
 
     @Override
@@ -71,12 +71,12 @@ public class Controleur implements Initializable {
         );
 
         // Hover sur les cartes
-        Style.styleCarteHover(carte1);
-        Style.styleCarteHover(carte2);
-        Style.styleCarteHover(carte3);
-        Style.styleCarteHover(carte4);
-        Style.styleCarteHover(carte5);
-        Style.styleCarteHover(carte6);
+        Style.styleCarteHover(cartePiege1);
+        Style.styleCarteHover(cartePiege2);
+        Style.styleCarteHover(cartePiege3);
+        Style.styleCarteHover(cartePiege4);
+        Style.styleCarteHover(cartePiege5);
+        Style.styleCarteHover(cartePiege6);
 
         initAnimation();
         gameLoop.play();

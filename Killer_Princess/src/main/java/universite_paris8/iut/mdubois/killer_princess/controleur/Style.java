@@ -4,15 +4,17 @@ import javafx.scene.layout.VBox;
 
 public class Style {
 
-    public static void styleCarteHover(VBox carte){
-        carte.setOnMouseEntered(e -> {
-            carte.setScaleX(1.15);
-            carte.setScaleY(1.15);
+    public static void styleCarteHover(VBox cartePiege){
+        //changement nom carte piège
+
+        cartePiege.setOnMouseEntered(e -> {
+            cartePiege.setScaleX(1.15);
+            cartePiege.setScaleY(1.15);
         });
 
-        carte.setOnMouseExited(e -> {
-            carte.setScaleX(1);
-            carte.setScaleY(1);
+        cartePiege.setOnMouseExited(e -> {
+            cartePiege.setScaleX(1);
+            cartePiege.setScaleY(1);
         });
     }
 }

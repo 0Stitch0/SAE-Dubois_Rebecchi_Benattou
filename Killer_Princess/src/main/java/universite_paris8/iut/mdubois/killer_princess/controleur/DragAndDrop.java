@@ -88,7 +88,6 @@ public class DragAndDrop {
             event.consume();
         });
         panneauTuile.setOnDragDropped(event -> {
-            System.out.println("DROP FONCTIONNEL ICI");
             Dragboard db = event.getDragboard();
             boolean succes = false;
 
