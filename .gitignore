@@ -2,6 +2,7 @@ target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+Killer_Princess/pom.xmlpo/pom.xml
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
@@ -11,6 +12,7 @@ target/
 *.iws
 *.iml
 *.ipr
+Killer_Princess/.idea/*
 
 ### Eclipse ###
 .apt_generated

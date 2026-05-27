@@ -12,7 +12,7 @@ public class Lanceur  extends Application {
         public void start(Stage stage) throws IOException {
 
             FXMLLoader fxmlLoader = new FXMLLoader(Lanceur.class.getResource("view.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 965, 640);
+            Scene scene = new Scene(fxmlLoader.load(), 965, 840);
             stage.setTitle("Killer Princess - Tower Defense");
             stage.setScene(scene);
             stage.setResizable(false);
