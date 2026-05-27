@@ -1,16 +1,18 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
+import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public abstract class Entite {
 
-    private int x, y;
-    private IntegerProperty xProp; //x =  droite gauche en deplacement
-    private IntegerProperty yProp; //y = haut bas en deplacement
+    private double x, y;
+    private DoubleProperty xProp; //x =  droite gauche en deplacement
+    private DoubleProperty yProp; //y = haut bas en deplacement
     private Carte carte;
     //private int ptVie;
-    int vitesse; // a voir si certain vont plus vite ex rat plus rapide que soldat ??
+    private double vitesse; // a voir si certain vont plus vite ex rat plus rapide que soldat ??
     private int hautEntit = 40;
     private int largEntit = 30;
     private final int minCarteX=0;
@@ -18,18 +20,18 @@ public abstract class Entite {
     private final int minCarteY=0;
     private final int maxCarteY=200;
 
-    public Entite(int x, int y, Carte carte, int vitesse){
-       xProp= new SimpleIntegerProperty(x);//quand initial = point depart
-       yProp=new SimpleIntegerProperty(y);
+    public Entite(double x, double y, Carte carte, double vitesse){
+       xProp= new SimpleDoubleProperty(x);//quand initial = point depart
+       yProp=new SimpleDoubleProperty(y);
        this.carte=carte;
        this.vitesse=vitesse;
     }
 //manque un metre a jour?? je penses pas vue que y a la loop animation
     // mouvement hitboxObst
 
-    public void deplacement(int deplaX, int deplaY){
-        int nextPosiX=getX()+vitesse*deplaX;
-        int nextPosiY=getY()+vitesse*deplaY;
+    public void deplacement(double deplaX, double deplaY){
+        double nextPosiX=getX()+vitesse*deplaX;
+        double nextPosiY=getY()+vitesse*deplaY;
         //en X
         if( nextPosiX < minCarteX){
             nextPosiX=minCarteX;
@@ -47,29 +49,21 @@ public abstract class Entite {
         xProp.set(nextPosiX);
         yProp.set(nextPosiY);
     }
-    public int getX(){
+    public double getX(){
         return getXProp().getValue();
     }
 
-    public int getY(){
+    public double getY(){
         return getYProp().getValue();
     }
 
-    public IntegerProperty getXProp(){
+    public DoubleProperty getXProp(){
         return xProp;
     }
 
-//    public IntegerProperty setXProp(int xProp){
-//        this.xProp=xProp;
-//    }
-
-    public IntegerProperty getYProp(){
+    public DoubleProperty getYProp(){
         return yProp;
     }
-
-//    public IntegerProperty setYProp(int yProp){
-//        this.yProp=yProp;
-//    }
 
     public abstract void mouvementAutoVersObjctif();
 
