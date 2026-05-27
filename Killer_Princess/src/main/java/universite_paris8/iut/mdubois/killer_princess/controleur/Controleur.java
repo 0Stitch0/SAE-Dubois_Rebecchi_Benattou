@@ -4,7 +4,6 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
 import javafx.util.Duration;
@@ -61,8 +60,7 @@ public class Controleur implements Initializable {
                 // on définit le FPS (nbre de frame par seconde)
              Duration.seconds(0.017),
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
-                (ev -> {
-                       // System.out.println("un tour");
+                (ev -> {//pas de if pour mouvement lisse pas sacadé
                         ennemis.mouvementAutoVersObjctif();
                     temps++;
                 })

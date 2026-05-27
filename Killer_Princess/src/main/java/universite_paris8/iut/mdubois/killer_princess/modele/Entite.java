@@ -1,9 +1,7 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleDoubleProperty;
-import javafx.beans.property.SimpleIntegerProperty;
 
 public abstract class Entite {
 
@@ -26,7 +24,6 @@ public abstract class Entite {
        this.carte=carte;
        this.vitesse=vitesse;
     }
-//manque un metre a jour?? je penses pas vue que y a la loop animation
     // mouvement hitboxObst
 
     public void deplacement(double deplaX, double deplaY){
