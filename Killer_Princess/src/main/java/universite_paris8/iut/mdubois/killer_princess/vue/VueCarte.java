@@ -5,18 +5,18 @@ import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.TilePane;
-import universite_paris8.iut.mdubois.killer_princess.modele.Map;
+import universite_paris8.iut.mdubois.killer_princess.modele.Carte;
 import java.net.URL;
 import java.util.HashMap;
 
-public class VueMap {
+public class VueCarte {
     private HashMap<Integer, Image> tileImage;
-    private Map map;
+    private Carte map;
     @FXML
     private TilePane panneauTuile;
     private ImageView[][] imageViewsTiles;;
 
-    public VueMap(TilePane panneauTuile, Map map){
+    public VueCarte(TilePane panneauTuile, Carte map){
         tileImage = new HashMap<>();
         this.map = map;
         this.panneauTuile = panneauTuile;
@@ -43,11 +43,13 @@ public class VueMap {
         }
         return new Image(urlIm.toString());
     }
-
+//tile de sol sont entre 10 et 19 compris (10=fer, 12=sable, 13=herbe, ...)
+//tile obstacle sont entre 20 et 29 compris (20=arbre, 21=buisson, 22=butteDeTerre, ...)
+//tile piege sont entre 30 et 39 comrpis (30=trape, 31=magma, ...)
     public void initialaseTuile(){
-        ajoutTuile(1,"/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
-        ajoutTuile(2,"/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
-        ajoutTuile(3,"/universite_paris8/iut/mdubois/killer_princess/Tile/herbes.png");
+        ajoutTuile(10,"/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
+        ajoutTuile(12,"/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        ajoutTuile(13,"/universite_paris8/iut/mdubois/killer_princess/Tile/herbes.png");
     }
 
     public void affichage(){
