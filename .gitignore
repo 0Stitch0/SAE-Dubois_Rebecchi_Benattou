@@ -2,7 +2,7 @@ target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
-pom.xml
+Killer_Princess/pom.xmlpo/pom.xml
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
