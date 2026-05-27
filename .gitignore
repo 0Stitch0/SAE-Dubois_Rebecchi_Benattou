@@ -12,6 +12,7 @@ pom.xml
 *.iws
 *.iml
 *.ipr
+Killer_Princess/.idea/*
 
 ### Eclipse ###
 .apt_generated
