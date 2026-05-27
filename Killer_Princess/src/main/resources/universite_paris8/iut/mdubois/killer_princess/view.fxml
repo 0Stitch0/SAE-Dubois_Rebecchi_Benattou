@@ -48,7 +48,6 @@
       <StackPane style="-fx-background-color: grey; -fx-padding: 10;" >
           <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="BOTTOM_CENTER" style="-fx-padding: 5">
               <children>
-
                   <!-- Squelette -->
                   <VBox fx:id="cartePiege1" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
