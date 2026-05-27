@@ -4,15 +4,20 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
-import javafx.scene.text.Text;
 import javafx.util.Duration;
-import universite_paris8.iut.mdubois.killer_princess.modele.Map;
-import universite_paris8.iut.mdubois.killer_princess.vue.VueMap;
+import universite_paris8.iut.mdubois.killer_princess.modele.Carte;
+import universite_paris8.iut.mdubois.killer_princess.modele.Ennemis;
+import universite_paris8.iut.mdubois.killer_princess.modele.Entite;
+import universite_paris8.iut.mdubois.killer_princess.vue.VueCarte;
+import universite_paris8.iut.mdubois.killer_princess.vue.VueEnnemis;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Controleur implements Initializable {
