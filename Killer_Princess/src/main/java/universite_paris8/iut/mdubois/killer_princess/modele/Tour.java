@@ -29,6 +29,6 @@ public abstract class Tour extends Destructible {
 
     public void amelioration(){
         super.amelioration();
-        this.setDegat(this.getDegat()+2);
+        this.setPortee(this.portee+2);
     }
 }

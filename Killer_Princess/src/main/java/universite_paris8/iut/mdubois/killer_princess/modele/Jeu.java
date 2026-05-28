@@ -98,7 +98,7 @@ public class Jeu {
     public void selectionnerPiege(Piege p) {
         this.piegeSelectionne = p;
         if (p != null) {
-            System.out.println("Piège sélectionné : " + p.getIdType() + " (Niveau " + p.getNiveau() + ")");
+            System.out.println("Piège sélectionné" + " (Niveau " + p.getNiveau() + ")");
         }
     }
 

@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.TilePane;
 import javafx.util.Duration;
+import universite_paris8.iut.mdubois.killer_princess.modele.FabriquePiege;
 import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.modele.Map;
 import universite_paris8.iut.mdubois.killer_princess.vue.VueMap;
@@ -30,7 +31,7 @@ public class Controleur implements Initializable {
     private Timeline gameLoop;
     private int currentWave = 1;
     private boolean isPaused = false;
-    private FabriquePiege fabriquePiege;
+     private FabriquePiege fabriquePiege;
     private Jeu partie;
 
     @Override

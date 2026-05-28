@@ -1,5 +1,6 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
+import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
@@ -9,21 +10,41 @@ import javafx.scene.layout.TilePane;
 import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.modele.Map;
 import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
-import universite_paris8.iut.mdubois.killer_princess.controleur.FabriquePiege;
+import universite_paris8.iut.mdubois.killer_princess.modele.FabriquePiege;
 
 public class DragAndDrop {
     private Map map;
     private TilePane panneauTuile;
     private FabriquePiege fabriquePiege;
+    private GestionnaireImage gestionnaireImages;
     private Pane pan;
     private Jeu partie;
+    private Button bulleAmelioration;
+    private GestionnaireClic gestionnaireClic;
 
     public DragAndDrop(Map map, TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie) {
         this.map = map;
         this.panneauTuile = panneauTuile;
-        this.fabriquePiege = fabriquePiege;
         this.pan = pan;
         this.partie = partie;
+
+        this.fabriquePiege = fabriquePiege;
+        this.gestionnaireImages = new GestionnaireImage();
+
+        this.bulleAmelioration = new Button();
+        if (pan != null) {
+            pan.getChildren().add(this.bulleAmelioration);
+        }
+
+        this.panneauTuile.setOnMouseClicked(event -> {
+            if (this.bulleAmelioration.isVisible()) {
+                this.bulleAmelioration.setVisible(false);
+                partie.deselectionner();
+                System.out.println("Bulle fermée en cliquant sur le sol.");
+            }
+        });
+
+        this.gestionnaireClic = new GestionnaireClic(partie, gestionnaireImages, bulleAmelioration);
     }
 
     public void configurerSourceDrag(ImageView... boutonsBoutique) {
@@ -69,19 +90,13 @@ public class DragAndDrop {
     private void afficherPiegeSurMap(int col, int lig, String type, Piege p) {
         int tailleTuile = map.getTailleTuile();
 
-        ImageView imageSurMap = new ImageView(fabriquePiege.getImagePour(type));
+        ImageView imageSurMap = new ImageView(gestionnaireImages.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
         imageSurMap.setLayoutX(col * tailleTuile);
         imageSurMap.setLayoutY(lig * tailleTuile);
 
-        imageSurMap.setOnMouseClicked(clickEvent -> {
-            partie.selectionnerPiege(p);
-
-            executerActionSurPiegeSelectionne();
-
-            clickEvent.consume();
-        });
+        gestionnaireClic.configurerClic(imageSurMap, col, lig, tailleTuile, type, p);
 
         if (pan != null) {
             pan.getChildren().add(imageSurMap);
@@ -121,23 +136,5 @@ public class DragAndDrop {
             event.setDropCompleted(succes);
             event.consume();
         });
-    }
-
-    public void executerActionSurPiegeSelectionne() {
-        Piege cible = partie.getPiegeSelectionne();
-
-        if (cible == null) {
-            return;
-        }
-
-        int coutUpgrade = cible.getCoutAmelioration();
-        if (partie.getOr().get() >= coutUpgrade) {
-            partie.depenserOr(coutUpgrade);
-            cible.amelioration();
-        } else {
-            System.out.println("Pas assez d'or pour améliorer !");
-        }
-
-        partie.deselectionner();
     }
 }
