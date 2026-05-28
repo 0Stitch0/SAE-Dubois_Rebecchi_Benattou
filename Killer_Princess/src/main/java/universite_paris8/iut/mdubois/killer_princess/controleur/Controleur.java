@@ -8,10 +8,12 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
+import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.Carte;
 import universite_paris8.iut.mdubois.killer_princess.modele.Ennemis;
 import universite_paris8.iut.mdubois.killer_princess.modele.Entite;
+import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.vue.VueCarte;
 import universite_paris8.iut.mdubois.killer_princess.vue.VueEnnemis;
 
@@ -21,16 +23,6 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Controleur implements Initializable {
-    @FXML private TilePane panneauTuile;
-    @FXML private Label goldDisplay;
-    @FXML private Label waveDisplay;
-    @FXML private ImageView ennemie;
-    @FXML private ImageView BARRICADE_BOIS;
-    @FXML private ImageView TRAPPE;
-    @FXML private ImageView MAGMA;
-    @FXML private ImageView TOUR_ARCHERS;
-    @FXML private ImageView CANON;
-
     private Carte carte;
     private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
@@ -42,22 +34,26 @@ public class Controleur implements Initializable {
     private int currentWave = 1;
     private boolean isPaused = false;
     private ArrayList<Entite> listEntite;
-    @FXML
-    private TilePane panneauTuile;
-    @FXML
-    private Pane paneEntitee;
-    @FXML
- //   private ImageView ennemie;
     private FabriquePiege fabriquePiege;
     private Jeu partie;
-    @FXML private Pane conteneurObjets;
-
+    @FXML
+    private Pane paneEntitee;
+   // @FXML
+ //   private ImageView ennemie;
     @FXML private VBox cartePiege1;
     @FXML private VBox cartePiege2;
     @FXML private VBox cartePiege3;
     @FXML private VBox cartePiege4;
     @FXML private VBox cartePiege5;
     @FXML private VBox cartePiege6;
+    @FXML private TilePane panneauTuile;
+    @FXML private Label goldDisplay;
+    @FXML private Label waveDisplay;
+    @FXML private ImageView BARRICADE_BOIS;
+    @FXML private ImageView TRAPPE;
+    @FXML private ImageView MAGMA;
+    @FXML private ImageView TOUR_ARCHERS;
+    @FXML private ImageView CANON;
 
 
     @Override
@@ -71,9 +67,8 @@ public class Controleur implements Initializable {
         listEntite = new ArrayList<>();
         listEntite.add(ennemis);
         partie = new Jeu();
-
         this.fabriquePiege = new FabriquePiege();
-        DragAndDrop gnd = new DragAndDrop(map, panneauTuile, fabriquePiege, conteneurObjets, partie);
+        DragAndDrop gnd = new DragAndDrop(carte, panneauTuile, fabriquePiege, paneEntitee, partie);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS,TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
@@ -81,8 +76,8 @@ public class Controleur implements Initializable {
         panneauTuile.setPickOnBounds(true);
         panneauTuile.setMinSize(960, 672); // 30 colonnes x 21 lignes en 32px
 
-        if (conteneurObjets != null) {
-            conteneurObjets.setPickOnBounds(false);
+        if (paneEntitee != null) {
+            paneEntitee.setPickOnBounds(false);
         }
 
         goldDisplay.textProperty().bind(

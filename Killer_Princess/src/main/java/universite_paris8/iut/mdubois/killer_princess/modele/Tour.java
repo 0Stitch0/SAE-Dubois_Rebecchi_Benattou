@@ -6,12 +6,12 @@ public abstract class Tour extends Destructible {
     int portee;
 
     public Tour(int portee, int pdv, int cout, int degat, String libelle){
-        this.portee = portee;
         super(pdv, cout,degat,libelle);
+        this.portee = portee;
     }
 
-    public Ennemi EnnemisLePlusProche(ArrayList<Ennemi> ennemis) {
-        Ennemi eProche = ennemis.get(0);
+    public Ennemis EnnemisLePlusProche(ArrayList<Ennemi> ennemis) {
+        Ennemis eProche = ennemis.get(0);
 
         for (int i=1; i<ennemis.size(); i++) {
             double distance = Math.abs(ennemis.get(i).getY()-this.getY());
