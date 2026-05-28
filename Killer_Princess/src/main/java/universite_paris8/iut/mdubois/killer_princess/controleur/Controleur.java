@@ -10,12 +10,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import universite_paris8.iut.mdubois.killer_princess.modele.Carte;
-import universite_paris8.iut.mdubois.killer_princess.modele.Ennemis;
-import universite_paris8.iut.mdubois.killer_princess.modele.Entite;
-import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
-import universite_paris8.iut.mdubois.killer_princess.vue.VueCarte;
-import universite_paris8.iut.mdubois.killer_princess.vue.VueEnnemis;
+import universite_paris8.iut.mdubois.killer_princess.modele.*;
+import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
 import java.io.IOException;
 import java.net.URL;

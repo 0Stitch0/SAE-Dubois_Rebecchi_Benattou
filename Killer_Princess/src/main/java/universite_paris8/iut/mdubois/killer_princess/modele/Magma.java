@@ -4,7 +4,7 @@ public class Magma extends Piege{
     private double Pourcentagevitesse;
 
     public Magma(){
-        super(30,2,"MAGMA");
+        super(130, 230, 30,2,"MAGMA");
         this.Pourcentagevitesse = 20;
     }
 

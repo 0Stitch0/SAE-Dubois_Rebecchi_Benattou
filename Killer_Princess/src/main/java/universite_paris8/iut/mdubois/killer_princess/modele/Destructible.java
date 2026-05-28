@@ -3,8 +3,8 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 public abstract class Destructible extends Piege {
     private int pdv;
 
-    public Destructible(int pdv, int cout, int degat, String libelle) {
-        super(cout, degat, libelle);
+    public Destructible(double x, double y, int pdv, int cout, int degat, String libelle) {
+        super(x, y, cout, degat, libelle);
         this.pdv = pdv;
     }
 

@@ -5,6 +5,6 @@ import java.util.ArrayList;
 public class Dragon extends Piege{
 
     public Dragon(){
-        super(10, 1000, "DRAGON");
+        super( 120, 220, 10, 1000, "DRAGON");
     }
 }

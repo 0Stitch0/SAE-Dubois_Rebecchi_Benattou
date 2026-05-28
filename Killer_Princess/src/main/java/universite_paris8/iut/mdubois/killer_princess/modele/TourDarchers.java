@@ -5,8 +5,6 @@ import java.util.ArrayList;
 public class TourDarchers extends Tour {
 
     public TourDarchers(){
-        super(10, 20, 75, 2, "TOUR_ARCHERS");
+        super(100,200,10,75,20, 20, "TOUR_ARCHERS");
     }
-
-
 }
