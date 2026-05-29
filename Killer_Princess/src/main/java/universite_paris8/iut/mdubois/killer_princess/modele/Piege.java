@@ -6,12 +6,14 @@ public abstract class Piege extends Entite {
     private int cout;
     private int degat;
     private int niveau;
+    private int nivMax;
 
     public Piege(int cout, int degat, String libelle){
         super(1,1, libelle);
         this.cout = cout;
         this.degat = degat;
         this.niveau = 1;
+        this.nivMax = 3;
     }
 
     public int getCout(){
@@ -53,6 +55,10 @@ public abstract class Piege extends Entite {
 
     public int getCoutAmelioration(){
         return this.cout;
+    }
+
+    public int getNivMax(){
+        return this.nivMax;
     }
 
     //public abstract boolean enPlace();
