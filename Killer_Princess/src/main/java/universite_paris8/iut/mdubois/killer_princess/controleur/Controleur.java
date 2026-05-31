@@ -57,7 +57,7 @@ public class Controleur implements Initializable {
         carte = new Carte();
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-        ennemis = new Ennemis(200, 1000, carte, 2.0);
+        ennemis = new Ennemis(7000, 400, carte, 3.0);
         vueEnnemis.getImageViewsEn().translateXProperty().bind(ennemis.getXProp());
         vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
         listEntite = new ArrayList<>();

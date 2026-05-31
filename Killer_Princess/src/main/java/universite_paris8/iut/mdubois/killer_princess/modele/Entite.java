@@ -14,9 +14,9 @@ public abstract class Entite {
     private int hautEntit = 40;
     private int largEntit = 30;
     private final int minCarteX=0;
-    private final int maxCarteX=200;
+    private final int maxCarteX=1000;
     private final int minCarteY=0;
-    private final int maxCarteY=200;
+    private final int maxCarteY=1000;
 
     public Entite(double x, double y, Carte carte, double vitesse){
        xProp= new SimpleDoubleProperty(x);//quand initial = point depart
@@ -29,6 +29,8 @@ public abstract class Entite {
     public void deplacement(double deplaX, double deplaY){
         double nextPosiX=getX()+vitesse*deplaX;
         double nextPosiY=getY()+vitesse*deplaY;
+        boolean collisionY = false;
+        boolean collisionX = false;
         //en X
         if( nextPosiX < minCarteX){
             nextPosiX=minCarteX;
@@ -43,9 +45,23 @@ public abstract class Entite {
         else if( nextPosiY+hautEntit>maxCarteY){
             nextPosiY=maxCarteY+hautEntit;
         }
-        xProp.set(nextPosiX);
-        yProp.set(nextPosiY);
+        // collision obstacle : tester X et Y séparément
+        if(carte.estObstacle(nextPosiX, getY(), largEntit, hautEntit)){
+            collisionX = true;
+        }
+
+        if(carte.estObstacle(getX(), nextPosiY, largEntit, hautEntit)){
+            collisionY = true;
+        }
+        if(!collisionX){
+            xProp.set(nextPosiX);
+        }
+        if(!collisionY){
+            yProp.set(nextPosiY);
+        }
     }
+
+
     public double getX(){
         return getXProp().getValue();
     }
