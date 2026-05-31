@@ -4,31 +4,56 @@ public class Ennemis extends Entite {
 
     private boolean esquive;
     private int directionEsquive, dureeEsquive;
+    private Carte carteEn;
+    private int deplX =-1; //va vers la droite sinon -1 pour aller vers la gauche
+    private int deplY =0; //pour aller en haut ou en bas
 
     public Ennemis(double x, double y, Carte carte, double vitesse) {
         super(x, y, carte, vitesse);
+        this.carteEn=carte;
         esquive=false;
     }
 
-    public void mouvementAutoVersObjctif(){
-        int deplX= -1; //va vers la droite sinon -1 pour aller vers la gauche
-        int deplY=0; //pour aller en haut ou en bas
-        //faudra un if Colision
+    public void mouvementAutoVersObjctif() {
+        deplX = -1;
+        deplY = 0;
+
         if (esquive) {
-            deplX = 1;                   // continue d'avancer
-            deplY = directionEsquive;    // monte ou descend
+            deplY = directionEsquive;
+
+            // Chemin tout droit libre ? → stop esquive
+            double cheminDroit = getX() + (deplX * getVitesse());
+            if (!carteEn.estObstacle(cheminDroit, getY(), 30, 40)) {
+                esquive = false;
+                deplY = 0;
+            }
+
+            // Sécurité : timer au cas où il reste bloqué
             dureeEsquive--;
             if (dureeEsquive <= 0) {
                 esquive = false;
+                deplY = 0;
             }
         }
+         else {
+            gererCollision();
+         }
         super.deplacement(deplX, deplY);
     }
 
-    public void declencherEsquive() {
+    private void gererCollision(){
+        double nextX = getX() + (deplX * getVitesse()); // ← avec la vitesse
+        double nextY = getY() + (deplY * getVitesse());
+
+        if (carteEn.estObstacle(nextX, nextY, 30, 40)) {
+            declencherEsquive();
+        }
+    }
+
+    public void declencherEsquive(){
         if (!esquive) {
             esquive = true;
-            dureeEsquive = 40;
+            dureeEsquive = 80;
             directionEsquive = (Math.random() < 0.5) ? 1 : -1;
         }
     }

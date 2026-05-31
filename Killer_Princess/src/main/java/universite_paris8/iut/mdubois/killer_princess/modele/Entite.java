@@ -17,7 +17,7 @@ public abstract class Entite {
     private final int maxCarteX=1000;
     private final int minCarteY=0;
     private final int maxCarteY=1000;
-
+//mettre pointdevie
     public Entite(double x, double y, Carte carte, double vitesse){
        xProp= new SimpleDoubleProperty(x);//quand initial = point depart
        yProp=new SimpleDoubleProperty(y);
@@ -49,7 +49,6 @@ public abstract class Entite {
         if(carte.estObstacle(nextPosiX, getY(), largEntit, hautEntit)){
             collisionX = true;
         }
-
         if(carte.estObstacle(getX(), nextPosiY, largEntit, hautEntit)){
             collisionY = true;
         }
@@ -76,6 +75,10 @@ public abstract class Entite {
 
     public DoubleProperty getYProp(){
         return yProp;
+    }
+
+    public double getVitesse(){
+        return vitesse;
     }
 
     public abstract void mouvementAutoVersObjctif();
