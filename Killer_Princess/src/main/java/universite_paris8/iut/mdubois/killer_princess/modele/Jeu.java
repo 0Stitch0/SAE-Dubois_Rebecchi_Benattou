@@ -116,4 +116,21 @@ public class Jeu {
             System.out.println("cout : " + p.getCout() + " " + "niveau : " + p.getNiveau() + " " + "degat " + p.getDegat());
         }
     }
+
+    public void executerActionSurPiegeSelectionne() {
+        Piege piege = getPiegeSelectionne();
+
+        if (piege != null) {
+            int cout = piege.getCoutAmelioration();
+            if (this.or.get() >= cout && piege.getNiveau() < 5) {
+                depenserOr(cout);
+                piege.amelioration();
+            } else {
+                System.out.println("Pas assez d'or pour améliorer !");
+            }
+
+            deselectionner();
+        }
+    }
+
 }

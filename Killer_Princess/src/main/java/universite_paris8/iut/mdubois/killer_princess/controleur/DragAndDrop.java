@@ -27,23 +27,20 @@ public class DragAndDrop {
         this.panneauTuile = panneauTuile;
         this.pan = pan;
         this.partie = partie;
-
         this.fabriquePiege = fabriquePiege;
         this.gestionnaireImages = new GestionnaireImage();
-
         this.bulleAmelioration = new Button();
+
         if (pan != null) {
             pan.getChildren().add(this.bulleAmelioration);
         }
 
-        this.panneauTuile.setOnMouseClicked(event -> {
+        this.panneauTuile.setOnMouseClicked(e -> {
             if (this.bulleAmelioration.isVisible()) {
                 this.bulleAmelioration.setVisible(false);
-                partie.deselectionner();
                 System.out.println("Bulle fermée en cliquant sur le sol.");
             }
         });
-
         this.gestionnaireClic = new GestionnaireClic(partie, gestionnaireImages, bulleAmelioration);
     }
 
@@ -52,23 +49,21 @@ public class DragAndDrop {
             ImageView boutonClique = (ImageView) event.getSource();
             String libelleObjet = boutonClique.getId();
 
-            if (partie.getOr().get() < fabriquePiege.getCoutPour(libelleObjet)) {
+            if (partie.getOr().get() >= fabriquePiege.getCoutPour(libelleObjet)) {
+                Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
+                String urlImage = boutonClique.getImage().getUrl();
+                javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(urlImage, 64, 64, true, true);
+
+                db.setDragView(imageFantome);
+                db.setDragViewOffsetX(32);
+                db.setDragViewOffsetY(32);
+
+                ClipboardContent content = new ClipboardContent();
+                content.putString(libelleObjet);
+                db.setContent(content);
+
                 event.consume();
-                return;
             }
-            Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
-            String urlImage = boutonClique.getImage().getUrl();
-            javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(urlImage, 64, 64, true, true);
-
-            db.setDragView(imageFantome);
-            db.setDragViewOffsetX(32);
-            db.setDragViewOffsetY(32);
-
-            ClipboardContent content = new ClipboardContent();
-            content.putString(libelleObjet);
-            db.setContent(content);
-
-            event.consume();
         };
         for (ImageView bouton : boutonsBoutique) {
             bouton.setOnDragDetected(auDragSurBouton);
@@ -96,31 +91,31 @@ public class DragAndDrop {
         imageSurMap.setLayoutX(col * tailleTuile);
         imageSurMap.setLayoutY(lig * tailleTuile);
 
-        gestionnaireClic.configurerClic(imageSurMap, col, lig, tailleTuile, type, p);
+        gestionnaireClic.configurerClic(imageSurMap, lig*tailleTuile, col*tailleTuile, type, p);
 
         if (pan != null) {
             pan.getChildren().add(imageSurMap);
         }
         System.out.println(" créé [" + col + "," + lig + "]");
-        partie.affichage();
+        //partie.affichage();
     }
 
     public void configurerCibleDrag() {
-        panneauTuile.setOnDragOver(event -> {
-            if (event.getGestureSource() != panneauTuile && event.getDragboard().hasString()) {
-                event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
+        panneauTuile.setOnDragOver(e -> {
+            if (e.getGestureSource() != panneauTuile && e.getDragboard().hasString()) {
+                e.acceptTransferModes(TransferMode.COPY_OR_MOVE);
             }
-            event.consume();
+            e.consume();
         });
-        panneauTuile.setOnDragDropped(event -> {
-            Dragboard db = event.getDragboard();
+        panneauTuile.setOnDragDropped(e -> {
+            Dragboard db = e.getDragboard();
             boolean succes = false;
 
             if (db.hasString()) {
                 String typePiegeEnCours = db.getString();
 
-                double xSouris = event.getX();
-                double ySouris = event.getY();
+                double xSouris = e.getX();
+                double ySouris = e.getY();
                 int tailleTuile = map.getTailleTuile();
 
                 int col = (int) (xSouris / tailleTuile);
@@ -133,8 +128,8 @@ public class DragAndDrop {
                     System.out.println("Case occupée !");
                 }
             }
-            event.setDropCompleted(succes);
-            event.consume();
+            e.setDropCompleted(succes);
+            e.consume();
         });
     }
 }

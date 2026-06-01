@@ -18,28 +18,33 @@ public class GestionnaireClic {
         this.bulleAmelioration.setVisible(false);
     }
 
-    public void configurerClic(ImageView imageSurMap, int col, int lig, int tailleTuile, String type, Piege p) {
+    public void configurerClic(ImageView imageSurMap, int caseLigne, int caseColonne, String type, Piege p) {
         imageSurMap.setOnMouseClicked(clickEvent -> {
-            boolean bulleEstSurCePiege = this.bulleAmelioration.isVisible() && this.bulleAmelioration.getLayoutX() == (col * tailleTuile);
+            boolean bulleEstSurCePiege = this.bulleAmelioration.isVisible() && this.bulleAmelioration.getLayoutX() == (caseColonne-15);
 
             if (!bulleEstSurCePiege) {
                 partie.selectionnerPiege(p);
 
-                this.bulleAmelioration.setLayoutX(col * tailleTuile);
-                this.bulleAmelioration.setLayoutY((lig * tailleTuile) - 30);
+                this.bulleAmelioration.setLayoutX(caseColonne-15);
+                this.bulleAmelioration.setLayoutY(caseLigne - 30);
+
+                String texte;
+                String deco;
 
                 if (p.getNiveau() >= p.getNivMax()) {
-                    this.bulleAmelioration.setText("Niveau Max !");
-                    this.bulleAmelioration.setStyle("-fx-background-color: green; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;");
+                    texte = "Niveau Max !";
+                    deco = "-fx-background-color: green; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;";
                 }
                 else if (p.getCoutAmelioration() > this.partie.getOr().get()) {
-                    this.bulleAmelioration.setText("Plus d'or !");
-                    this.bulleAmelioration.setStyle("-fx-background-color: darkgrey; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;");
+                    texte = "Plus d'or !";
+                    deco = "-fx-background-color: darkgrey; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;";
                 }
                 else {
-                    this.bulleAmelioration.setText(p.getCoutAmelioration() + " pieces");
-                    this.bulleAmelioration.setStyle("-fx-background-color: lightblue; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;");
+                    texte = p.getCoutAmelioration() + " pieces";
+                    deco = "-fx-background-color: lightblue; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;";
                 }
+                this.bulleAmelioration.setText(texte);
+                this.bulleAmelioration.setStyle(deco);
 
                 this.bulleAmelioration.setVisible(true);
                 this.bulleAmelioration.toFront();
@@ -49,7 +54,7 @@ public class GestionnaireClic {
                 if (p.getNiveau() < p.getNivMax()) {
                     partie.selectionnerPiege(p);
 
-                    executerActionSurPiegeSelectionne();
+                    partie.executerActionSurPiegeSelectionne();
 
                     Image nouvelleImage = gestionnaireImages.getImagePour(type + p.getNiveau());
                     if (nouvelleImage != null) {
@@ -64,19 +69,5 @@ public class GestionnaireClic {
         });
     }
 
-    public void executerActionSurPiegeSelectionne() {
-        Piege piege = partie.getPiegeSelectionne();
 
-        if (piege != null) {
-            int cout = piege.getCoutAmelioration();
-            if (partie.getOr().get() >= cout && piege.getNiveau() < 5) {
-                partie.depenserOr(cout);
-                piege.amelioration();
-            } else {
-                System.out.println("Pas assez d'or pour améliorer !");
-            }
-
-            partie.deselectionner();
-        }
-    }
 }
