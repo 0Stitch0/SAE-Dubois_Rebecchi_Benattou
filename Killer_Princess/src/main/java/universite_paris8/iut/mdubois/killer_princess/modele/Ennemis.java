@@ -20,15 +20,13 @@ public class Ennemis extends Entite {
 
         if (esquive) {
             deplY = directionEsquive;
-
-            // Chemin tout droit libre ? → stop esquive
+            // si pa sd'obstacle devant avance tout droit
             double cheminDroit = getX() + (deplX * getVitesse());
             if (!carteEn.estObstacle(cheminDroit, getY(), 30, 40)) {
                 esquive = false;
                 deplY = 0;
             }
-
-            // Sécurité : timer au cas où il reste bloqué
+            // secu si reste bloque y a un timer
             dureeEsquive--;
             if (dureeEsquive <= 0) {
                 esquive = false;
@@ -42,7 +40,7 @@ public class Ennemis extends Entite {
     }
 
     private void gererCollision(){
-        double nextX = getX() + (deplX * getVitesse()); // ← avec la vitesse
+        double nextX = getX() + (deplX * getVitesse());
         double nextY = getY() + (deplY * getVitesse());
 
         if (carteEn.estObstacle(nextX, nextY, 30, 40)) {
@@ -53,7 +51,7 @@ public class Ennemis extends Entite {
     public void declencherEsquive(){
         if (!esquive) {
             esquive = true;
-            dureeEsquive = 80;
+            dureeEsquive = 18;
             directionEsquive = (Math.random() < 0.5) ? 1 : -1;
         }
     }
