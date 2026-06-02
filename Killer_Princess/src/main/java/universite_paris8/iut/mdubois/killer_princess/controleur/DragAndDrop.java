@@ -49,23 +49,21 @@ public class DragAndDrop {
             ImageView boutonClique = (ImageView) event.getSource();
             String libelleObjet = boutonClique.getId();
 
-            if (partie.getOr().get() < fabriquePiege.getCoutPour(libelleObjet)) {
+            if (partie.getOr().get() >= fabriquePiege.getCoutPour(libelleObjet)) {
+                Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
+                String urlImage = boutonClique.getImage().getUrl();
+                javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(urlImage, 64, 64, true, true);
+
+                db.setDragView(imageFantome);
+                db.setDragViewOffsetX(32);
+                db.setDragViewOffsetY(32);
+
+                ClipboardContent content = new ClipboardContent();
+                content.putString(libelleObjet);
+                db.setContent(content);
+
                 event.consume();
-                return;
             }
-            Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
-            String urlImage = boutonClique.getImage().getUrl();
-            javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(urlImage, 64, 64, true, true);
-
-            db.setDragView(imageFantome);
-            db.setDragViewOffsetX(32);
-            db.setDragViewOffsetY(32);
-
-            ClipboardContent content = new ClipboardContent();
-            content.putString(libelleObjet);
-            db.setContent(content);
-
-            event.consume();
         };
         for (ImageView bouton : boutonsBoutique) {
             bouton.setOnDragDetected(auDragSurBouton);
