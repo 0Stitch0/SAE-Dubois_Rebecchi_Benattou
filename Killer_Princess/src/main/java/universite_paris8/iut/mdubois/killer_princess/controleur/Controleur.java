@@ -37,8 +37,8 @@ public class Controleur implements Initializable {
     private Jeu partie;
     @FXML
     private Pane paneEntitee;
-   // @FXML
- //   private ImageView ennemie;
+    // @FXML
+    //   private ImageView ennemie;
     @FXML private VBox cartePiege1;
     @FXML private VBox cartePiege2;
     @FXML private VBox cartePiege3;
@@ -104,13 +104,29 @@ public class Controleur implements Initializable {
 
         KeyFrame kf = new KeyFrame(
                 // on définit le FPS (nbre de frame par seconde)
-             Duration.seconds(0.017),
+                Duration.seconds(0.017),
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
-                        ennemis.mouvementAutoVersObjctif();
+                    ennemis.mouvementAutoVersObjctif();
                     temps++;
                 })
         );
         gameLoop.getKeyFrames().add(kf);
+    }
+
+    @FXML
+    public void basculerPause(){
+        this.isPaused = !this.isPaused;
+        if(this.isPaused){
+            gameLoop.pause();
+        }
+        else{
+            gameLoop.play();
+        }
+    }
+
+
+    public boolean isPaused(){
+        return this.isPaused;
     }
 }
