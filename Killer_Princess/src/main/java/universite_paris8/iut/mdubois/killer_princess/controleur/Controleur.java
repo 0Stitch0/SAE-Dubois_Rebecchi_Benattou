@@ -11,10 +11,8 @@ import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
-import universite_paris8.iut.mdubois.killer_princess.controleur.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
@@ -33,7 +31,7 @@ public class Controleur implements Initializable {
     private int currentWave = 1;
     private boolean isPaused = false;
     private ArrayList<Entite> listEntite;
-    private FabriquePiege fabriquePiege;
+    private VueFabriquePiege vueFabriquePiege;
     private Jeu partie;
     @FXML
     private Pane paneEntitee;
@@ -68,8 +66,8 @@ public class Controleur implements Initializable {
         vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
         listEntite = new ArrayList<>();
         listEntite.add(ennemis);
-        this.fabriquePiege = new FabriquePiege();
-        DragAndDrop gnd = new DragAndDrop(carte, panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege);
+        this.vueFabriquePiege = new VueFabriquePiege();
+        DragAndDrop gnd = new DragAndDrop(carte, panneauTuile, vueFabriquePiege, paneEntitee, partie, vuePiege);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS,TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();

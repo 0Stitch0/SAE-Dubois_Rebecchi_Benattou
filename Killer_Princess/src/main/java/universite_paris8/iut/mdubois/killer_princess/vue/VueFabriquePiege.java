@@ -1,14 +1,14 @@
-package universite_paris8.iut.mdubois.killer_princess.controleur;
+package universite_paris8.iut.mdubois.killer_princess.vue;
 
 import javafx.scene.image.Image;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 
 import java.util.HashMap;
 
-public class FabriquePiege {
+public class VueFabriquePiege {
     private HashMap<String, Image> imagesPieges;
 
-    public FabriquePiege() {
+    public VueFabriquePiege() {
         this.imagesPieges = new HashMap<>();
         initialiserImages();
     }

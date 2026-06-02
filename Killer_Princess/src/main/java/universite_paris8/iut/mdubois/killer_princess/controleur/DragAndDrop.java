@@ -13,22 +13,22 @@ import universite_paris8.iut.mdubois.killer_princess.vue.*;
 public class DragAndDrop {
     private Carte carte;
     private TilePane panneauTuile;
-    private FabriquePiege fabriquePiege;
-    private VueUpdate gestionnaireImages;
+    private VueFabriquePiege vueFabriquePiege;
+    private VueUpdatePiege gestionnaireImages;
     private Pane pan;
     private Jeu partie;
     private VuePiege vuePiege;
     private Button bulleAmelioration;
     private GestionnaireClic gestionnaireClic;
 
-    public DragAndDrop(Carte carte, TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
+    public DragAndDrop(Carte carte, TilePane panneauTuile, VueFabriquePiege vueFabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
         this.carte = carte;
         this.panneauTuile = panneauTuile;
-        this.fabriquePiege = fabriquePiege;
+        this.vueFabriquePiege = vueFabriquePiege;
         this.pan = pan;
         this.partie = partie;
         this.vuePiege = vuePiege;
-        this.gestionnaireImages = new VueUpdate();
+        this.gestionnaireImages = new VueUpdatePiege();
         this.bulleAmelioration = new Button();
 
         if (pan != null) {
@@ -49,7 +49,7 @@ public class DragAndDrop {
             ImageView boutonClique = (ImageView) event.getSource();
             String libelleObjet = boutonClique.getId();
 
-            if (partie.getOr().get() < fabriquePiege.getCoutPour(libelleObjet)) {
+            if (partie.getOr().get() < vueFabriquePiege.getCoutPour(libelleObjet)) {
                 event.consume();
                 return;
             }
@@ -73,7 +73,7 @@ public class DragAndDrop {
     }
 
     private void placerPiege(String type, int col, int lig) {
-        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
+        Piege nouveauPiege = vueFabriquePiege.creerInstancePiege(type);
 
         if (nouveauPiege != null) {
             nouveauPiege.setX(col);
@@ -86,7 +86,7 @@ public class DragAndDrop {
 
     private void afficherPiegeSurMap(int col, int lig, String type, Piege p) {
         int tailleTuile = carte.getTailleTuile();
-        ImageView imageSurMap = new ImageView(fabriquePiege.getImagePour(type));
+        ImageView imageSurMap = new ImageView(vueFabriquePiege.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
         imageSurMap.setLayoutX(col * tailleTuile);
@@ -97,7 +97,6 @@ public class DragAndDrop {
         if (pan != null) {
             vuePiege.ajouterPiege(imageSurMap);
         }
-        System.out.println(" créé [" + col + "," + lig + "]");
         //partie.affichage();
     }
 

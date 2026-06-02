@@ -3,10 +3,10 @@ package universite_paris8.iut.mdubois.killer_princess.vue;
 import javafx.scene.image.Image;
 import java.util.HashMap;
 
-public class VueUpdate {
+public class VueUpdatePiege {
     private HashMap<String, Image> imagesPieges;
 
-    public VueUpdate() {
+    public VueUpdatePiege() {
         this.imagesPieges = new HashMap<>();
         initialiserImages();
     }

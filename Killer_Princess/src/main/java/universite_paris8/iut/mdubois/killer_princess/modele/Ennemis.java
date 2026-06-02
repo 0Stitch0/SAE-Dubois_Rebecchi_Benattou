@@ -57,7 +57,6 @@ public class Ennemis extends Entite {
         double nextX = getX() + (deplX * getVitesse());
         double nextY = getY() + (deplY * getVitesse());
 
-
         int col = (int) (nextX/32);
         int lig = (int) (nextY/32);
 
