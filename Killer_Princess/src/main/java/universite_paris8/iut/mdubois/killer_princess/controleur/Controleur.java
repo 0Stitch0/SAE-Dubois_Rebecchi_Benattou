@@ -22,6 +22,7 @@ public class Controleur implements Initializable {
     private Carte carte;
     private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
+    private VuePiege vuePiege;
     private Ennemis ennemis;
     private int temps;
     private Timeline gameLoop;
@@ -54,15 +55,16 @@ public class Controleur implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        partie = new Jeu();
         carte = new Carte();
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-        ennemis = new Ennemis(7000, 390, carte, 3.0);
+        VuePiege vuePiege = new VuePiege(paneEntitee);
+        ennemis = new Ennemis(7000, 400, carte, 3.0, partie);
         vueEnnemis.getImageViewsEn().translateXProperty().bind(ennemis.getXProp());
         vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
         listEntite = new ArrayList<>();
         listEntite.add(ennemis);
-        partie = new Jeu();
         this.fabriquePiege = new FabriquePiege();
         DragAndDrop gnd = new DragAndDrop(carte, panneauTuile, fabriquePiege, paneEntitee, partie);
 
