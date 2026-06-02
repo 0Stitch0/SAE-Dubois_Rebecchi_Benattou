@@ -9,10 +9,13 @@ public class Jeu {
     private IntegerProperty or;
     private ArrayList<Piege> listePieges;
     private static final int OR_INITIAL = 200;
+    private Carte carte;
+    private Piege piegeSelectionne;
 
     public Jeu () {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
         this.listePieges = new ArrayList<>();
+        this.carte = new Carte();
     }
 
     public IntegerProperty getOr(){
@@ -51,6 +54,18 @@ public class Jeu {
         return caseOcc;
     }
 
+    public Piege getPiegeEn(int ligne, int colonne){
+        int i=0;
+
+        while(listePieges.size()>i && getXCase(listePieges.get(i))!=ligne && getYCase(listePieges.get(i))!=colonne) {
+            i++;
+        }
+        if(i>=listePieges.size()){
+            return null;
+        }
+        return listePieges.get(i);
+    };
+
     public void ajouterPiege(Piege p){
         listePieges.add(p);
     }
@@ -58,4 +73,64 @@ public class Jeu {
     public ArrayList<Piege> getListePieges(){
         return listePieges;
     }
+
+    public int getXCase(Piege p) {
+        int tailleTuile = carte.getTailleTuile();
+
+        int col = (int) (p.getX() / tailleTuile);
+
+        return col;
+    }
+
+    public int getYCase(Piege p) {
+        int tailleTuile = carte.getTailleTuile();
+
+        int lig = (int) (p.getY() / tailleTuile);
+
+        return lig;
+    }
+
+    /*@FXML
+    public void ameliorer(){
+        setOnMouseClicked()
+    }*/
+
+    public void selectionnerPiege(Piege p) {
+        this.piegeSelectionne = p;
+        if (p != null) {
+            System.out.println("Piège sélectionné" + " (Niveau " + p.getNiveau() + ")");
+        }
+    }
+
+    public Piege getPiegeSelectionne() {
+        return this.piegeSelectionne;
+    }
+
+    public void deselectionner() {
+        this.piegeSelectionne = null;
+    }
+
+    public void affichage(){
+        for(int i=0; i<listePieges.size(); i++){
+            Piege p = listePieges.get(i);
+            System.out.println("cout : " + p.getCout() + " " + "niveau : " + p.getNiveau() + " " + "degat " + p.getDegat());
+        }
+    }
+
+    public void executerActionSurPiegeSelectionne() {
+        Piege piege = getPiegeSelectionne();
+
+        if (piege != null) {
+            int cout = piege.getCoutAmelioration();
+            if (this.or.get() >= cout && piege.getNiveau() < 5) {
+                depenserOr(cout);
+                piege.amelioration();
+            } else {
+                System.out.println("Pas assez d'or pour améliorer !");
+            }
+
+            deselectionner();
+        }
+    }
+
 }

@@ -11,6 +11,7 @@ import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
+import universite_paris8.iut.mdubois.killer_princess.controleur.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
 import java.io.IOException;
@@ -24,6 +25,7 @@ public class Controleur implements Initializable {
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
     private Ennemis ennemis;
+    //@FXML private ImageView MAGMA;
     private int temps;
     private Timeline gameLoop;
     private int gold = 200;
@@ -51,6 +53,7 @@ public class Controleur implements Initializable {
     @FXML private ImageView MAGMA;
     @FXML private ImageView TOUR_ARCHERS;
     @FXML private ImageView CANON;
+
 
 
     @Override
