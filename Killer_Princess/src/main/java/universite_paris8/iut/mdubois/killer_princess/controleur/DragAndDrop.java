@@ -10,6 +10,7 @@ import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.modele.Carte;
 import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
 import universite_paris8.iut.mdubois.killer_princess.controleur.FabriquePiege;
+import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
 
 public class DragAndDrop {
     private Carte carte;
@@ -17,13 +18,15 @@ public class DragAndDrop {
     private FabriquePiege fabriquePiege;
     private Pane pan;
     private Jeu partie;
+    private VuePiege vuePiege;
 
-    public DragAndDrop(Carte carte, TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie) {
+    public DragAndDrop(Carte carte, TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
         this.carte = carte;
         this.panneauTuile = panneauTuile;
         this.fabriquePiege = fabriquePiege;
         this.pan = pan;
         this.partie = partie;
+        this.vuePiege = vuePiege;
     }
 
     public void configurerSourceDrag(ImageView... boutonsBoutique) {
@@ -75,7 +78,7 @@ public class DragAndDrop {
         imageSurMap.setLayoutY(lig * tailleTuile);
 
         if (pan != null) {
-            pan.getChildren().add(imageSurMap);
+            vuePiege.ajouterPiege(imageSurMap);
         }
         System.out.println(" créé [" + col + "," + lig + "]");
     }
