@@ -5,14 +5,14 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
-import universite_paris8.iut.mdubois.killer_princess.vue.VueUpdate;
+import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
 
 public class GestionnaireClic {
     private Jeu partie;
-    private VueUpdate gestionnaireImages;
+    private VuePiege gestionnaireImages;
     private Button bulleAmelioration;
 
-    public GestionnaireClic(Jeu partie, VueUpdate gestionnaireImages, Button bulleAmelioration) {
+    public GestionnaireClic(Jeu partie, VuePiege gestionnaireImages, Button bulleAmelioration) {
         this.partie = partie;
         this.gestionnaireImages = gestionnaireImages;
         this.bulleAmelioration = bulleAmelioration;
