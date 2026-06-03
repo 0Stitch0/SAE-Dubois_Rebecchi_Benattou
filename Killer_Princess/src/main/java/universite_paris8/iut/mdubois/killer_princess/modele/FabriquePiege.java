@@ -39,8 +39,4 @@ public class FabriquePiege {
         }
         return 0;
     }
-
-    public Image getImagePour(String type) {
-        return imagesPieges.get(type);
-    }
 }

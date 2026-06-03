@@ -31,7 +31,7 @@ public class Controleur implements Initializable {
     private int currentWave = 1;
     private boolean isPaused = false;
     private ArrayList<Entite> listEntite;
-    private VueFabriquePiege vueFabriquePiege;
+    private FabriquePiege fabriquePiege;
     private Jeu partie;
     @FXML
     private Pane paneEntitee;
@@ -66,8 +66,8 @@ public class Controleur implements Initializable {
         vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
         listEntite = new ArrayList<>();
         listEntite.add(ennemis);
-        this.vueFabriquePiege = new VueFabriquePiege();
-        DragAndDrop gnd = new DragAndDrop(carte, panneauTuile, vueFabriquePiege, paneEntitee, partie, vuePiege);
+        this.fabriquePiege = new FabriquePiege();
+        DragAndDrop gnd = new DragAndDrop(carte, panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS,TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();

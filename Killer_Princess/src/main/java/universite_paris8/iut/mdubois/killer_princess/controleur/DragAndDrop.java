@@ -13,22 +13,22 @@ import universite_paris8.iut.mdubois.killer_princess.vue.*;
 public class DragAndDrop {
     private Carte carte;
     private TilePane panneauTuile;
-    private VueFabriquePiege vueFabriquePiege;
-    private VueUpdatePiege gestionnaireImages;
+    private FabriquePiege fabriquePiege;
+    private VuePiege gestionnaireImages;
     private Pane pan;
     private Jeu partie;
     private VuePiege vuePiege;
     private Button bulleAmelioration;
     private GestionnaireClic gestionnaireClic;
 
-    public DragAndDrop(Carte carte, TilePane panneauTuile, VueFabriquePiege vueFabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
+    public DragAndDrop(Carte carte, TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
         this.carte = carte;
         this.panneauTuile = panneauTuile;
-        this.vueFabriquePiege = vueFabriquePiege;
+        this.fabriquePiege = fabriquePiege;
         this.pan = pan;
         this.partie = partie;
         this.vuePiege = vuePiege;
-        this.gestionnaireImages = new VueUpdatePiege();
+        this.gestionnaireImages = new VuePiege(pan);
         this.bulleAmelioration = new Button();
 
         if (pan != null) {
@@ -49,23 +49,21 @@ public class DragAndDrop {
             ImageView boutonClique = (ImageView) event.getSource();
             String libelleObjet = boutonClique.getId();
 
-            if (partie.getOr().get() < vueFabriquePiege.getCoutPour(libelleObjet)) {
+            if (partie.getOr().get() >= fabriquePiege.getCoutPour(libelleObjet)) {
+                Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
+                String urlImage = boutonClique.getImage().getUrl();
+                javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(urlImage, 64, 64, true, true);
+
+                db.setDragView(imageFantome);
+                db.setDragViewOffsetX(32);
+                db.setDragViewOffsetY(32);
+
+                ClipboardContent content = new ClipboardContent();
+                content.putString(libelleObjet);
+                db.setContent(content);
+
                 event.consume();
-                return;
             }
-            Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
-            String urlImage = boutonClique.getImage().getUrl();
-            javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(urlImage, 64, 64, true, true);
-
-            db.setDragView(imageFantome);
-            db.setDragViewOffsetX(32);
-            db.setDragViewOffsetY(32);
-
-            ClipboardContent content = new ClipboardContent();
-            content.putString(libelleObjet);
-            db.setContent(content);
-
-            event.consume();
         };
         for (ImageView bouton : boutonsBoutique) {
             bouton.setOnDragDetected(auDragSurBouton);
@@ -73,7 +71,7 @@ public class DragAndDrop {
     }
 
     private void placerPiege(String type, int col, int lig) {
-        Piege nouveauPiege = vueFabriquePiege.creerInstancePiege(type);
+        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
 
         if (nouveauPiege != null) {
             nouveauPiege.setX(col);
@@ -86,7 +84,7 @@ public class DragAndDrop {
 
     private void afficherPiegeSurMap(int col, int lig, String type, Piege p) {
         int tailleTuile = carte.getTailleTuile();
-        ImageView imageSurMap = new ImageView(vueFabriquePiege.getImagePour(type));
+        ImageView imageSurMap = new ImageView(vuePiege.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
         imageSurMap.setLayoutX(col * tailleTuile);
@@ -95,8 +93,9 @@ public class DragAndDrop {
         gestionnaireClic.configurerClic(imageSurMap, lig*tailleTuile, col*tailleTuile, type, p);
 
         if (pan != null) {
-            vuePiege.ajouterPiege(imageSurMap);
+            pan.getChildren().add(imageSurMap);
         }
+        System.out.println(" créé [" + col + "," + lig + "]");
         //partie.affichage();
     }
 

@@ -5,16 +5,16 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
-import universite_paris8.iut.mdubois.killer_princess.vue.VueUpdatePiege;
+import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
 
 public class GestionnaireClic {
     private Jeu partie;
-    private VueUpdatePiege gestionnaireImages;
+    private VuePiege vuePiege;
     private Button bulleAmelioration;
 
-    public GestionnaireClic(Jeu partie, VueUpdatePiege gestionnaireImages, Button bulleAmelioration) {
+    public GestionnaireClic(Jeu partie, VuePiege gestionnaireImages, Button bulleAmelioration) {
         this.partie = partie;
-        this.gestionnaireImages = gestionnaireImages;
+        this.vuePiege = gestionnaireImages;
         this.bulleAmelioration = bulleAmelioration;
         this.bulleAmelioration.setVisible(false);
     }
@@ -57,7 +57,7 @@ public class GestionnaireClic {
 
                     partie.executerActionSurPiegeSelectionne();
 
-                    Image nouvelleImage = gestionnaireImages.getImagePour(type + p.getNiveau());
+                    Image nouvelleImage = vuePiege.getImagePour(type + p.getNiveau());
                     if (nouvelleImage != null) {
                         imageSurMap.setImage(nouvelleImage);
                     }
