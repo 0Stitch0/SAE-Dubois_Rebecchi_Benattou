@@ -11,24 +11,23 @@ import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
 public class DragAndDrop {
-    private Carte carte;
+    public final static int tailleTuile=32;
     private TilePane panneauTuile;
     private FabriquePiege fabriquePiege;
-    private VueUpdate gestionnaireImages;
+    private VuePiege gestionnaireImages;
     private Pane pan;
     private Jeu partie;
     private VuePiege vuePiege;
     private Button bulleAmelioration;
     private GestionnaireClic gestionnaireClic;
 
-    public DragAndDrop(Carte carte, TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
-        this.carte = carte;
+    public DragAndDrop(TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
         this.panneauTuile = panneauTuile;
         this.fabriquePiege = fabriquePiege;
         this.pan = pan;
         this.partie = partie;
         this.vuePiege = vuePiege;
-        this.gestionnaireImages = new VueUpdate();
+        this.gestionnaireImages = new VuePiege(pan);
         this.bulleAmelioration = new Button();
 
         if (pan != null) {
@@ -83,8 +82,7 @@ public class DragAndDrop {
     }
 
     private void afficherPiegeSurMap(int col, int lig, String type, Piege p) {
-        int tailleTuile = carte.getTailleTuile();
-        ImageView imageSurMap = new ImageView(fabriquePiege.getImagePour(type));
+        ImageView imageSurMap = new ImageView(vuePiege.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
         imageSurMap.setLayoutX(col * tailleTuile);
@@ -93,7 +91,7 @@ public class DragAndDrop {
         gestionnaireClic.configurerClic(imageSurMap, lig*tailleTuile, col*tailleTuile, type, p);
 
         if (pan != null) {
-            vuePiege.ajouterPiege(imageSurMap);
+            pan.getChildren().add(imageSurMap);
         }
         System.out.println(" créé [" + col + "," + lig + "]");
         //partie.affichage();
@@ -115,7 +113,6 @@ public class DragAndDrop {
 
                 double xSouris = event.getX();
                 double ySouris = event.getY();
-                int tailleTuile = carte.getTailleTuile();
 
                 int col = (int) (xSouris / tailleTuile);
                 int lig = (int) (ySouris / tailleTuile);
