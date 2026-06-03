@@ -22,8 +22,7 @@ public class Controleur implements Initializable {
     private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
-    private Ennemis ennemis;
-    //@FXML private ImageView MAGMA;
+    private Ennemi ennemis;
     private int temps;
     private Timeline gameLoop;
     private int gold = 200;
@@ -33,8 +32,7 @@ public class Controleur implements Initializable {
     private ArrayList<Entite> listEntite;
     private FabriquePiege fabriquePiege;
     private Jeu partie;
-    @FXML
-    private Pane paneEntitee;
+    @FXML private Pane paneEntitee;
     // @FXML
     //   private ImageView ennemie;
     @FXML private VBox cartePiege1;
@@ -61,7 +59,7 @@ public class Controleur implements Initializable {
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
         VuePiege vuePiege = new VuePiege(paneEntitee);
-        ennemis = new Ennemis(7000, 400, carte, 3.0, partie);
+        ennemis = new Ennemi(7000, 400, carte, 3.0, partie);
         vueEnnemis.getImageViewsEn().translateXProperty().bind(ennemis.getXProp());
         vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
         listEntite = new ArrayList<>();
@@ -122,7 +120,6 @@ public class Controleur implements Initializable {
             gameLoop.play();
         }
     }
-
 
     public boolean isPaused(){
         return this.isPaused;
