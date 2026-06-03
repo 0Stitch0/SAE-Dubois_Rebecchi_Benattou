@@ -67,7 +67,7 @@ public class Controleur implements Initializable {
         listEntite = new ArrayList<>();
         listEntite.add(ennemis);
         this.fabriquePiege = new FabriquePiege();
-        DragAndDrop gnd = new DragAndDrop(carte, panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege);
+        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS,TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();

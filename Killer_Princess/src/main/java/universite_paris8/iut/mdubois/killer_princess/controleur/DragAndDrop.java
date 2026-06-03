@@ -11,7 +11,7 @@ import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
 public class DragAndDrop {
-    private Carte carte;
+    public final static int tailleTuile=32;
     private TilePane panneauTuile;
     private FabriquePiege fabriquePiege;
     private VuePiege gestionnaireImages;
@@ -21,8 +21,7 @@ public class DragAndDrop {
     private Button bulleAmelioration;
     private GestionnaireClic gestionnaireClic;
 
-    public DragAndDrop(Carte carte, TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
-        this.carte = carte;
+    public DragAndDrop(TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
         this.panneauTuile = panneauTuile;
         this.fabriquePiege = fabriquePiege;
         this.pan = pan;
@@ -83,7 +82,6 @@ public class DragAndDrop {
     }
 
     private void afficherPiegeSurMap(int col, int lig, String type, Piege p) {
-        int tailleTuile = carte.getTailleTuile();
         ImageView imageSurMap = new ImageView(vuePiege.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
@@ -115,7 +113,6 @@ public class DragAndDrop {
 
                 double xSouris = event.getX();
                 double ySouris = event.getY();
-                int tailleTuile = carte.getTailleTuile();
 
                 int col = (int) (xSouris / tailleTuile);
                 int lig = (int) (ySouris / tailleTuile);
