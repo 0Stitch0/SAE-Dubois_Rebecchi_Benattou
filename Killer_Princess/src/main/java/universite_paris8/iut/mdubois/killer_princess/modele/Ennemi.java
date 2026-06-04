@@ -27,7 +27,6 @@ public class Ennemi extends Entite {
 
         if (esquive) {
             deplY = directionEsquive;
-            // si pas d'obstacle devant avance tout droit
             double cheminDroit = getX() + (deplX * getVitesse());
             if (!carteEn.estObstacle(cheminDroit, getY(), 30, 40)) {
                 esquive = false;
