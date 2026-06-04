@@ -11,7 +11,7 @@ public class Lanceur  extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        FXMLLoader fxmlLoader = new FXMLLoader(Lanceur.class.getResource("view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Lanceur.class.getResource("viewMenu.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 965, 840);
         stage.setTitle("Killer Princess - Tower Defense");
         stage.setScene(scene);

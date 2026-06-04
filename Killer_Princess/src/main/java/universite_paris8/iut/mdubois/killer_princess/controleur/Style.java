@@ -2,6 +2,9 @@ package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.scene.layout.VBox;
 
+import javax.swing.text.html.ImageView;
+
+
 public class Style {
 
     public static void styleCarteHover(VBox cartePiege){
