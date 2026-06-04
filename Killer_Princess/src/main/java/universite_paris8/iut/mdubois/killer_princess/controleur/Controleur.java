@@ -22,7 +22,7 @@ public class Controleur implements Initializable {
     private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
-    private Ennemis ennemis;
+    private Ennemi ennemis;
     //@FXML private ImageView MAGMA;
     private int temps;
     private Timeline gameLoop;
@@ -61,7 +61,7 @@ public class Controleur implements Initializable {
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
         VuePiege vuePiege = new VuePiege(paneEntitee);
-        ennemis = new Ennemis(7000, 400, carte, 3.0, partie);
+        ennemis = new Ennemi(7000, 400, carte, 3.0, partie);
         vueEnnemis.getImageViewsEn().translateXProperty().bind(ennemis.getXProp());
         vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
         listEntite = new ArrayList<>();
