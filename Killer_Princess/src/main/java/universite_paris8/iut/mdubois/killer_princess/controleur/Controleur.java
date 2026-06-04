@@ -23,8 +23,10 @@ public class Controleur implements Initializable {
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
     private Ennemi ennemis;
+    //@FXML private ImageView MAGMA;
     private int temps;
     private Timeline gameLoop;
+    private int gold = 200;
     private int enemiesKilled = 0;
     private int currentWave = 1;
     private boolean isPaused = false;
