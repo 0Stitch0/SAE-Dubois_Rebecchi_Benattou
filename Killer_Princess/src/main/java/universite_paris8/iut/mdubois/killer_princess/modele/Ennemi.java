@@ -47,6 +47,7 @@ public class Ennemi extends Entite {
         if (attaque){
             attaque();
         }
+
         super.deplacement(deplX, deplY);
     }
 

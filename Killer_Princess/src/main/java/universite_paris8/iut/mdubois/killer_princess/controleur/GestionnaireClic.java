@@ -9,12 +9,12 @@ import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
 
 public class GestionnaireClic {
     private Jeu partie;
-    private VuePiege gestionnaireImages;
+    private VuePiege vuePiege;
     private Button bulleAmelioration;
 
     public GestionnaireClic(Jeu partie, VuePiege gestionnaireImages, Button bulleAmelioration) {
         this.partie = partie;
-        this.gestionnaireImages = gestionnaireImages;
+        this.vuePiege = gestionnaireImages;
         this.bulleAmelioration = bulleAmelioration;
         this.bulleAmelioration.setVisible(false);
     }
@@ -57,7 +57,7 @@ public class GestionnaireClic {
 
                     partie.executerActionSurPiegeSelectionne();
 
-                    Image nouvelleImage = gestionnaireImages.getImagePour(type + p.getNiveau());
+                    Image nouvelleImage = vuePiege.getImagePour(type + p.getNiveau());
                     if (nouvelleImage != null) {
                         imageSurMap.setImage(nouvelleImage);
                     }

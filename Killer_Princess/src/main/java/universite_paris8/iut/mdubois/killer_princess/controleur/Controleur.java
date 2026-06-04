@@ -25,7 +25,6 @@ public class Controleur implements Initializable {
     private Ennemi ennemis;
     private int temps;
     private Timeline gameLoop;
-    private int gold = 200;
     private int enemiesKilled = 0;
     private int currentWave = 1;
     private boolean isPaused = false;
@@ -33,8 +32,7 @@ public class Controleur implements Initializable {
     private FabriquePiege fabriquePiege;
     private Jeu partie;
     @FXML private Pane paneEntitee;
-    // @FXML
-    //   private ImageView ennemie;
+    //@FXML private ImageView ennemie;
     @FXML private VBox cartePiege1;
     @FXML private VBox cartePiege2;
     @FXML private VBox cartePiege3;
@@ -100,10 +98,10 @@ public class Controleur implements Initializable {
 
         KeyFrame kf = new KeyFrame(
                 // on définit le FPS (nbre de frame par seconde)
-                Duration.seconds(0.017),
+             Duration.seconds(0.017),
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
-                    ennemis.mouvementAutoVersObjctif();
+                        ennemis.mouvementAutoVersObjctif();
                     temps++;
                 })
         );
