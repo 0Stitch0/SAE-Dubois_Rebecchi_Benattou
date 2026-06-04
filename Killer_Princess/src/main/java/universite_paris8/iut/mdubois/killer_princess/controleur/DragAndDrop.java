@@ -13,7 +13,7 @@ import universite_paris8.iut.mdubois.killer_princess.vue.*;
 public class DragAndDrop {
     public final static int tailleTuile=32;
     private TilePane panneauTuile;
-    private FabriquePiege fabriquePiege;
+    private FabriqueInstance fabriquePiege;
     private VuePiege gestionnaireImages;
     private Pane pan;
     private Jeu partie;
@@ -21,13 +21,13 @@ public class DragAndDrop {
     private Button bulleAmelioration;
     private GestionnaireClic gestionnaireClic;
 
-    public DragAndDrop(TilePane panneauTuile, FabriquePiege fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
+    public DragAndDrop(TilePane panneauTuile, FabriqueInstance fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege) {
         this.panneauTuile = panneauTuile;
         this.fabriquePiege = fabriquePiege;
         this.pan = pan;
         this.partie = partie;
         this.vuePiege = vuePiege;
-        this.gestionnaireImages = new VuePiege(pan);
+        this.gestionnaireImages = new VuePiege();
         this.bulleAmelioration = new Button();
 
         if (pan != null) {

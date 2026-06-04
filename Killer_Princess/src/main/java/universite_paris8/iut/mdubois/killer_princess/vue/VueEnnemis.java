@@ -10,13 +10,12 @@ import java.util.HashMap;
 
 public class VueEnnemis {
     private HashMap<Integer, Image> imageEn;
-    @FXML
-    private Pane paneEntitee;
+    @FXML private Pane paneEntitee;
     private ImageView imageViewsEn;
 
     public VueEnnemis(Pane paneEnnemie){
         imageEn = new HashMap<>();
-        this.paneEntitee= paneEntitee;
+        this.paneEntitee = paneEntitee;
         this.imageViewsEn = new ImageView();
         imageViewsEn.setFitHeight(35);
         imageViewsEn.setFitWidth(32);

@@ -4,33 +4,64 @@ import java.util.ArrayList;
 
 public class GestionnaireVagues {
     private ArrayList<Vague> vagues;
-    private Ennemi e;
+    private int vagueActuelle=0;
+    private int ennemiActuelle=0;
 
-
-    public GestionnaireVagues(Ennemi e) {
+    public GestionnaireVagues() {
         this.vagues = new ArrayList<>();
-        this.e = e;
+        genererVagues();
     }
 
     public ArrayList<Vague> getVagues() {
-        return vagues;
+        return this.vagues;
     }
 
-    public void setVagues(ArrayList<Vague> vagues) {
-        this.vagues = vagues;
-    }
-
-    public void gererVagues() {
+    public void genererVagues() {
         Vague v1 = new Vague(1);
-        v1.ajouterEnnemi(e);
-        vagues.add(v1);
+        v1.ajouterEnnemi("RAT",5);
+        v1.ajouterEnnemi("CHEVALIER",2);
+        this.vagues.add(v1);
 
         Vague v2 = new Vague(2);
-        v1.ajouterEnnemi(e);
-        vagues.add(v2);
+        v1.ajouterEnnemi("RAT", 3);
+        v1.ajouterEnnemi("SHREK",2);
+        this.vagues.add(v2);
 
-        Vague v3 = new Vague(3);
-        v1.ajouterEnnemi(e);
-        vagues.add(v3);
+        Vague v3 = new Vague(2);
+        v1.ajouterEnnemi("RAT",5);
+        v1.ajouterEnnemi("CHEVALIER",2);
+        v1.ajouterEnnemi("SHREK",1);
+        this.vagues.add(v3);
+
+        Vague v4 = new Vague(3);
+        v1.ajouterEnnemi("RAT",10);
+        v1.ajouterEnnemi("PRINCE",3);
+        this.vagues.add(v4);
+
+        //CHARMANT et INVINCIBLE
+    }
+
+    public Vague getVagueActuelle() {
+        return this.vagues.get(vagueActuelle);
+    }
+
+    public String appelProEnnemi(){
+        Vague v = this.vagues.get(vagueActuelle);
+        String eActuel = v.getEnnemis().get(ennemiActuelle);
+
+        this.ennemiActuelle++;
+        return eActuel;
+    }
+
+    public boolean vagueTerminee(){
+        Vague v = this.vagues.get(vagueActuelle);
+        return v.getEnnemis().size()<ennemiActuelle;
+    }
+
+    public void vagueSuivante(){
+        if(vagueTerminee()){
+            this.vagueActuelle++;
+            this.ennemiActuelle=0;
+        }
     }
 }

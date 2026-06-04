@@ -8,18 +8,30 @@ import java.util.ArrayList;
 public class Jeu {
     private IntegerProperty or;
     private ArrayList<Piege> listePieges;
+    private ArrayList<Ennemi> listeEnnemis;
     private static final int OR_INITIAL = 200;
     private Carte carte;
     private Piege piegeSelectionne;
+    private GestionnaireVagues gestionnaireVagues;
 
     public Jeu () {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
         this.listePieges = new ArrayList<>();
+        this.listeEnnemis = new ArrayList<>();
         this.carte = new Carte();
+        this.gestionnaireVagues = new GestionnaireVagues();
     }
 
     public IntegerProperty getOr(){
         return this.or;
+    }
+
+    public GestionnaireVagues getGestionnaireVagues() {
+        return this.gestionnaireVagues;
+    }
+
+    public Carte getCarte() {
+        return this.carte;
     }
 
     public void setOr(int valeur){
@@ -70,8 +82,16 @@ public class Jeu {
         listePieges.add(p);
     }
 
+    public void ajouterEnnemi(Ennemi e){
+        listeEnnemis.add(e);
+    }
+
     public ArrayList<Piege> getListePieges(){
         return listePieges;
+    }
+
+    public ArrayList<Ennemi> getListeEnnemis(){
+        return listeEnnemis;
     }
 
     public int getXCase(Piege p) {
@@ -132,5 +152,4 @@ public class Jeu {
             deselectionner();
         }
     }
-
 }

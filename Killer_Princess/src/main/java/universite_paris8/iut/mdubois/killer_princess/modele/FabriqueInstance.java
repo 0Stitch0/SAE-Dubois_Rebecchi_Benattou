@@ -1,14 +1,10 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
-import javafx.scene.image.Image;
+public class FabriqueInstance {
+    private Jeu partie;
 
-import java.util.HashMap;
-
-public class FabriquePiege {
-    private HashMap<String, Image> imagesPieges;
-
-    public FabriquePiege() {
-        this.imagesPieges = new HashMap<>();
+    public FabriqueInstance(Jeu partie) {
+        this.partie = partie;
     }
 
     //Crée le piège
@@ -26,6 +22,15 @@ public class FabriquePiege {
                 return new Magma();
             case "TRAPPE":
                 return new Trappe();
+            default:
+                return null;
+        }
+    }
+
+    public Ennemi creerInstanceEnnemi(String type, double x, double y) {
+        switch (type) {
+            case "RAT":
+                return new Rat(partie);
             default:
                 return null;
         }

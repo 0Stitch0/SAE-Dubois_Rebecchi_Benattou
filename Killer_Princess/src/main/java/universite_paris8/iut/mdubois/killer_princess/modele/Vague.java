@@ -4,14 +4,14 @@ import java.util.ArrayList;
 
 public class Vague {
     private int num;
-    private ArrayList<Ennemi> ennemis;
+    private ArrayList<String> ennemis;
 
     public Vague(int num) {
         this.num = num;
         ennemis = new ArrayList<>();
     }
 
-    public ArrayList<Ennemi> getEnnemis() {
+    public ArrayList<String> getEnnemis() {
         return ennemis;
     }
 
@@ -19,7 +19,9 @@ public class Vague {
         return num;
     }
 
-    public void ajouterEnnemi(Ennemi ennemi) {
-        ennemis.add(ennemi);
+    public void ajouterEnnemi(String ennemi, int quantite) {
+        for (int i = 0; i < quantite; i++) {
+            ennemis.add(ennemi);
+        }
     }
 }

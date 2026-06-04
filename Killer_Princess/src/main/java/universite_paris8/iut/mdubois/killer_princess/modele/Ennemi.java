@@ -1,24 +1,42 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
 public class Ennemi extends Entite {
-
     private Jeu partie;
     private boolean esquive;
     private boolean attaque;
     private Piege piegeCible;
     private int directionEsquive, dureeEsquive;
     private Carte carteEn;
-    private int deplX =-1; //va vers la droite sinon -1 pour aller vers la gauche
-    private int deplY =0; //pour aller en haut ou en bas
+    private int deplX = -1; //va vers la droite sinon -1 pour aller vers la gauche
+    private int deplY = 0; //pour aller en haut ou en bas
     private int temps = 0;
     private int vie;
+    private int degats;
+    private String nom;
 
-    public Ennemi(double x, double y, Carte carte, double vitesse, Jeu partie) {
-        super(x, y, carte, vitesse);
+    public Ennemi(double x, double y, double vitesse, Jeu partie, int vie, int degats, String nom) {
+        super(x, y, partie.getCarte(), vitesse);
         this.partie = partie;
-        this.carteEn=carte;
+        this.carteEn = partie.getCarte();
         esquive=false;
-        this.vie = 50;
+        this.vie = vie;
+        this.degats = degats;
+    }
+
+    public int getDegats(){
+        return degats;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public int getVie(){
+        return vie;
+    }
+
+    public void setVie(int vie){
+        this.vie = vie;
     }
 
     public void mouvementAutoVersObjctif() {

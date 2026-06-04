@@ -5,6 +5,7 @@ import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
@@ -29,8 +30,10 @@ public class Controleur implements Initializable {
     private int currentWave = 1;
     private boolean isPaused = false;
     private ArrayList<Entite> listEntite;
-    private FabriquePiege fabriquePiege;
+    private FabriqueInstance fabriquePiege;
     private Jeu partie;
+    private AppelVagues spawner;
+    private VuePiege gestionnaireImages;
     @FXML private Pane paneEntitee;
     //@FXML private ImageView ennemie;
     @FXML private VBox cartePiege1;
@@ -48,21 +51,20 @@ public class Controleur implements Initializable {
     @FXML private ImageView TOUR_ARCHERS;
     @FXML private ImageView CANON;
 
-
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         partie = new Jeu();
         carte = new Carte();
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-        VuePiege vuePiege = new VuePiege(paneEntitee);
-        ennemis = new Ennemi(7000, 400, carte, 3.0, partie);
+        spawner = new AppelVagues(partie);
+        this.gestionnaireImages = new VuePiege();
+        ennemis = new Ennemi(7000, 400, 3.0, partie, 50,12, "RAT");
         vueEnnemis.getImageViewsEn().translateXProperty().bind(ennemis.getXProp());
         vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
         listEntite = new ArrayList<>();
         listEntite.add(ennemis);
-        this.fabriquePiege = new FabriquePiege();
+        this.fabriquePiege = new FabriqueInstance(partie);
         DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS,TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
@@ -121,5 +123,26 @@ public class Controleur implements Initializable {
 
     public boolean isPaused(){
         return this.isPaused;
+    }
+
+    @FXML
+    public void boutonTestSpawnClique() {
+        Ennemi monstreMetier = this.spawner.spawnUnEnnemi();
+
+        if (monstreMetier != null) {
+            creerAffichageEnnemiGraphique(monstreMetier);
+        }
+    }
+
+    private void creerAffichageEnnemiGraphique(Ennemi monstre) {
+        ImageView imageMonstre = new ImageView();
+
+        Image texture = gestionnaireImages.getImagePour(monstre.getNom());
+        imageMonstre.setImage(texture);
+
+        imageMonstre.setLayoutX(monstre.getX());
+        imageMonstre.setLayoutY(monstre.getY());
+
+        this.paneEntitee.getChildren().add(imageMonstre);
     }
 }
