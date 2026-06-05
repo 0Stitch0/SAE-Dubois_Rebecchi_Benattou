@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<Pane prefHeight="840.0" prefWidth="965.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.ControleurMenu">
+<Pane fx:id="root" prefHeight="840.0" prefWidth="965.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.ControleurMenu">
     <Pane prefHeight="844.0" prefWidth="969.0">
         <Pane prefHeight="400.0" prefWidth="608.0">
             <ImageView fitHeight="840.0" fitWidth="972.0" layoutX="-6.0">
@@ -23,7 +23,7 @@
                <Insets bottom="100.0" />
             </VBox.margin>
             </ImageView>
-            <ImageView fx:id="start" fitHeight="87.0" fitWidth="159.0" preserveRatio="true">
+            <ImageView fx:id="start" onMouseClicked="#startGame" fitHeight="87.0" fitWidth="159.0" preserveRatio="true">
                 <Image url="@Menu/Start.png" />
             </ImageView>
             <ImageView fx:id="how" fitHeight="121.0" fitWidth="340.0" preserveRatio="true">
