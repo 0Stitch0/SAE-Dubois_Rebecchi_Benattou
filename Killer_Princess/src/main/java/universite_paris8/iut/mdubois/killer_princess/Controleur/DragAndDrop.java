@@ -1,4 +1,4 @@
-package universite_paris8.iut.mdubois.killer_princess.controleur;
+package universite_paris8.iut.mdubois.killer_princess.Controleur;
 
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;

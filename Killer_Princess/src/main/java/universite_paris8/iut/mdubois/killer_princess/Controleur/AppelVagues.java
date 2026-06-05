@@ -1,4 +1,4 @@
-package universite_paris8.iut.mdubois.killer_princess.controleur;
+package universite_paris8.iut.mdubois.killer_princess.Controleur;
 
 import javafx.fxml.FXML;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
