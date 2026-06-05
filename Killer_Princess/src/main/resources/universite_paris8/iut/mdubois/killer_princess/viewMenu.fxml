@@ -32,7 +32,7 @@
             <ImageView fx:id="settings" fitHeight="97.0" fitWidth="208.0" preserveRatio="true">
                 <Image url="@Menu/Settings.png" />
             </ImageView>
-            <ImageView fx:id="quit" fitHeight="88.0" fitWidth="159.0" preserveRatio="true">
+            <ImageView fx:id="quit" onMouseClicked="#quitJeu" fitHeight="88.0" fitWidth="159.0" preserveRatio="true">
                 <Image url="@Menu/Quit.png" />
             </ImageView>
         </VBox>

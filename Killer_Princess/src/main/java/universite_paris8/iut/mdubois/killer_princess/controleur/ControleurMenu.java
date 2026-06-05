@@ -1,5 +1,6 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -39,5 +40,10 @@ public class ControleurMenu implements Initializable {
         stage.setScene(new Scene(rootJeu));
         stage.show();
 
+    }
+
+    @FXML
+    public void quitJeu(){
+        Platform.exit();
     }
 }
