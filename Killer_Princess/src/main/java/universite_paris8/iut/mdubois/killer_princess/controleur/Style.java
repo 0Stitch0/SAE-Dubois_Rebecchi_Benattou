@@ -1,8 +1,10 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.scene.layout.VBox;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.image.ImageView;
+import universite_paris8.iut.mdubois.killer_princess.modele.Son;
+
+import java.net.URL;
 
 
 public class Style {
@@ -20,13 +22,13 @@ public class Style {
             cartePiege.setScaleY(1);
         });
     }
-
-    public static void styleMenuHover(ImageView imageMenu){
-        //changement nom carte piège
-
+    public static void styleMenuBouton(ImageView imageMenu){
+        URL son = Style.class.getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/Selection.wav");
         imageMenu.setOnMouseEntered(e-> {
             imageMenu.setScaleX(1.15);
             imageMenu.setScaleY(1.15);
+            Son.bruitage(son);;
+
         });
 
         imageMenu.setOnMouseExited( e-> {
