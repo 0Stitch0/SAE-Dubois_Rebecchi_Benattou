@@ -47,6 +47,9 @@
     <!-- Achat piège-->
    <bottom>
       <StackPane style="-fx-background-color: grey; -fx-padding: 10;" >
+          <ImageView fitHeight="200" fitWidth="965">
+              <Image url="@Chateau/Muraille.png"></Image>
+          </ImageView>
           <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="BOTTOM_CENTER" style="-fx-padding: 5">
               <children>
                   <!-- Squelette -->
