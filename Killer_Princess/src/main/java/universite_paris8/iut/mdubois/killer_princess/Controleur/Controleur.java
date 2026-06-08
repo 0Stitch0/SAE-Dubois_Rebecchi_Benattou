@@ -182,10 +182,10 @@ public class Controleur implements Initializable {
                     ));
                     pauseInterVague.setCycleCount(1); // On ne le fait tourner qu'une seule fois
                     pauseInterVague.play();
+                } else {
+                    System.out.println("Félicitations, toutes les vagues sont terminées ! Fin de la partie.");
+                    partieTerminee = true;
                 }
-            } else {
-                System.out.println("Félicitations, toutes les vagues sont terminées ! Fin de la partie.");
-                partieTerminee = true;
             }
         }
     }
