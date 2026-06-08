@@ -132,7 +132,6 @@ public class Jeu {
         }
     }
 
-
     public void passerAVagueSuivante() {
         this.vague.set(this.vague.get() + 1);
         System.out.println("Passage à la vague numéro : " + this.vague);

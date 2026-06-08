@@ -34,6 +34,7 @@ public class Controleur implements Initializable {
     private AppelVagues spawner;
     private VuePiege gestionnaireImages;
     private Timeline chronoVagues;
+    private boolean partieTerminee;
     @FXML private Pane paneEntitee;
     //@FXML private ImageView ennemie;
     @FXML private VBox cartePiege1;
@@ -75,6 +76,14 @@ public class Controleur implements Initializable {
         goldDisplay.textProperty().bind(
                 partie.getOr().asString("Or : %d")
         );
+
+        waveDisplay.textProperty().bind(
+                partie.getVague().asString("Vague : %d /4")
+        );
+
+        if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
+            boutonTestSpawnClique();
+        }
 
         // Hover sur les cartes
         Style.styleCarteHover(cartePiege1);
@@ -122,7 +131,6 @@ public class Controleur implements Initializable {
         return this.isPaused;
     }
 
-    @FXML
     public void boutonTestSpawnClique() {
         if (chronoVagues != null && chronoVagues.getStatus() == Timeline.Status.RUNNING) {
             return;
@@ -132,7 +140,7 @@ public class Controleur implements Initializable {
 
         KeyFrame actionSpawn = new KeyFrame(
                 Duration.millis(1500),
-                event -> executerUnSpawn()
+                event -> gererApparitionEnnemi()
         );
 
         chronoVagues = new Timeline(actionSpawn);
@@ -143,41 +151,42 @@ public class Controleur implements Initializable {
         chronoVagues.play();
     }
 
-    private void executerUnSpawn() {
-        Ennemi monstreMetier = this.spawner.spawnUnEnnemi();
+    private void gererApparitionEnnemi() {
+        if (!partieTerminee) {
+            Ennemi monstreMetier = this.spawner.spawnUnEnnemi();
 
-        if (monstreMetier != null) {
-            this.vueEnnemis.creerVuePourEnnemi(monstreMetier);
-        }
+            if (monstreMetier != null) {
+                this.vueEnnemis.creerVuePourEnnemi(monstreMetier);
+            }
 
-        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {
-            System.out.println("Vague terminée et nettoyée ! Prêt pour la suivante.");
-            partie.getGestionnaireVagues().vagueSuivante();
+            if (partie.getGestionnaireVagues().vagueTerminee()) {
+                System.out.println("Tous les monstres de la vague sont sortis !");
+
+                if (chronoVagues != null) {
+                    chronoVagues.stop();
+                }
+
+                partie.getGestionnaireVagues().vagueSuivante();
+
+                if (partie.getVague().get() < 4) {
+                    System.out.println("Préparation de la vague suivante... Pause de 30 secondes.");
+
+                    Timeline pauseInterVague = new Timeline(new KeyFrame(
+                            Duration.millis(3000),
+                            event -> {
+                                // Dès que les 30 secondes sont écoulées, on simule le clic sur le bouton
+                                // pour reconfigurer et démarrer le chrono avec la nouvelle taille de vague !
+                                partie.passerAVagueSuivante();
+                                boutonTestSpawnClique();
+                            }
+                    ));
+                    pauseInterVague.setCycleCount(1); // On ne le fait tourner qu'une seule fois
+                    pauseInterVague.play();
+                }
+            } else {
+                System.out.println("Félicitations, toutes les vagues sont terminées ! Fin de la partie.");
+                partieTerminee = true;
+            }
         }
     }
-
-    /*private void gererApparitionEnnemi() {
-        Ennemi monstreMetier = this.spawner.spawnUnEnnemi();
-
-        if (monstreMetier == null || partie.getGestionnaireVagues().vagueTerminee()) {
-            System.out.println("Plus d'ennemis à spawner pour cette vague");
-            partie.passerAVagueSuivante();
-            return;
-        }
-        this.vueEnnemis.creerVuePourEnnemi(monstreMetier);
-    }
-
-    private void verifierFinDeVague() {
-        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {
-
-            // 1. On met à jour les données dans la classe Jeu
-            partie.passerAVagueSuivante();
-
-            // 2. On met à jour le texte à l'écran !
-            // On récupère le nouveau numéro (ex: 2) et on l'affiche
-            texteVague.setText("Vague : " + partie.getNumeroVagueActuelle());
-
-            System.out.println("L'interface graphique a été mise à jour !");
-        }
-    }*/
 }

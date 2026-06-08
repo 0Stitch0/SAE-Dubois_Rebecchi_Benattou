@@ -58,8 +58,7 @@ public class GestionnaireVagues {
 
     public boolean vagueTerminee(){
         Vague v = this.vagues.get(vagueActuelle);
-        System.out.println("terminéer vague");
-        return v.getEnnemis().size()<ennemiActuelle;
+        return v.getEnnemis().size()==ennemiActuelle;
     }
 
     public void vagueSuivante(){

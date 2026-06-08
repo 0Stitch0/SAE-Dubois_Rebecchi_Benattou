@@ -37,7 +37,6 @@
                 <!-- ajout image ennemie-->
             <Pane fx:id="paneEntitee">
                 <Button text="PAUSE" onAction="#basculerPause"></Button>
-                <Button text="ENNEMI" onAction="#boutonTestSpawnClique" layoutX="400"></Button>
                 <!--<ImageView fx:id="ennemie" fitWidth="64" fitHeight="64" layoutX="650" layoutY="350">
                     <image>
                         <Image url="@Ennemie/chevalierTest.png"/>
