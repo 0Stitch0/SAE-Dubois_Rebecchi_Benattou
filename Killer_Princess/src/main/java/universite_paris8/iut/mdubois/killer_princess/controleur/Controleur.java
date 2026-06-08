@@ -33,10 +33,8 @@ public class Controleur implements Initializable {
     private ArrayList<Entite> listEntite;
     private FabriquePiege fabriquePiege;
     private Jeu partie;
-    @FXML
-    private Pane paneEntitee;
-   // @FXML
- //   private ImageView ennemie;
+    @FXML private Pane paneEntitee;
+    //@FXML private ImageView ennemie;
     @FXML private VBox cartePiege1;
     @FXML private VBox cartePiege2;
     @FXML private VBox cartePiege3;
