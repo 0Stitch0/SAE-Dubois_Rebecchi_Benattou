@@ -59,7 +59,7 @@ public class Controleur implements Initializable {
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
         spawner = new AppelVagues(partie);
-        this.gestionnaireImages = new VuePiege();
+        this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
         DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege);
 
