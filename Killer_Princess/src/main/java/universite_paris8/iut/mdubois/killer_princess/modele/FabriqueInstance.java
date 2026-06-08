@@ -27,10 +27,12 @@ public class FabriqueInstance {
         }
     }
 
-    public Ennemi creerInstanceEnnemi(String type, double x, double y) {
+    public Ennemi creerInstanceEnnemi(String type, int x, int y) {
         switch (type) {
             case "RAT":
-                return new Rat(partie);
+                return new Rat(partie, x, y);
+            case "CHEVALIER":
+                return new Chevalier(partie, x, y);
             default:
                 return null;
         }

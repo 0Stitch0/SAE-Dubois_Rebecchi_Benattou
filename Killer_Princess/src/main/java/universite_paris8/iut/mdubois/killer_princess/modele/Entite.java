@@ -77,6 +77,13 @@ public abstract class Entite {
         return yProp;
     }
 
+    public void setX(double x){
+        xProp.set(x);
+    }
+    public void setY(double y){
+        yProp.set(y);
+    }
+
     public double getVitesse(){
         return vitesse;
     }

@@ -52,6 +52,7 @@ public class VuePiege {
         imagesPieges.put("TRAPPE5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
 
         imagesPieges.put("RAT", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
+        imagesPieges.put("CHEVALIER", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
     }
 
     public Image getImagePour(String libelle) {

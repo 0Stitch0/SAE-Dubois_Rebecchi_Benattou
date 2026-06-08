@@ -4,24 +4,25 @@ import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import universite_paris8.iut.mdubois.killer_princess.modele.Ennemi;
 
 import java.net.URL;
 import java.util.HashMap;
 
 public class VueEnnemis {
-    private HashMap<Integer, Image> imageEn;
+    private HashMap<String, Image> imageEn;
     @FXML private Pane paneEntitee;
     private ImageView imageViewsEn;
 
     public VueEnnemis(Pane paneEnnemie){
         imageEn = new HashMap<>();
-        this.paneEntitee = paneEntitee;
+        this.paneEntitee = paneEnnemie;
         this.imageViewsEn = new ImageView();
         imageViewsEn.setFitHeight(35);
         imageViewsEn.setFitWidth(32);
         paneEnnemie.getChildren().add(imageViewsEn);
         initializeEnnemis();
-        affichageEn(40); //image de base où il fait rien
+        affichageEn(40);
     }
 
     //sencé recup le chemin
@@ -34,7 +35,7 @@ public class VueEnnemis {
         return new Image(urlIm.toString());
     }
 
-    public void ajoutPoses(int id, String chemin){
+    public void ajoutPoses(String id, String chemin){
         Image image = creerImage(chemin);
         if(image != null){
             imageEn.put(id, image);
@@ -48,7 +49,8 @@ public class VueEnnemis {
 
     //va chercher les images dans ressources
     public void initializeEnnemis(){
-        ajoutPoses(40,"/universite_paris8/iut/mdubois/killer_princess/Ennemie/chevalierTest.png");
+        ajoutPoses("CHEVALIER","/universite_paris8/iut/mdubois/killer_princess/Ennemie/chevalierTest.png");
+        ajoutPoses("RAT","/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
     }
 
     //affiche les images via leurs id
@@ -61,5 +63,24 @@ public class VueEnnemis {
 
     public ImageView getImageViewsEn(){
         return imageViewsEn;
+    }
+
+    public void creerVuePourEnnemi(Ennemi monstre) {
+        ImageView imageViewsEn = new ImageView();
+        imageViewsEn.setFitHeight(35);
+        imageViewsEn.setFitWidth(32);
+
+        System.out.println(monstre.getNom());
+        System.out.println(monstre.getXProp());
+        System.out.println(monstre.getYProp());
+        Image texture = imageEn.get(monstre.getNom());
+        if (texture != null) {
+            imageViewsEn.setImage(texture);
+        }
+
+        imageViewsEn.layoutXProperty().bind(monstre.getXProp());
+        imageViewsEn.layoutYProperty().bind(monstre.getYProp());
+
+        this.paneEntitee.getChildren().add(imageViewsEn);
     }
 }

@@ -13,9 +13,11 @@ public class Jeu {
     private Carte carte;
     private Piege piegeSelectionne;
     private GestionnaireVagues gestionnaireVagues;
+    private IntegerProperty vague;
 
     public Jeu () {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
+        this.vague = new SimpleIntegerProperty(1);
         this.listePieges = new ArrayList<>();
         this.listeEnnemis = new ArrayList<>();
         this.carte = new Carte();
@@ -24,6 +26,10 @@ public class Jeu {
 
     public IntegerProperty getOr(){
         return this.or;
+    }
+
+    public IntegerProperty getVague(){
+        return this.vague;
     }
 
     public GestionnaireVagues getGestionnaireVagues() {
@@ -108,6 +114,33 @@ public class Jeu {
         int lig = (int) (p.getY() / tailleTuile);
 
         return lig;
+    }
+
+    public void mettreAJour() {
+        for (int i = 0; i < listeEnnemis.size(); i++) {
+            Ennemi e = listeEnnemis.get(i);
+
+            if(e != null) {
+                e.mouvementAutoVersObjctif();
+
+                if (e.getVie() <= 0) {
+                    supprimerEnnemi(e);
+                    ajouterOr(e.getPrime());
+                    i--;
+                }
+            }
+        }
+    }
+
+
+    public void passerAVagueSuivante() {
+        this.vague.set(this.vague.get() + 1);
+        System.out.println("Passage à la vague numéro : " + this.vague);
+        this.gestionnaireVagues.vagueSuivante();
+    }
+
+    public void supprimerEnnemi(Ennemi e) {
+        listeEnnemis.remove(e);
     }
 
     /*@FXML

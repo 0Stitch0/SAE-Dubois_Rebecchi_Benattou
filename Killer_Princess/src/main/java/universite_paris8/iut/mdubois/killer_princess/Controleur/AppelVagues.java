@@ -1,6 +1,5 @@
 package universite_paris8.iut.mdubois.killer_princess.Controleur;
 
-import javafx.fxml.FXML;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
 
@@ -17,25 +16,29 @@ public class AppelVagues {
         this.vuePiege = new VuePiege();
     }
 
-    @FXML
     public Ennemi spawnUnEnnemi() {
         String typeEnnemi = gestionnaireVagues.appelProEnnemi();
+        System.out.println(gestionnaireVagues.getVagueActuelle().getEnnemis().size());
 
         if (typeEnnemi == null) {
-            if (gestionnaireVagues.vagueTerminee() && partie.getListeEnnemis().isEmpty()) {
+            if (gestionnaireVagues.vagueTerminee()) {
                 gestionnaireVagues.vagueSuivante();
             }
             return null;
         }
 
-        int caseDepartX = 0;
-        int caseDepartY = 3;
+        int minLigne = 1;
+        int maxLigne = 21;
+        int caseDepartY = minLigne + (int)(Math.random() * ((maxLigne - minLigne) + 1));
+
+        int caseDepartX = 800;
         int tailleTuile = 32;
 
-        double pixelX = caseDepartX * tailleTuile;
-        double pixelY = caseDepartY * tailleTuile;
+        // Conversion en pixels
+        int pixelX = caseDepartX * tailleTuile;
+        int pixelY = caseDepartY * tailleTuile;
 
-        Ennemi nouveauMonstre = fabriqueEnnemis.creerInstanceEnnemi(typeEnnemi, caseDepartX, caseDepartY);
+        Ennemi nouveauMonstre = fabriqueEnnemis.creerInstanceEnnemi(typeEnnemi, pixelX, pixelY);
 
         partie.ajouterEnnemi(nouveauMonstre);
         vuePiege.getImagePour(typeEnnemi);

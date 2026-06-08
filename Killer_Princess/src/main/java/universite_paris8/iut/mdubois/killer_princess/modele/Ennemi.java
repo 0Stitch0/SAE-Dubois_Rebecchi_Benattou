@@ -13,14 +13,17 @@ public class Ennemi extends Entite {
     private int vie;
     private int degats;
     private String nom;
+    private int prime;
 
-    public Ennemi(double x, double y, double vitesse, Jeu partie, int vie, int degats, String nom) {
+    public Ennemi(double x, double y, double vitesse, Jeu partie, int vie, int degats, String nom, int prime) {
         super(x, y, partie.getCarte(), vitesse);
         this.partie = partie;
         this.carteEn = partie.getCarte();
         esquive=false;
         this.vie = vie;
         this.degats = degats;
+        this.nom = nom;
+        this.prime = prime;
     }
 
     public int getDegats(){
@@ -28,7 +31,7 @@ public class Ennemi extends Entite {
     }
 
     public String getNom() {
-        return nom;
+        return this.nom;
     }
 
     public int getVie(){
@@ -123,6 +126,10 @@ public class Ennemi extends Entite {
     // l'ennemie perd des points de vie
     public void enleviePointDeVie(int degat){
         this.vie = vie - degat;
+    }
+
+    public int getPrime(){
+        return this.prime;
     }
 }
 /*
