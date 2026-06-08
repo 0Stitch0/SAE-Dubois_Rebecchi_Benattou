@@ -54,6 +54,7 @@ public class VuePiege {
         return imagesPieges.get(libelle);
     }
 }
+
 /*package universite_paris8.iut.mdubois.killer_princess.vue;
 
 import javafx.scene.image.ImageView;

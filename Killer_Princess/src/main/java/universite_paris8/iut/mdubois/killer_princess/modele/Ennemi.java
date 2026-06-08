@@ -1,8 +1,6 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
-import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
-
-public class Ennemis extends Entite {
+public class Ennemi extends Entite {
 
     private Jeu partie;
     private boolean esquive;
@@ -15,7 +13,7 @@ public class Ennemis extends Entite {
     private int temps = 0;
     private int vie;
 
-    public Ennemis(double x, double y, Carte carte, double vitesse, Jeu partie) {
+    public Ennemi(double x, double y, Carte carte, double vitesse, Jeu partie) {
         super(x, y, carte, vitesse);
         this.partie = partie;
         this.carteEn=carte;
