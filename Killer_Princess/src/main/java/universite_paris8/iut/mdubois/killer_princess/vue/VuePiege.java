@@ -13,41 +13,37 @@ public class VuePiege {
         initialiserImages();
     }
 
+    private void chargerImage(String nomPiege, String chemin) {
+        var url = getClass().getResource(chemin);
+        if (url != null) {
+            imagesPieges.put(nomPiege, new Image(url.toString()));
+        } else {
+            System.err.println("Image non trouvée : " + chemin);
+        }
+    }
+
     private void initialiserImages() {
-        imagesPieges.put("BARRICADE_BOIS", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
-        imagesPieges.put("TOUR_ARCHERS", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("CANON", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("DRAGON", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("MAGMA", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("TRAPPE", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
+        chargerImage("BARRICADE_BOIS","/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
+        chargerImage("TOUR_ARCHERS", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("CANON", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("DRAGON", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("MAGMA", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("TRAPPE", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
 
-        imagesPieges.put("BARRICADE_BOIS2", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("TOUR_ARCHERS2", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("CANON2", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("DRAGON2", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("MAGMA2", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("TRAPPE2", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
+        chargerImage("BARRICADE_BOIS2","/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("TOUR_ARCHERS2", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("CANON2", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("DRAGON2", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("MAGMA2", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("TRAPPE2", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
 
-        imagesPieges.put("BARRICADE_BOIS3", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
-        imagesPieges.put("TOUR_ARCHERS3", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("CANON3", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("DRAGON3", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("MAGMA3", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("TRAPPE3", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
+        chargerImage("BARRICADE_BOIS3","/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
+        chargerImage("TOUR_ARCHERS3", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("CANON3", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("DRAGON3", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("MAGMA3", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        chargerImage("TRAPPE3", "/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
 
-        imagesPieges.put("BARRICADE_BOIS4", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("TOUR_ARCHERS4", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("CANON4", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("DRAGON4", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("MAGMA4", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("TRAPPE4", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
-
-        imagesPieges.put("BARRICADE_BOIS5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
-        imagesPieges.put("TOUR_ARCHERS5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("CANON5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("DRAGON5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("MAGMA5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("TRAPPE5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
     }
 
     public Image getImagePour(String libelle) {
