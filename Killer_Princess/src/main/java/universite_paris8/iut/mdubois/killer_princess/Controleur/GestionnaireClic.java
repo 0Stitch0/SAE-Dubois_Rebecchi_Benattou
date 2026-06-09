@@ -11,19 +11,21 @@ public class GestionnaireClic {
     private Jeu partie;
     private VuePiege vuePiege;
     private Button bulleAmelioration;
+    private Controleur controleur;
 
-    public GestionnaireClic(Jeu partie, VuePiege gestionnaireImages, Button bulleAmelioration) {
+    public GestionnaireClic(Jeu partie, VuePiege gestionnaireImages, Button bulleAmelioration, Controleur c) {
         this.partie = partie;
         this.vuePiege = gestionnaireImages;
         this.bulleAmelioration = bulleAmelioration;
         this.bulleAmelioration.setVisible(false);
+        this.controleur = c;
     }
 
     public void configurerClic(ImageView imageSurMap, int caseLigne, int caseColonne, String type, Piege p) {
         imageSurMap.setOnMouseClicked(clickEvent -> {
             boolean bulleEstSurCePiege = this.bulleAmelioration.isVisible() && this.bulleAmelioration.getLayoutX() == (caseColonne-15);
 
-            if (!bulleEstSurCePiege) {
+            if (!bulleEstSurCePiege && !controleur.isPaused()) {
                 partie.selectionnerPiege(p);
 
                 this.bulleAmelioration.setLayoutX(caseColonne-15);
@@ -52,7 +54,7 @@ public class GestionnaireClic {
             }
 
             else {
-                if (p.getNiveau() < p.getNivMax()) {
+                if (p.getNiveau() < p.getNivMax() && !controleur.isPaused()) {
                     partie.selectionnerPiege(p);
 
                     partie.executerActionSurPiegeSelectionne();

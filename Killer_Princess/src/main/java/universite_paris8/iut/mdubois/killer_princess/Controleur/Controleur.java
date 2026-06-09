@@ -56,9 +56,10 @@ public class Controleur implements Initializable {
         spawner = new AppelVagues(partie);
         this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
-        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege);
 
-        gnd.configurerSourceDrag(BARRICADE_BOIS,TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
+        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege, this);
+
+        gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
 
         panneauTuile.setPickOnBounds(true);
