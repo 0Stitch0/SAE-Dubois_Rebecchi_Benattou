@@ -51,6 +51,7 @@ public class Controleur implements Initializable {
     @FXML private ImageView MAGMA;
     @FXML private ImageView TOUR_ARCHERS;
     @FXML private ImageView CANON;
+    private final int ENNEMIS_PAR_RAFALE = 3;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -145,45 +146,41 @@ public class Controleur implements Initializable {
 
         chronoVagues = new Timeline(actionSpawn);
 
-        int nbEnnemisDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getEnnemis().size();
-        chronoVagues.setCycleCount(nbEnnemisDansLaVague);
+        int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
+        chronoVagues.setCycleCount(nbGroupesDansLaVague);
 
         chronoVagues.play();
     }
 
     private void gererApparitionEnnemi() {
         if (!partieTerminee) {
-            Ennemi monstreMetier = this.spawner.spawnUnEnnemi();
+            ArrayList<Ennemi> groupeMonstres = this.spawner.spawnUnGroupe();
 
-            if (monstreMetier != null) {
-                this.vueEnnemis.creerVuePourEnnemi(monstreMetier);
+            if (groupeMonstres != null) {
+                for (Ennemi monstre : groupeMonstres) {
+                    this.vueEnnemis.creerVuePourEnnemi(monstre);
+                }
             }
 
             if (partie.getGestionnaireVagues().vagueTerminee()) {
-                System.out.println("Tous les monstres de la vague sont sortis !");
-
+                System.out.println("Tous les groupes de la vague sont sortis !");
                 if (chronoVagues != null) {
                     chronoVagues.stop();
                 }
-
                 partie.getGestionnaireVagues().vagueSuivante();
 
                 if (partie.getVague().get() < 4) {
-                    System.out.println("Préparation de la vague suivante... Pause de 30 secondes.");
-
                     Timeline pauseInterVague = new Timeline(new KeyFrame(
                             Duration.millis(3000),
                             event -> {
-                                // Dès que les 30 secondes sont écoulées, on simule le clic sur le bouton
-                                // pour reconfigurer et démarrer le chrono avec la nouvelle taille de vague !
                                 partie.passerAVagueSuivante();
                                 boutonTestSpawnClique();
                             }
                     ));
-                    pauseInterVague.setCycleCount(1); // On ne le fait tourner qu'une seule fois
+                    pauseInterVague.setCycleCount(1);
                     pauseInterVague.play();
                 } else {
-                    System.out.println("Félicitations, toutes les vagues sont terminées ! Fin de la partie.");
+                    System.out.println("Victoire !");
                     partieTerminee = true;
                 }
             }

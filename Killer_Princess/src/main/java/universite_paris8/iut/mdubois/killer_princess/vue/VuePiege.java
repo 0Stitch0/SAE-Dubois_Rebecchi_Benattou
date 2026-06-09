@@ -7,11 +7,9 @@ import java.util.HashMap;
 
 public class VuePiege {
     private HashMap<String, Image> imagesPieges;
-    private HashMap<String, Image> imagesEnnemis;
 
     public VuePiege() {
         this.imagesPieges = new HashMap<>();
-        this.imagesEnnemis = new HashMap<>();
         initialiserImages();
     }
 
@@ -50,9 +48,6 @@ public class VuePiege {
         imagesPieges.put("DRAGON5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
         imagesPieges.put("MAGMA5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
         imagesPieges.put("TRAPPE5", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-
-        imagesPieges.put("RAT", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
-        imagesPieges.put("CHEVALIER", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
     }
 
     public Image getImagePour(String libelle) {

@@ -33,6 +33,10 @@ public class FabriqueInstance {
                 return new Rat(partie, x, y);
             case "CHEVALIER":
                 return new Chevalier(partie, x, y);
+            case "SHREK":
+                return new Chevalier(partie, x, y);
+            case "PRINCE":
+                return new Chevalier(partie, x, y);
             default:
                 return null;
         }

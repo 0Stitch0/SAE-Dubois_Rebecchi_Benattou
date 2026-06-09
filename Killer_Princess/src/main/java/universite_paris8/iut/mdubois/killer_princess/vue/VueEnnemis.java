@@ -51,6 +51,8 @@ public class VueEnnemis {
     public void initializeEnnemis(){
         ajoutPoses("CHEVALIER","/universite_paris8/iut/mdubois/killer_princess/Ennemie/chevalierTest.png");
         ajoutPoses("RAT","/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
+        ajoutPoses("SHREK","/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
+        ajoutPoses("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png");
     }
 
     //affiche les images via leurs id
@@ -71,8 +73,7 @@ public class VueEnnemis {
         imageViewsEn.setFitWidth(32);
 
         System.out.println(monstre.getNom());
-        System.out.println(monstre.getXProp());
-        System.out.println(monstre.getYProp());
+
         Image texture = imageEn.get(monstre.getNom());
         if (texture != null) {
             imageViewsEn.setImage(texture);

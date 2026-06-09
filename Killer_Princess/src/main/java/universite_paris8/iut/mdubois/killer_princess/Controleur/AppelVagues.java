@@ -1,48 +1,49 @@
 package universite_paris8.iut.mdubois.killer_princess.Controleur;
 
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
-import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
+
+import java.util.ArrayList;
 
 public class AppelVagues {
     private Jeu partie;
     private GestionnaireVagues gestionnaireVagues;
     private FabriqueInstance fabriqueEnnemis;
-    private VuePiege vuePiege;
 
     public AppelVagues(Jeu partie) {
         this.partie = partie;
         this.gestionnaireVagues = partie.getGestionnaireVagues();
         this.fabriqueEnnemis = new FabriqueInstance(partie);
-        this.vuePiege = new VuePiege();
     }
 
-    public Ennemi spawnUnEnnemi() {
-        String typeEnnemi = gestionnaireVagues.appelProEnnemi();
-        System.out.println(gestionnaireVagues.getVagueActuelle().getEnnemis().size());
+    public ArrayList<Ennemi> spawnUnGroupe() {
+        GroupeParVague groupeMetier = partie.getGestionnaireVagues().getVagueActuelle().appelrochainGroupe();
 
-        if (typeEnnemi == null) {
+        if (groupeMetier == null) {
             if (gestionnaireVagues.vagueTerminee()) {
                 gestionnaireVagues.vagueSuivante();
             }
             return null;
         }
 
-        int minLigne = 1;
-        int maxLigne = 21;
-        int caseDepartY = minLigne + (int)(Math.random() * ((maxLigne - minLigne) + 1));
+        ArrayList<Ennemi> ennemisCrees = new ArrayList<>();
 
-        int caseDepartX = 800;
-        int tailleTuile = 32;
+        for (String type : groupeMetier.getTypesEnnemis()) {
+            int minLigne = 1;
+            int maxLigne = 21;
+            int caseDepartY = minLigne + (int) (Math.random() * ((maxLigne - minLigne) + 1));
 
-        // Conversion en pixels
-        int pixelX = caseDepartX * tailleTuile;
-        int pixelY = caseDepartY * tailleTuile;
+            int caseDepartX = 800;
+            int tailleTuile = 32;
 
-        Ennemi nouveauMonstre = fabriqueEnnemis.creerInstanceEnnemi(typeEnnemi, pixelX, pixelY);
+            // Conversion en pixels
+            int pixelX = caseDepartX * tailleTuile;
+            int pixelY = caseDepartY * tailleTuile;
 
-        partie.ajouterEnnemi(nouveauMonstre);
-        vuePiege.getImagePour(typeEnnemi);
+            Ennemi nouveau = fabriqueEnnemis.creerInstanceEnnemi(type, pixelX, pixelY);
+            partie.ajouterEnnemi(nouveau);
 
-        return nouveauMonstre;
+            ennemisCrees.add(nouveau);
+        }
+        return ennemisCrees;
     }
 }
