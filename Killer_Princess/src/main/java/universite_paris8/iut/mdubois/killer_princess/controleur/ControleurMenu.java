@@ -23,6 +23,7 @@ public class ControleurMenu implements Initializable {
     @FXML private ImageView how;
     @FXML private ImageView settings;
     @FXML private ImageView quit;
+    @FXML private ImageView backToMenu;
 
 
     public void initialize(URL url, ResourceBundle resourceBundle){
@@ -32,6 +33,7 @@ public class ControleurMenu implements Initializable {
         Style.styleMenuBouton(how);
         Style.styleMenuBouton(settings);
         Style.styleMenuBouton(quit);
+        Style.styleMenuBouton(backToMenu);
     }
 
     @FXML
