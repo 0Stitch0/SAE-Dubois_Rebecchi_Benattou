@@ -8,8 +8,11 @@ import java.net.URL;
 
 public class Son {
     private static Clip clipMusique;
+    public static boolean sonOn = true;
 
     public static void musiqueDeFond(URL chemin){
+        if (!sonOn)
+            return;
         try {
             if (clipMusique != null)
                 clipMusique.stop();
@@ -24,6 +27,8 @@ public class Son {
     }
 
     public static void bruitage (URL chemin){
+        if (!sonOn)
+            return;
         try {
             AudioInputStream audio = AudioSystem.getAudioInputStream(chemin);
             Clip clip = AudioSystem.getClip();
@@ -40,6 +45,13 @@ public class Son {
     }
 
     public static void bruitageSelection(){
+        if (!sonOn)
+            return;
         Son.bruitage(Son.class.getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/Choix.wav"));
     }
+
+    public static void couperSon(){
+        clipMusique.stop();
+    }
+
 }

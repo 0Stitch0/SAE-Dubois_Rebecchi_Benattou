@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import org.controlsfx.control.ToggleSwitch;
 import universite_paris8.iut.mdubois.killer_princess.modele.Son;
 
 import java.io.IOException;
@@ -24,6 +25,7 @@ public class ControleurMenu implements Initializable {
     @FXML private ImageView settings;
     @FXML private ImageView quit;
     @FXML private ImageView backToMenu;
+    @FXML private ToggleSwitch switchSon;
 
 
     public void initialize(URL url, ResourceBundle resourceBundle){
@@ -34,6 +36,21 @@ public class ControleurMenu implements Initializable {
         Style.styleMenuBouton(settings);
         Style.styleMenuBouton(quit);
         Style.styleMenuBouton(backToMenu);
+
+
+        // Mettre On ou Off le son
+        switchSon.setSelected(true);
+        // Inversion bizarre de newVal et de oldVal
+        switchSon.selectedProperty().addListener((obs,oldVal, newVal) -> {
+            if(newVal){
+                Son.sonOn = true;
+                Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/NoceEscape.wav"));
+            }
+            else{
+                Son.sonOn = false;
+                Son.couperSon();
+            }
+        });
     }
 
     @FXML
@@ -44,7 +61,12 @@ public class ControleurMenu implements Initializable {
         Stage stage = (Stage) root.getScene().getWindow();
         stage.setScene(new Scene(rootJeu));
         stage.show();
-        Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/BrumeDeLoup.wav"));
+
+        // toujours inversion bizarre switchSon
+        if(switchSon.isSelected()){
+            Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/BrumeDeLoup.wav"));
+
+        }
     }
 
     @FXML
@@ -72,4 +94,5 @@ public class ControleurMenu implements Initializable {
         Son.bruitageSelection();
         Platform.exit();
     }
+
 }
