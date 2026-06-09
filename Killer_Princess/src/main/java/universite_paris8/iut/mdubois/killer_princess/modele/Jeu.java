@@ -138,6 +138,10 @@ public class Jeu {
         this.gestionnaireVagues.vagueSuivante();
     }
 
+    public boolean estPartieGagnee() {
+        return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() && this.listeEnnemis.isEmpty();
+    }
+
     public void supprimerEnnemi(Ennemi e) {
         listeEnnemis.remove(e);
     }

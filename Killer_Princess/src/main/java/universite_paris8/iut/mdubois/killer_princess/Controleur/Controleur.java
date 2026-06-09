@@ -51,7 +51,6 @@ public class Controleur implements Initializable {
     @FXML private ImageView MAGMA;
     @FXML private ImageView TOUR_ARCHERS;
     @FXML private ImageView CANON;
-    private final int ENNEMIS_PAR_RAFALE = 3;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -153,7 +152,7 @@ public class Controleur implements Initializable {
     }
 
     private void gererApparitionEnnemi() {
-        if (!partieTerminee) {
+        if(!partieTerminee) {
             ArrayList<Ennemi> groupeMonstres = this.spawner.spawnUnGroupe();
 
             if (groupeMonstres != null) {
@@ -163,16 +162,16 @@ public class Controleur implements Initializable {
             }
 
             if (partie.getGestionnaireVagues().vagueTerminee()) {
-                System.out.println("Tous les groupes de la vague sont sortis !");
                 if (chronoVagues != null) {
                     chronoVagues.stop();
                 }
-                partie.getGestionnaireVagues().vagueSuivante();
 
                 if (partie.getVague().get() < 4) {
                     Timeline pauseInterVague = new Timeline(new KeyFrame(
                             Duration.millis(3000),
                             event -> {
+                                // Dès que les 3 secondes sont écoulées, on rappelle la méthode boutonTestSpawnClique
+                                // pour reconfigurer et démarrer le chrono avec la nouvelle taille de groupe
                                 partie.passerAVagueSuivante();
                                 boutonTestSpawnClique();
                             }
@@ -181,6 +180,9 @@ public class Controleur implements Initializable {
                     pauseInterVague.play();
                 } else {
                     System.out.println("Victoire !");
+                    if (chronoVagues != null) {
+                        chronoVagues.stop();
+                    }
                     partieTerminee = true;
                 }
             }
