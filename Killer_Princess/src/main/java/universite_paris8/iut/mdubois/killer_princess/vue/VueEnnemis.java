@@ -1,9 +1,11 @@
 package universite_paris8.iut.mdubois.killer_princess.vue;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import universite_paris8.iut.mdubois.killer_princess.modele.Ennemi;
 
 import java.net.URL;
@@ -68,10 +70,23 @@ public class VueEnnemis {
     }
 
     public void creerVuePourEnnemi(Ennemi monstre) {
+        VBox conteneurMonstre = new VBox(2);
+
+        ProgressBar barreDeVie = new ProgressBar();
+        barreDeVie.setPrefWidth(32);
+        barreDeVie.setPrefHeight(10);
+
+        barreDeVie.progressProperty().bind(
+                monstre.pdvProperty().divide((double) monstre.getVie())
+        );
+
+        barreDeVie.setStyle("-fx-accent: red;");
+
         ImageView imageViewsEn = new ImageView();
         imageViewsEn.setFitHeight(35);
         imageViewsEn.setFitWidth(32);
 
+        conteneurMonstre.getChildren().addAll(barreDeVie, imageViewsEn);
         System.out.println(monstre.getNom());
 
         Image texture = imageEn.get(monstre.getNom());
@@ -79,9 +94,9 @@ public class VueEnnemis {
             imageViewsEn.setImage(texture);
         }
 
-        imageViewsEn.layoutXProperty().bind(monstre.getXProp());
-        imageViewsEn.layoutYProperty().bind(monstre.getYProp());
+        conteneurMonstre.layoutXProperty().bind(monstre.getXProp());
+        conteneurMonstre.layoutYProperty().bind(monstre.getYProp());
 
-        this.paneEntitee.getChildren().add(imageViewsEn);
+        this.paneEntitee.getChildren().add(conteneurMonstre);
     }
 }

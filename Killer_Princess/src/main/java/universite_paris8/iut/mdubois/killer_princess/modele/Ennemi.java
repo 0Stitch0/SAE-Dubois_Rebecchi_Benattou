@@ -1,5 +1,8 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+
 public class Ennemi extends Entite {
     private Jeu partie;
     private boolean esquive;
@@ -10,6 +13,7 @@ public class Ennemi extends Entite {
     private int deplX = -1; //va vers la droite sinon -1 pour aller vers la gauche
     private int deplY = 0; //pour aller en haut ou en bas
     private int temps = 0;
+    private IntegerProperty pdv;
     private int vie;
     private int degats;
     private String nom;
@@ -20,10 +24,11 @@ public class Ennemi extends Entite {
         this.partie = partie;
         this.carteEn = partie.getCarte();
         esquive=false;
-        this.vie = vie;
+        this.pdv = new SimpleIntegerProperty(vie);
         this.degats = degats;
         this.nom = nom;
         this.prime = prime;
+        this.vie = vie;
     }
 
     public int getDegats(){
@@ -34,12 +39,20 @@ public class Ennemi extends Entite {
         return this.nom;
     }
 
+    public IntegerProperty pdvProperty() {
+        return this.pdv;
+    }
+
     public int getVie(){
         return vie;
     }
 
-    public void setVie(int vie){
-        this.vie = vie;
+    public void enleverPdv(int degats){
+        if (degats>0) {
+            this.pdv.set(this.pdv.get() - degats);
+        } else {
+            System.out.println("valeur invalide");
+        }
     }
 
     public void mouvementAutoVersObjctif() {
@@ -110,11 +123,13 @@ public class Ennemi extends Entite {
                 barricade.pdvPerdus(5);
                 enleviePointDeVie(barricade.getDegat());
                 System.out.println("Barricade blesse ennemie");
+                System.out.println(this.pdvProperty());
+                System.out.println(((BarricadeBois) piegeCible).getPdvProperty());
                 temps = 0;
             }
             else
                 temps += 1;
-            if (barricade.getPdv() <= 0) {
+            if (barricade.getPdvProperty().get() <= 0) {
                 partie.getListePieges().remove(barricade);
                 System.out.println("Barricade détruite");
                 attaque = false;
@@ -125,7 +140,9 @@ public class Ennemi extends Entite {
 
     // l'ennemie perd des points de vie
     public void enleviePointDeVie(int degat){
-        this.vie = vie - degat;
+        int nouvelleVie = this.pdv.get() - degat;
+
+        this.pdv.set(nouvelleVie);
     }
 
     public int getPrime(){
