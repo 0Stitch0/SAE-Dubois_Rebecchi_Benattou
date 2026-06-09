@@ -17,6 +17,8 @@ import java.util.ResourceBundle;
 
 public class ControleurMenu implements Initializable {
     @FXML private Pane root;
+    @FXML private Pane menu;
+    @FXML private Pane settingsMenu;
     @FXML private ImageView start;
     @FXML private ImageView how;
     @FXML private ImageView settings;
@@ -40,7 +42,7 @@ public class ControleurMenu implements Initializable {
         Stage stage = (Stage) root.getScene().getWindow();
         stage.setScene(new Scene(rootJeu));
         stage.show();
-        Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/Castle-Cartridge.wav"));
+        Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/BrumeDeLoup.wav"));
     }
 
     @FXML
@@ -51,6 +53,16 @@ public class ControleurMenu implements Initializable {
     @FXML
     public void settings(){
         Son.bruitageSelection();
+        menu.setMouseTransparent(true);
+        settingsMenu.setOpacity(1);
+        settingsMenu.setMouseTransparent(false);
+    }
+
+    @FXML
+    public void backToMenu(){
+        settingsMenu.setOpacity(0);
+        settingsMenu.setMouseTransparent(true);
+        menu.setMouseTransparent(false);
     }
 
     @FXML

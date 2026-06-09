@@ -41,6 +41,9 @@
                     </image>
                 </ImageView>-->
             </Pane>
+            <ImageView>
+                <Image url="@Chateau/Ombrage.png " requestedHeight="680" requestedWidth="965"></Image>
+            </ImageView>
         </StackPane>
     </center>
 
