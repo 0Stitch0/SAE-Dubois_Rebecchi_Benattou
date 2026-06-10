@@ -83,35 +83,6 @@ public class DragAndDrop {
         }
     }
 
-    /*monPaneDeGrille.setOnDragDropped(dragEvent -> {
-        Dragboard db = dragEvent.getDragboard();
-        boolean success = false;
-
-        if (db.hasString()) {
-            // 1. Récupérer le nom du piège qui était dragué (ex: "BARRICADE_BOIS")
-            String nomPiege = db.getString();
-
-            // 2. Calculer les coordonnées X et Y en pixels sur ton Pane
-            // (Exemple : si tes tuiles font 32x32)
-            double pixelX = calculerCoordonneeX();
-            double pixelY = calculerCoordonneeY();
-
-            // 3. CODE MÉTIER (Modèle)
-            // On crée le piège (qui doit être un Destructible si tu veux la barre de vie !)
-            Destructible nouveauPiege = partie.getFabrique().creerPiegeDestructible(nomPiege, pixelX, pixelY);
-            partie.ajouterPiege(nouveauPiege); // On l'ajoute à la liste du modèle pour les collisions
-
-            // 4. CODE GRAPHIQUE (Vue) - C'EST ICI QU'ON L'APPELLE !
-            // On passe le piège qu'on vient de créer et le pane pour qu'il s'affiche dedans
-            this.vuePiege.creerVuePourPiege(nouveauPiege, this.paneEntitee);
-
-            success = true;
-        }
-
-        dragEvent.setDropCompleted(success);
-        dragEvent.consume();
-    });*/
-
     private void afficherPiegeSurMap(int col, int lig, String type, Piege p) {
         ImageView imageSurMap = new ImageView(vuePiege.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
