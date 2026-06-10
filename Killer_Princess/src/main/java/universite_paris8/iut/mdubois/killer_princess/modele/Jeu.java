@@ -178,7 +178,7 @@ public class Jeu {
         }
     }
 
-    public void AméliorerPiege() {
+    public void AmeliorerPiege() {
         Piege piege = getPiegeSelectionne();
 
         if (piege != null) {
