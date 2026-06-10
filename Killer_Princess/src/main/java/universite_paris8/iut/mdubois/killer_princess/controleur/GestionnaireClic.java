@@ -56,6 +56,7 @@ public class GestionnaireClic {
                     //Assemblage
                     this.menuFlottant.getChildren().addAll(btnAmeliorer, btnVendre);
                     this.menuFlottant.setVisible(true);
+                    this.menuFlottant.toFront();
                 } else {
                     this.menuFlottant.setVisible(false);
                 }
