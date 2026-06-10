@@ -81,7 +81,6 @@ public class VuePiege {
                     piegeDestructible.getPdvProperty().divide(piegeDestructible.getVie())
             );*/
 
-            // Dans ta classe VuePiege, au moment du binding :
             barreDeVie.progressProperty().bind(
                     piegeDestructible.getPdvProperty().divide((double) piegeDestructible.getVie())
             );

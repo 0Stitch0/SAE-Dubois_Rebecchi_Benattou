@@ -30,6 +30,7 @@ public class Controleur implements Initializable {
     private Jeu partie;
     private AppelVagues spawner;
     private Timeline chronoVagues;
+    private Timeline pauseInterVague;
     private boolean partieTerminee;
     @FXML private Pane paneEntitee;
     @FXML private VBox cartePiege1;
@@ -54,6 +55,7 @@ public class Controleur implements Initializable {
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
         spawner = new AppelVagues(partie);
+        this.pauseInterVague = new Timeline();
         this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
 
@@ -93,10 +95,6 @@ public class Controleur implements Initializable {
         gameLoop.play();
     }
 
-    public Pane getPaneEntitee(){
-        return paneEntitee;
-    }
-
     private void initAnimation() {
         gameLoop = new Timeline();
         temps = 0;
@@ -120,10 +118,12 @@ public class Controleur implements Initializable {
         if(this.isPaused){
             gameLoop.pause();
             chronoVagues.pause();
+            pauseInterVague.pause();
         }
         else{
             gameLoop.play();
             chronoVagues.play();
+            pauseInterVague.play();
         }
     }
 
@@ -132,23 +132,21 @@ public class Controleur implements Initializable {
     }
 
     public void boutonTestSpawnClique() {
-        if (chronoVagues != null && chronoVagues.getStatus() == Timeline.Status.RUNNING) {
-            return;
+        if (chronoVagues == null || chronoVagues.getStatus() != Timeline.Status.RUNNING) {
+            System.out.println("La vague commence !");
+
+            KeyFrame actionSpawn = new KeyFrame(
+                    Duration.millis(1500),
+                    event -> gererApparitionEnnemi()
+            );
+
+            chronoVagues = new Timeline(actionSpawn);
+
+            int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
+            chronoVagues.setCycleCount(nbGroupesDansLaVague);
+
+            chronoVagues.play();
         }
-
-        System.out.println("La vague commence !");
-
-        KeyFrame actionSpawn = new KeyFrame(
-                Duration.millis(1500),
-                event -> gererApparitionEnnemi()
-        );
-
-        chronoVagues = new Timeline(actionSpawn);
-
-        int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
-        chronoVagues.setCycleCount(nbGroupesDansLaVague);
-
-        chronoVagues.play();
     }
 
     private void gererApparitionEnnemi() {
@@ -166,8 +164,8 @@ public class Controleur implements Initializable {
                     chronoVagues.stop();
                 }
 
-                if (partie.getVague().get() < 4) {
-                    Timeline pauseInterVague = new Timeline(new KeyFrame(
+                    if (partie.getVague().get() < 4) {
+                    pauseInterVague = new Timeline(new KeyFrame(
                             Duration.millis(3000),
                             event -> {
                                 // Dès que les 3 secondes sont écoulées, on rappelle la méthode boutonTestSpawnClique
