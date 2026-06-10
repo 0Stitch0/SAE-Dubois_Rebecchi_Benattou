@@ -12,15 +12,14 @@
 
 <?import org.controlsfx.control.ToggleSwitch?>
 <?import javafx.scene.control.Slider?>
+
+<!-- Menu -->
 <Pane fx:id="root" prefHeight="840.0" prefWidth="965.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.ControleurMenu">
     <Pane fx:id="menu" prefHeight="844.0" prefWidth="969.0" mouseTransparent="false">
         <Pane prefHeight="400.0" prefWidth="449.0">
             <ImageView fitHeight="840.0" fitWidth="972.0" layoutX="-6.0">
                 <Image url="@Menu/Fond.png" />
             </ImageView>
-         <opaqueInsets>
-            <Insets />
-         </opaqueInsets>
         </Pane>
         <VBox alignment="CENTER" prefHeight="840.0" prefWidth="969.0">
             <ImageView fitHeight="219.0" fitWidth="586.0" preserveRatio="true">
@@ -33,7 +32,7 @@
                 <Image url="@Menu/Start.png" />
             </ImageView>
             <ImageView fx:id="how" fitHeight="121.0" fitWidth="340.0" onMouseClicked="#howToPlay" preserveRatio="true">
-                <Image url="@Menu/HowToPlay.png" />
+                <Image url="@Menu/SurvivalMode.png" />
             </ImageView>
             <ImageView fx:id="settings" onMouseClicked="#settings" fitHeight="97.0" fitWidth="208.0"  preserveRatio="true">
                 <Image url="@Menu/Settings.png" />
@@ -43,12 +42,14 @@
             </ImageView>
         </VBox>
     </Pane>
+
+    <!-- Menu Settings -->
     <Pane fx:id="settingsMenu" layoutX="163.0" layoutY="114.0" opacity="0.0" mouseTransparent="true" prefHeight="665.0" prefWidth="615.0">
       <children>
            <ImageView fitHeight="649.0" fitWidth="888.0" layoutX="-116.0" layoutY="64.0">
                <Image url="@Menu/Parchemin.png" />
            </ImageView>
-         <Slider layoutX="275.0" layoutY="276.0" prefHeight="20.0" prefWidth="243.0" blendMode="SOFT_LIGHT" stylesheets="@slider.css"/>
+         <Slider fx:id="sliderMusique" layoutX="275.0" layoutY="276.0" prefHeight="20.0" prefWidth="243.0" blendMode="SOFT_LIGHT" stylesheets="@slider.css"/>
          <Text fill="#4d4c41" layoutX="81.0" layoutY="301.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Musique" wrappingWidth="132.55179122213417">
             <font>
                <Font name="Kokonor Regular" size="25.0" />
