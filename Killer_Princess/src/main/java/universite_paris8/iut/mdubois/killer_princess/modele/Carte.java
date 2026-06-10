@@ -138,4 +138,19 @@ public class Carte {
         }
         return -1;
     }
+
+    public boolean peutPoserPiege(double pixelX, double pixelY) {
+        //Convertit les pixels en index de case (ligne/colonne)
+        int col = (int) (pixelX / tailleTuile);
+        int lig = (int) (pixelY / tailleTuile);
+
+        //on vérifie qu'on ne clique pas en dehors des limites de la carte
+        if (lig >= 0 && lig < carte.length && col >= 0 && col < carte[0].length) {
+            int idTuile = carte[lig][col];
+
+            //UNIQUEMENT sur l'herbe
+            return idTuile == 12;
+        }
+        return false; // Hors de la carte = interdit
+    }
 }

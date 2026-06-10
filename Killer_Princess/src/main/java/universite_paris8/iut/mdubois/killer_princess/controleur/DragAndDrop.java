@@ -19,7 +19,7 @@ public class DragAndDrop {
     private Jeu partie;
     private VuePiege vuePiege;
     private Button bulleAmelioration;
-    private GestionnaireClic gestionnaireClic;
+    //private GestionnaireClic gestionnaireClic;
     private Controleur controleur;
 
     public DragAndDrop(TilePane panneauTuile, FabriqueInstance fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege, Controleur c) {
@@ -42,7 +42,7 @@ public class DragAndDrop {
                 System.out.println("Bulle fermée en cliquant sur le sol.");
             }
         });
-        this.gestionnaireClic = new GestionnaireClic(partie, gestionnaireImages, bulleAmelioration, controleur, pan);
+        //this.gestionnaireClic = new GestionnaireClic(partie, gestionnaireImages, bulleAmelioration, controleur, pan);
     }
 
     public void configurerSourceDrag(ImageView... boutonsBoutique) {
@@ -83,35 +83,6 @@ public class DragAndDrop {
         }
     }
 
-    /*monPaneDeGrille.setOnDragDropped(dragEvent -> {
-        Dragboard db = dragEvent.getDragboard();
-        boolean success = false;
-
-        if (db.hasString()) {
-            // 1. Récupérer le nom du piège qui était dragué (ex: "BARRICADE_BOIS")
-            String nomPiege = db.getString();
-
-            // 2. Calculer les coordonnées X et Y en pixels sur ton Pane
-            // (Exemple : si tes tuiles font 32x32)
-            double pixelX = calculerCoordonneeX();
-            double pixelY = calculerCoordonneeY();
-
-            // 3. CODE MÉTIER (Modèle)
-            // On crée le piège (qui doit être un Destructible si tu veux la barre de vie !)
-            Destructible nouveauPiege = partie.getFabrique().creerPiegeDestructible(nomPiege, pixelX, pixelY);
-            partie.ajouterPiege(nouveauPiege); // On l'ajoute à la liste du modèle pour les collisions
-
-            // 4. CODE GRAPHIQUE (Vue) - C'EST ICI QU'ON L'APPELLE !
-            // On passe le piège qu'on vient de créer et le pane pour qu'il s'affiche dedans
-            this.vuePiege.creerVuePourPiege(nouveauPiege, this.paneEntitee);
-
-            success = true;
-        }
-
-        dragEvent.setDropCompleted(success);
-        dragEvent.consume();
-    });*/
-
     private void afficherPiegeSurMap(int col, int lig, String type, Piege p) {
         ImageView imageSurMap = new ImageView(vuePiege.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
@@ -119,7 +90,7 @@ public class DragAndDrop {
         imageSurMap.setLayoutX(col * tailleTuile);
         imageSurMap.setLayoutY(lig * tailleTuile);
 
-        gestionnaireClic.configurerClic(imageSurMap, lig * tailleTuile, col * tailleTuile, type, p);
+        //gestionnaireClic.configurerClic(imageSurMap, lig * tailleTuile, col * tailleTuile, type, p);
         //vuePiege.creerVuePourPiege(p, pan);
 
         if (pan != null) {
@@ -132,10 +103,21 @@ public class DragAndDrop {
     public void configurerCibleDrag() {
         panneauTuile.setOnDragOver(event -> {
             if (event.getGestureSource() != panneauTuile && event.getDragboard().hasString()) {
-                event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
+                double x = event.getX();
+                double y = event.getY();
+
+                // On vérifie en temps réel si la souris survole de l'herbe
+                if (partie.getCarte().peutPoserPiege(x, y)) {
+                    //C'est de l'herbe -> Le curseur montre qu'on peut lâcher
+                    event.acceptTransferModes(TransferMode.COPY);
+                } else {
+                    //C'est un obstacle -> L'image est relâchée dans le gestionnaire
+                    event.acceptTransferModes(TransferMode.NONE);
+                }
             }
             event.consume();
         });
+
         panneauTuile.setOnDragDropped(event -> {
             Dragboard db = event.getDragboard();
             boolean succes = false;
@@ -149,11 +131,12 @@ public class DragAndDrop {
                 int col = (int) (xSouris / tailleTuile);
                 int lig = (int) (ySouris / tailleTuile);
 
-                if (!partie.caseOccupee(lig, col)) {
+                // Double sécurité : On vérifie que la case finale est libre ET que c'est bien de l'herbe
+                if (!partie.caseOccupee(lig, col) && partie.getCarte().peutPoserPiege(xSouris, ySouris)) {
                     placerPiege(typePiegeEnCours, col, lig);
                     succes = true;
                 } else {
-                    System.out.println("Case occupée !");
+                    System.out.println("Placement impossible (Case occupée ou mauvais terrain) !");
                 }
             }
             event.setDropCompleted(succes);
