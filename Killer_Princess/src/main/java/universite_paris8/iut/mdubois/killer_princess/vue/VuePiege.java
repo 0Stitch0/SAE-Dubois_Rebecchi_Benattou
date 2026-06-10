@@ -1,14 +1,20 @@
 package universite_paris8.iut.mdubois.killer_princess.vue;
 
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
+import universite_paris8.iut.mdubois.killer_princess.modele.Destructible;
+import universite_paris8.iut.mdubois.killer_princess.modele.Ennemi;
+import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
 
 import java.util.HashMap;
 
 public class VuePiege {
     private HashMap<String, Image> imagesPieges;
 
-    public VuePiege(Pane panePiege) {
+    public VuePiege() {
         this.imagesPieges = new HashMap<>();
         initialiserImages();
     }
@@ -53,32 +59,45 @@ public class VuePiege {
     public Image getImagePour(String libelle) {
         return imagesPieges.get(libelle);
     }
+
+    public void creerVuePourPiege(Piege piege, Pane paneEntitee) {
+        VBox conteneurPiege = new VBox(2);
+        ImageView imageViewPiege = new ImageView();
+
+        Image texture = getImagePour(piege.getNom());
+        if (texture != null) {
+            imageViewPiege.setImage(texture);
+        }
+
+        if (piege instanceof Destructible) {
+            Destructible piegeDestructible = (Destructible) piege;
+
+            ProgressBar barreDeVie = new ProgressBar();
+            barreDeVie.setPrefWidth(32);
+            barreDeVie.setPrefHeight(5);
+            barreDeVie.setStyle("-fx-accent: #2ecc71;");
+
+            /*barreDeVie.progressProperty().bind(
+                    piegeDestructible.getPdvProperty().divide(piegeDestructible.getVie())
+            );*/
+
+            // Dans ta classe VuePiege, au moment du binding :
+            barreDeVie.progressProperty().bind(
+                    piegeDestructible.getPdvProperty().divide((double) piegeDestructible.getVie())
+            );
+
+            barreDeVie.visibleProperty().bind(
+                    piegeDestructible.getPdvProperty().lessThan(piegeDestructible.getVie())
+            );
+
+            conteneurPiege.getChildren().addAll(barreDeVie, imageViewPiege);
+        }
+        else {
+            conteneurPiege.getChildren().add(imageViewPiege);
+        }
+
+        conteneurPiege.setLayoutX(piege.getX());
+        conteneurPiege.setLayoutY(piege.getY());
+        paneEntitee.getChildren().add(conteneurPiege);
+    }
 }
-/*package universite_paris8.iut.mdubois.killer_princess.vue;
-
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
-import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
-import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
-
-public class VuePiege {
-
-    private Pane panePiege;
-    private Jeu partie;
-
-    public VuePiege(Pane panePiege){
-        this.panePiege = panePiege;
-    }
-
-    public void ajouterPiege(ImageView imagePiege){
-        panePiege.getChildren().add(imagePiege);
-    }
-
-    public void supprimerPiege(ImageView imagePiege){
-        panePiege.getChildren().remove(imagePiege);
-    }
-
-    public void rafraichirVue(){
-        // Séparer les Panes? car sinon ennemie effacer aussi?
-    }
-}*/

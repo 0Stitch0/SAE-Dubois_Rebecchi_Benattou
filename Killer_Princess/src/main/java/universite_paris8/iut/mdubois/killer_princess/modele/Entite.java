@@ -4,7 +4,6 @@ import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 
 public abstract class Entite {
-
     private double x, y;
     private DoubleProperty xProp; //x =  droite gauche en deplacement
     private DoubleProperty yProp; //y = haut bas en deplacement
@@ -17,7 +16,8 @@ public abstract class Entite {
     private final int maxCarteX=1000;
     private final int minCarteY=0;
     private final int maxCarteY=1000;
-//mettre pointdevie
+
+    //mettre pointdevie
     public Entite(double x, double y, Carte carte, double vitesse){
        xProp= new SimpleDoubleProperty(x);//quand initial = point depart
        yProp=new SimpleDoubleProperty(y);
@@ -75,6 +75,13 @@ public abstract class Entite {
 
     public DoubleProperty getYProp(){
         return yProp;
+    }
+
+    public void setX(double x){
+        xProp.set(x);
+    }
+    public void setY(double y){
+        yProp.set(y);
     }
 
     public double getVitesse(){

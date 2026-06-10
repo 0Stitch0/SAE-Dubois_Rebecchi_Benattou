@@ -2,24 +2,43 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.scene.control.Button;
 
 import java.util.ArrayList;
 
 public class Jeu {
     private IntegerProperty or;
     private ArrayList<Piege> listePieges;
+    private ArrayList<Ennemi> listeEnnemis;
     private static final int OR_INITIAL = 200;
     private Carte carte;
     private Piege piegeSelectionne;
+    private GestionnaireVagues gestionnaireVagues;
+    private IntegerProperty vague;
 
     public Jeu () {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
+        this.vague = new SimpleIntegerProperty(1);
         this.listePieges = new ArrayList<>();
+        this.listeEnnemis = new ArrayList<>();
         this.carte = new Carte();
+        this.gestionnaireVagues = new GestionnaireVagues();
     }
 
     public IntegerProperty getOr(){
         return this.or;
+    }
+
+    public IntegerProperty getVague(){
+        return this.vague;
+    }
+
+    public GestionnaireVagues getGestionnaireVagues() {
+        return this.gestionnaireVagues;
+    }
+
+    public Carte getCarte() {
+        return this.carte;
     }
 
     public void setOr(int valeur){
@@ -70,8 +89,20 @@ public class Jeu {
         listePieges.add(p);
     }
 
+    public void ajouterEnnemi(Ennemi e){
+        listeEnnemis.add(e);
+    }
+
+    public void retirerPiege(Piege p){
+        listePieges.remove(p);
+    }
+
     public ArrayList<Piege> getListePieges(){
         return listePieges;
+    }
+
+    public ArrayList<Ennemi> getListeEnnemis(){
+        return listeEnnemis;
     }
 
     public int getXCase(Piege p) {
@@ -88,6 +119,36 @@ public class Jeu {
         int lig = (int) (p.getY() / tailleTuile);
 
         return lig;
+    }
+
+    public void mettreAJour() {
+        for (int i = 0; i < listeEnnemis.size(); i++) {
+            Ennemi e = listeEnnemis.get(i);
+
+            if(e != null) {
+                e.mouvementAutoVersObjctif();
+
+                if (e.getVie() <= 0) {
+                    supprimerEnnemi(e);
+                    ajouterOr(e.getPrime());
+                    i--;
+                }
+            }
+        }
+    }
+
+    public void passerAVagueSuivante() {
+        this.vague.set(this.vague.get() + 1);
+        System.out.println("Passage à la vague numéro : " + this.vague);
+        this.gestionnaireVagues.vagueSuivante();
+    }
+
+    public boolean estPartieGagnee() {
+        return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() && this.listeEnnemis.isEmpty();
+    }
+
+    public void supprimerEnnemi(Ennemi e) {
+        listeEnnemis.remove(e);
     }
 
     /*@FXML
@@ -117,7 +178,7 @@ public class Jeu {
         }
     }
 
-    public void executerActionSurPiegeSelectionne() {
+    public void AméliorerPiege() {
         Piege piege = getPiegeSelectionne();
 
         if (piege != null) {
@@ -133,4 +194,13 @@ public class Jeu {
         }
     }
 
+    public void VendrePiege() {
+        Piege piege = getPiegeSelectionne();
+
+        if (piege != null) {
+            ajouterOr(piege.prixVente());
+            deselectionner();
+            retirerPiege(piege);
+        }
+    }
 }

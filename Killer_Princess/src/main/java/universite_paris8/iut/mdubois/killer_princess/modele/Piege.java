@@ -8,18 +8,24 @@ public abstract class Piege {
     private double x, y;
     private int niveau;
     private int nivMax;
+    private String nom;
 
-    public Piege(double x, double y,int cout, int degat, String libelle){
+    public Piege(double x, double y, int cout, int degat, String libelle){
         this.y=y;
         this.x=x;
         this.cout = cout;
         this.degat = degat;
         this.niveau = 1;
         this.nivMax = 3;
+        this.nom = libelle;
     }
 
     public int getCout(){
         return this.cout;
+    }
+
+    public int prixVente(){
+        return this.cout / 2;
     }
 
     public int getDegat(){
@@ -55,7 +61,6 @@ public abstract class Piege {
         this.niveau = niveau;
     }
 
-
     public double getY(){
         return y;
     }
@@ -78,6 +83,10 @@ public abstract class Piege {
 
     public int getNivMax(){
         return this.nivMax;
+    }
+
+    public String getNom(){
+        return this.nom;
     }
 
     //public abstract boolean enPlace();

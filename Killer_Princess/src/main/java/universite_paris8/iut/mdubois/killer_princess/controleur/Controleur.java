@@ -22,17 +22,16 @@ public class Controleur implements Initializable {
     private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
-    private Ennemi ennemis;
     private int temps;
     private Timeline gameLoop;
     private int enemiesKilled = 0;
-    private int currentWave = 1;
     private boolean isPaused = false;
-    private ArrayList<Entite> listEntite;
-    private FabriquePiege fabriquePiege;
+    private FabriqueInstance fabriquePiege;
     private Jeu partie;
+    private AppelVagues spawner;
+    private Timeline chronoVagues;
+    private boolean partieTerminee;
     @FXML private Pane paneEntitee;
-    //@FXML private ImageView ennemie;
     @FXML private VBox cartePiege1;
     @FXML private VBox cartePiege2;
     @FXML private VBox cartePiege3;
@@ -48,24 +47,19 @@ public class Controleur implements Initializable {
     @FXML private ImageView TOUR_ARCHERS;
     @FXML private ImageView CANON;
 
-
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         partie = new Jeu();
         carte = new Carte();
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-        VuePiege vuePiege = new VuePiege(paneEntitee);
-        ennemis = new Ennemi(7000, 400, carte, 3.0, partie);
-        vueEnnemis.getImageViewsEn().translateXProperty().bind(ennemis.getXProp());
-        vueEnnemis.getImageViewsEn().translateYProperty().bind(ennemis.getYProp());
-        listEntite = new ArrayList<>();
-        listEntite.add(ennemis);
-        this.fabriquePiege = new FabriquePiege();
-        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege);
+        spawner = new AppelVagues(partie);
+        this.vuePiege = new VuePiege();
+        this.fabriquePiege = new FabriqueInstance(partie);
 
-        gnd.configurerSourceDrag(BARRICADE_BOIS,TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
+        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege, this);
+
+        gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
 
         panneauTuile.setPickOnBounds(true);
@@ -79,6 +73,14 @@ public class Controleur implements Initializable {
                 partie.getOr().asString("Or : %d")
         );
 
+        waveDisplay.textProperty().bind(
+                partie.getVague().asString("Vague : %d /4")
+        );
+
+        if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
+            boutonTestSpawnClique();
+        }
+
         // Hover sur les cartes
         Style.styleCarteHover(cartePiege1);
         Style.styleCarteHover(cartePiege2);
@@ -91,6 +93,10 @@ public class Controleur implements Initializable {
         gameLoop.play();
     }
 
+    public Pane getPaneEntitee(){
+        return paneEntitee;
+    }
+
     private void initAnimation() {
         gameLoop = new Timeline();
         temps = 0;
@@ -101,10 +107,85 @@ public class Controleur implements Initializable {
              Duration.seconds(0.017),
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
-                        ennemis.mouvementAutoVersObjctif();
+                    partie.mettreAJour();
                     temps++;
                 })
         );
         gameLoop.getKeyFrames().add(kf);
+    }
+
+    @FXML
+    public void basculerPause(){
+        this.isPaused = !this.isPaused;
+        if(this.isPaused){
+            gameLoop.pause();
+            chronoVagues.pause();
+        }
+        else{
+            gameLoop.play();
+            chronoVagues.play();
+        }
+    }
+
+    public boolean isPaused(){
+        return this.isPaused;
+    }
+
+    public void boutonTestSpawnClique() {
+        if (chronoVagues != null && chronoVagues.getStatus() == Timeline.Status.RUNNING) {
+            return;
+        }
+
+        System.out.println("La vague commence !");
+
+        KeyFrame actionSpawn = new KeyFrame(
+                Duration.millis(1500),
+                event -> gererApparitionEnnemi()
+        );
+
+        chronoVagues = new Timeline(actionSpawn);
+
+        int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
+        chronoVagues.setCycleCount(nbGroupesDansLaVague);
+
+        chronoVagues.play();
+    }
+
+    private void gererApparitionEnnemi() {
+        if(!partieTerminee) {
+            ArrayList<Ennemi> groupeMonstres = this.spawner.spawnUnGroupe();
+
+            if (groupeMonstres != null) {
+                for (Ennemi monstre : groupeMonstres) {
+                    this.vueEnnemis.creerVuePourEnnemi(monstre);
+                }
+            }
+
+            if (partie.getGestionnaireVagues().vagueTerminee()) {
+                if (chronoVagues != null) {
+                    chronoVagues.stop();
+                }
+
+                if (partie.getVague().get() < 4) {
+                    Timeline pauseInterVague = new Timeline(new KeyFrame(
+                            Duration.millis(3000),
+                            event -> {
+                                // Dès que les 3 secondes sont écoulées, on rappelle la méthode boutonTestSpawnClique
+                                // pour reconfigurer et démarrer le chrono avec la nouvelle taille de groupe
+                                partie.passerAVagueSuivante();
+                                boutonTestSpawnClique();
+                            }
+                    ));
+                    pauseInterVague.setCycleCount(1);
+                    pauseInterVague.play();
+                } else {
+                    System.out.println("Victoire !");
+                    if (chronoVagues != null) {
+                        chronoVagues.stop();
+                    }
+                    partieTerminee = true;
+                }
+            }
+        }
     }
 }
