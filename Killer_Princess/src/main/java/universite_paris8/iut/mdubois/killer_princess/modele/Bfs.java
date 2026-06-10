@@ -1,101 +1,89 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Map;
+
 public class Bfs {
     //utiliser par certain ennemi
     //ducoup va faire un chemin de la où (point de spawn) et l'ennemi va passer
     //sur des pieges et espace ou y a pas d'obstacle donc ennemi se "prend" tout sauf les obstacles
     //du moment que chemin/tile dif de obstacle alors peut y aller ??
 
+//sommet source = y et x = coordo de ennemie
+//sommet cible = une tile en particulier pour le moment via un id special (a voir pour plusieur)
+//grille = carte
+//arraylist parcourt
+//
+    private Case source, cible; //case cible c'est les tuiles avec id 100
+    private Carte carte;
+    private ArrayList<Case> parcours;
+    private Map<Case, Case> predecesseurs;
+    private Entite entit;
+    private double ligDep, colDep;
 
+    public Bfs(Case case, ){
+        ligDep= entit.getY()/32;
+        colDep= entit.getX()/32;
+        source= new Case(colDep,ligDep);
+        carte;
+        predec;
+        parcours= new ArrayList<>();
+    }
+
+    private void algoBFS() {
+        LinkedList<Case> fifo = new LinkedList<>();
+        Case sCourant;
+        fifo.add(this.source);
+        parcours.add(this.source);
+        this.predecesseurs.put(this.source, null);
+        while(!fifo.isEmpty()){
+            sCourant=fifo.poll();
+            for(Case sVoisin : adjacents(sCourant)){
+                if(!parcours.contains(sVoisin)){
+                    this.parcours.add(sVoisin);
+                    this.predecesseurs.put(sVoisin, sCourant);
+                    fifo.add(sVoisin);
+                }
+            }
+        }
+    }
+
+    public ArrayList<Case> adjacents(Case c) {
+        ArrayList<Case> voisins = new ArrayList<>();
+        int[][] directions = {{-1,0},{1,0},{0,-1},{0,1}}; // haut, bas, gauche, droite
+
+        for (int[] dir : directions) {
+            int newLig = carte.getLigne() + dir[0];
+            int newCol = carte.getColonne() + dir[1];
+
+            if (newLig >= 0 && newLig < this.carte.getLigne() && newCol >= 0 && newCol < this.carte.getColonne()) {
+                int id = carte[newLig][newCol];
+                if (id < 20 || id >= 30) { // pas un obstacle
+                    voisins.add(new Case(newLig, newCol));
+                }
+            }
+        }
+        return voisins;
+    }
+
+    public ArrayList<Case> getParcours() {
+        return parcours;
+    }
+
+    public Map<Case, Case> getPredecesseurs() {
+        return predecesseurs;
+    }
+
+    public void setSource(Case source) {
+        this.source = source;
+        clear();
+        algoBFS();
+    }
+
+    private void clear() {
+        this.parcours.clear();
+        this.predecesseurs.clear();
+    }
 
 }
-//
-//import modele.Grille;
-//import modele.Sommet;
-//
-//import java.util.ArrayList;
-//import java.util.HashMap;
-//import java.util.LinkedList;
-//import java.util.Map;
-//
-//public class BFS {
-////Le graphe (ou grille) sur lequel on travaille
-//	 private Grille g;
-////Le sommet source de l'algo
-//private Sommet source;
-////Liste des sommets de la composante connexe de g obtenue par un parcours en largeur depuis le sommet source
-//
-//private ArrayList<Sommet> parcours;
-////Chaque sommet (clé) est associé à son prédécesseur (valeur) du parcours en largeur
-//
-//private Map<Sommet, Sommet> predecesseurs;
-//
-//public BFS(Grille g, Sommet source) {
-//    this.g = g;
-//    this.source = source;
-//    parcours = new ArrayList<>();
-//    predecesseurs = new HashMap<Sommet, Sommet>();
-//    algoBFS();
-//}
-//
-///* Exécute l'algo BFS sur g à partir du sommet source Remplit la liste parcours avec les sommets dans l'ordre de
-// * visite Remplit la map predecesseurs en indiquant quel est le prédécesseur de chaque sommet Le prédécesseur du
-// * sommet source est le sommet null
-// */
-//private void algoBFS() {
-//    LinkedList<Sommet> fifo = new LinkedList<>();
-//    // TODO
-//}
-//
-///*Retourne une liste donnant la suite des sommets depuis la cible jusqu'à la source
-// * @param cible
-// * @return le chemin sous forme de liste de sommets
-// */
-//public ArrayList<Sommet> cheminVersSource(Sommet cible) {
-//    ArrayList<Sommet> chemin = new ArrayList<>();
-//    // TODO
-//    return chemin;
-//}
-//
-///*************************************************
-// **** Pas de modifications à faire ci-dessous ****
-// *************************************************/
-//
-//public ArrayList<Sommet> getParcours() {
-//    return parcours;
-//}
-//
-//public Map<Sommet, Sommet> getPredecesseurs() {
-//    return predecesseurs;
-//}
-//
-///**
-// * Mise à jour quand la source est modifiée suite à un clic droit
-// *
-// * @param source
-// *            le nouveau sommet source
-// */
-//public void setSource(Sommet source) {
-//    this.source = source;
-//    clear();
-//    algoBFS();
-//}
-//
-///*
-// * Mise à jour suite au changement de graphe
-// *
-// * @param g
-// *            le nouveau graphe
-// */
-//public void setG(Grille g) {
-//    this.g = g;
-//    clear();
-//    algoBFS();
-//}
-//
-//private void clear() {
-//    this.parcours.clear();
-//    this.predecesseurs.clear();
-//}
-//
-//}

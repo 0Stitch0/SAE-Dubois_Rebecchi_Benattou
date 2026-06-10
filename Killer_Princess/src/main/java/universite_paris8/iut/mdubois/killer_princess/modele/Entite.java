@@ -100,28 +100,27 @@ public abstract class Entite {
     }
 
     private void gererCollision(){
-        double nextX = getX() + (deplX * getVitesse());
-        double nextY = getY() + (deplY * getVitesse());
-
-        int col = (int) (nextX/32);
-        int lig = (int) (nextY/32);
+        double nextX= getX()+(deplX*getVitesse());
+        double nextY= getY()+(deplY*getVitesse());
+        int col= (int) (nextX/32);
+        int lig= (int) (nextY/32);
 
         if (carte.estObstacle(nextX, nextY, 25, 40)) {
             declencherEsquive();
         }
         for (Piege piege: partie.getListePieges()) {
-            if (piege.getX() == col && piege.getY() == lig) {
-                piegeCible = piege;
-                attaque = true;
+            if (piege.getX()==col && piege.getY()==lig) {
+                piegeCible= piege;
+                attaque= true;
             }
         }
     }
 
     public void declencherEsquive(){
         if (!esquive) {
-            esquive = true;
-            dureeEsquive = 18;
-            directionEsquive = (Math.random() < 0.5) ? 1 : -1;
+            esquive= true;
+            dureeEsquive= 18;
+            directionEsquive= (Math.random()<0.5)?1: -1;
         }
     }
 
