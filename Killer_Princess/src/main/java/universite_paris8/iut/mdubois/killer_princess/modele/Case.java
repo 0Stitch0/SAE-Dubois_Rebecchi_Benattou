@@ -13,6 +13,6 @@ public class Case {
         x=xCol;
         y=yLig;
     }
-
+//teste add apres la merde
     
 }
