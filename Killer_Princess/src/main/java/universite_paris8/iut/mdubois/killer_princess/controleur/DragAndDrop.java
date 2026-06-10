@@ -132,10 +132,21 @@ public class DragAndDrop {
     public void configurerCibleDrag() {
         panneauTuile.setOnDragOver(event -> {
             if (event.getGestureSource() != panneauTuile && event.getDragboard().hasString()) {
-                event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
+                double x = event.getX();
+                double y = event.getY();
+
+                // On vérifie en temps réel si la souris survole de l'herbe
+                if (partie.getCarte().peutPoserPiege(x, y)) {
+                    //C'est de l'herbe -> Le curseur montre qu'on peut lâcher
+                    event.acceptTransferModes(TransferMode.COPY);
+                } else {
+                    //C'est un obstacle -> L'image est relâchée dans le gestionnaire
+                    event.acceptTransferModes(TransferMode.NONE);
+                }
             }
             event.consume();
         });
+
         panneauTuile.setOnDragDropped(event -> {
             Dragboard db = event.getDragboard();
             boolean succes = false;
@@ -149,11 +160,12 @@ public class DragAndDrop {
                 int col = (int) (xSouris / tailleTuile);
                 int lig = (int) (ySouris / tailleTuile);
 
-                if (!partie.caseOccupee(lig, col)) {
+                // Double sécurité : On vérifie que la case finale est libre ET que c'est bien de l'herbe
+                if (!partie.caseOccupee(lig, col) && partie.getCarte().peutPoserPiege(xSouris, ySouris)) {
                     placerPiege(typePiegeEnCours, col, lig);
                     succes = true;
                 } else {
-                    System.out.println("Case occupée !");
+                    System.out.println("Placement impossible (Case occupée ou mauvais terrain) !");
                 }
             }
             event.setDropCompleted(succes);
