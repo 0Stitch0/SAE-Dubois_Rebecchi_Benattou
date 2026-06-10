@@ -1,4 +1,4 @@
-package universite_paris8.iut.mdubois.killer_princess.Controleur;
+package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.scene.layout.VBox;
 

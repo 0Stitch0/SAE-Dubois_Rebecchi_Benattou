@@ -24,6 +24,10 @@ public abstract class Piege {
         return this.cout;
     }
 
+    public int prixVente(){
+        return this.cout / 2;
+    }
+
     public int getDegat(){
         return degat;
     }

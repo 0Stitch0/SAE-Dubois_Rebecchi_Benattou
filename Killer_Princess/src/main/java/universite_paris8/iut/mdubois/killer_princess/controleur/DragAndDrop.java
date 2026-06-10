@@ -1,4 +1,4 @@
-package universite_paris8.iut.mdubois.killer_princess.Controleur;
+package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
@@ -42,7 +42,7 @@ public class DragAndDrop {
                 System.out.println("Bulle fermée en cliquant sur le sol.");
             }
         });
-        this.gestionnaireClic = new GestionnaireClic(partie, gestionnaireImages, bulleAmelioration, controleur);
+        this.gestionnaireClic = new GestionnaireClic(partie, gestionnaireImages, bulleAmelioration, controleur, pan);
     }
 
     public void configurerSourceDrag(ImageView... boutonsBoutique) {

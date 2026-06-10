@@ -1,4 +1,4 @@
-package universite_paris8.iut.mdubois.killer_princess.Controleur;
+package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -91,6 +91,10 @@ public class Controleur implements Initializable {
 
         initAnimation();
         gameLoop.play();
+    }
+
+    public Pane getPaneEntitee(){
+        return paneEntitee;
     }
 
     private void initAnimation() {

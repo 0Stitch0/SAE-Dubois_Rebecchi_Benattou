@@ -2,6 +2,7 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.scene.control.Button;
 
 import java.util.ArrayList;
 
@@ -92,6 +93,10 @@ public class Jeu {
         listeEnnemis.add(e);
     }
 
+    public void retirerPiege(Piege p){
+        listePieges.remove(p);
+    }
+
     public ArrayList<Piege> getListePieges(){
         return listePieges;
     }
@@ -173,7 +178,7 @@ public class Jeu {
         }
     }
 
-    public void executerActionSurPiegeSelectionne() {
+    public void AméliorerPiege() {
         Piege piege = getPiegeSelectionne();
 
         if (piege != null) {
@@ -186,6 +191,16 @@ public class Jeu {
             }
 
             deselectionner();
+        }
+    }
+
+    public void VendrePiege() {
+        Piege piege = getPiegeSelectionne();
+
+        if (piege != null) {
+            ajouterOr(piege.prixVente());
+            deselectionner();
+            retirerPiege(piege);
         }
     }
 }
