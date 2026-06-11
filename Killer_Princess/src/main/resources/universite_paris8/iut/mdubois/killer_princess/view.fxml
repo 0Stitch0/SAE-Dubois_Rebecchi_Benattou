@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.TilePane?>
-
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
@@ -13,19 +12,22 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.Controleur">
-    <top >
-        <HBox alignment="CENTER" prefHeight="50.0" spacing="50.0" BorderPane.alignment="CENTER" style="-fx-background-color: grey;">
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.Controleur">
+    <top>
+        <HBox fx:id="top" mouseTransparent="false" alignment="CENTER" prefHeight="50.0" spacing="225.0" style="-fx-background-color: grey;" BorderPane.alignment="CENTER">
             <children>
+                <ImageView fitHeight="31.0" fitWidth="35.0" onMouseClicked="#basculerPause">
+                    <Image url="@Menu/Pause.png" />
+                </ImageView>
                 <Label fx:id="goldDisplay" text="Pièces : 200" textFill="WHITE">
-                    <font> <Font name="System Bold" size="18.0"/> </font>
+                    <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                 </Label>
                 <Label fx:id="waveDisplay" text="Vague : 1 / 5" textFill="WHITE">
-                    <font> <Font name="System Bold" size="18.0"/> </font>
+                    <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                 </Label>
+                <ImageView fitHeight="37.0" fitWidth="37.0" onMouseClicked="#menuJeu">
+                    <Image url="@Menu/iconMenu.png" />
+                </ImageView>
             </children>
         </HBox>
     </top>
@@ -35,21 +37,39 @@
             <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
 
                 <!-- ajout image ennemie-->
-            <Pane fx:id="paneEntitee">
-                <Button text="PAUSE" onAction="#basculerPause"></Button>
+            <Pane fx:id="paneEntitee" mouseTransparent="true">
+<!--                <Button onAction="#basculerPause" text="PAUSE" />-->
                 <!--<ImageView fx:id="ennemie" fitWidth="64" fitHeight="64" layoutX="650" layoutY="350">
                     <image>
                         <Image url="@Ennemie/chevalierTest.png"/>
                     </image>
                 </ImageView>-->
             </Pane>
+
+            <!-- Menu Jeu -->
+            <Pane fx:id="menuJeu" opacity="0" mouseTransparent="true">
+                <ImageView fitHeight="700" fitWidth="700" layoutX="139.0" layoutY="3.0">
+                    <Image url="@Menu/Bouclier.png" />
+                </ImageView>
+                <ImageView fx:id="returnMenu" fitHeight="52.0" fitWidth="121.0" layoutX="430.0" layoutY="444.0" preserveRatio="true">
+                    <Image url="@Menu/Return.png" />
+                </ImageView>
+                <ImageView fx:id="settings" fitHeight="83.0" fitWidth="161.0" layoutX="410.0" layoutY="336.0" preserveRatio="true">
+                    <Image url="@Menu/Settings.png" />
+                </ImageView>
+                <ImageView fx:id="backToMenu" fitHeight="70.0" fitWidth="275.0" layoutX="355.0" layoutY="230.0" preserveRatio="true">
+                    <Image url="@Menu/BackToMenu.png" />
+                </ImageView>
+            </Pane>
         </StackPane>
+
+
     </center>
 
     <!-- Achat piège-->
    <bottom>
-      <StackPane style="-fx-background-color: grey; -fx-padding: 10;" >
-          <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="BOTTOM_CENTER" style="-fx-padding: 5">
+      <StackPane fx:id="inventaire" style="-fx-background-color: grey; -fx-padding: 10;" mouseTransparent="false">
+          <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" style="-fx-padding: 5" BorderPane.alignment="BOTTOM_CENTER">
               <children>
                   <!-- Squelette -->
                   <VBox fx:id="cartePiege1" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">

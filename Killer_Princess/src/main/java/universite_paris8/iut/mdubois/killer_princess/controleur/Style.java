@@ -1,5 +1,6 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
+import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.VBox;
 import javafx.scene.image.ImageView;
 import universite_paris8.iut.mdubois.killer_princess.modele.Son;

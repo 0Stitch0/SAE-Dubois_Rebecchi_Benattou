@@ -5,10 +5,9 @@ import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
+import javafx.scene.effect.BoxBlur;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.TilePane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
@@ -16,6 +15,7 @@ import universite_paris8.iut.mdubois.killer_princess.vue.*;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
+import java.util.Stack;
 
 public class Controleur implements Initializable {
     private Carte carte;
@@ -32,6 +32,12 @@ public class Controleur implements Initializable {
     private Timeline chronoVagues;
     private boolean partieTerminee;
     @FXML private Pane paneEntitee;
+    @FXML private Pane menuJeu;
+    @FXML private ImageView returnMenu;
+    @FXML private ImageView settings;
+    @FXML private ImageView backToMenu;
+    @FXML private StackPane inventaire;
+    @FXML private HBox top;
     @FXML private VBox cartePiege1;
     @FXML private VBox cartePiege2;
     @FXML private VBox cartePiege3;
@@ -89,8 +95,30 @@ public class Controleur implements Initializable {
         Style.styleCarteHover(cartePiege5);
         Style.styleCarteHover(cartePiege6);
 
+        // Hover menu Bouton
+        Style.styleMenuBouton(backToMenu);
+        Style.styleMenuBouton(settings);
+        Style.styleMenuBouton(returnMenu);
+
+
         initAnimation();
         gameLoop.play();
+    }
+
+    // Menu du Jeu
+    @FXML
+    public void menuJeu(){
+        BoxBlur blur = new BoxBlur();
+        blur.setIterations(1);
+        panneauTuile.setEffect(blur);
+        paneEntitee.setEffect(blur);
+        inventaire.setEffect(blur);
+        top.setEffect(blur);
+
+        menuJeu.setOpacity(1);
+        menuJeu.setMouseTransparent(false);
+        top.setMouseTransparent(true);
+        inventaire.setMouseTransparent(true);
     }
 
     public Pane getPaneEntitee(){
@@ -126,6 +154,7 @@ public class Controleur implements Initializable {
             chronoVagues.play();
         }
     }
+
 
     public boolean isPaused(){
         return this.isPaused;
