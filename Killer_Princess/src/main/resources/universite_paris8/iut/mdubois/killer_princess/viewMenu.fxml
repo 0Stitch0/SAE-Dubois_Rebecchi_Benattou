@@ -24,9 +24,9 @@
         <VBox alignment="CENTER" prefHeight="840.0" prefWidth="969.0">
             <ImageView fitHeight="219.0" fitWidth="586.0" preserveRatio="true">
                 <Image url="@Menu/KillerPrincess.png" />
-            <VBox.margin>
-               <Insets bottom="100.0" />
-            </VBox.margin>
+                <VBox.margin>
+                    <Insets bottom="100.0" />
+                </VBox.margin>
             </ImageView>
             <ImageView fx:id="start" fitHeight="87.0" fitWidth="159.0" onMouseClicked="#startGame" preserveRatio="true">
                 <Image url="@Menu/Start.png" />
@@ -45,32 +45,32 @@
 
     <!-- Menu Settings -->
     <Pane fx:id="settingsMenu" layoutX="163.0" layoutY="114.0" opacity="0.0" mouseTransparent="true" prefHeight="665.0" prefWidth="615.0">
-      <children>
-           <ImageView fitHeight="649.0" fitWidth="888.0" layoutX="-116.0" layoutY="64.0">
-               <Image url="@Menu/Parchemin.png" />
-           </ImageView>
-         <Slider fx:id="sliderMusique" layoutX="275.0" layoutY="276.0" prefHeight="20.0" prefWidth="243.0" blendMode="SOFT_LIGHT" stylesheets="@slider.css"/>
-         <Text fill="#4d4c41" layoutX="81.0" layoutY="301.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Musique" wrappingWidth="132.55179122213417">
-            <font>
-               <Font name="Kokonor Regular" size="25.0" />
-            </font>
-         </Text>
-         <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
-         <Slider layoutX="277.0" layoutY="331.0" prefHeight="20.0" prefWidth="243.0" blendMode="SOFT_LIGHT" stylesheets="@slider.css"/>
-         <Text fill="#4d4c41" layoutX="77.0" layoutY="352.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Effets Sonores" wrappingWidth="154.90253316943745">
-            <font>
-               <Font name="Kokonor Regular" size="25.0" />
-            </font>
-         </Text>
-         <Text fill="#4d4c41" layoutX="87.0" layoutY="423.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Son" wrappingWidth="154.90253316943745">
-            <font>
-               <Font name="Kokonor Regular" size="25.0" />
-            </font>
-         </Text>
-         <ToggleSwitch fx:id="switchSon" layoutX="-25.0" layoutY="399.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="244.0" scaleX="2" scaleY="2" blendMode="COLOR_BURN"/>
-            <ImageView fx:id="backToMenu" onMouseClicked="#backToMenu" fitHeight="48.0" fitWidth="298.0" layoutX="171.0" layoutY="463.0">
-              <Image url="@Menu/BackToMenu.png" />
-          </ImageView>
-      </children>
+        <children>
+            <ImageView fitHeight="649.0" fitWidth="888.0" layoutX="-116.0" layoutY="64.0">
+                <Image url="@Menu/Parchemin.png" />
+            </ImageView>
+            <Slider fx:id="sliderMusique" layoutX="275.0" layoutY="276.0" prefHeight="20.0" prefWidth="243.0" blendMode="SOFT_LIGHT" stylesheets="@slider.css"/>
+            <Text fill="#4d4c41" layoutX="81.0" layoutY="301.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Musique" wrappingWidth="132.55179122213417">
+                <font>
+                    <Font name="Kokonor Regular" size="25.0" />
+                </font>
+            </Text>
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+            <Slider layoutX="277.0" layoutY="331.0" prefHeight="20.0" prefWidth="243.0" blendMode="SOFT_LIGHT" stylesheets="@slider.css"/>
+            <Text fill="#4d4c41" layoutX="77.0" layoutY="352.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Effets Sonores" wrappingWidth="154.90253316943745">
+                <font>
+                    <Font name="Kokonor Regular" size="25.0" />
+                </font>
+            </Text>
+            <Text fill="#4d4c41" layoutX="87.0" layoutY="423.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Son" wrappingWidth="154.90253316943745">
+                <font>
+                    <Font name="Kokonor Regular" size="25.0" />
+                </font>
+            </Text>
+            <ToggleSwitch fx:id="switchSon" layoutX="-25.0" layoutY="399.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="244.0" scaleX="2" scaleY="2" blendMode="COLOR_BURN"/>
+            <ImageView fx:id="returnOption" onMouseClicked="#returnOption" fitHeight="48.0" fitWidth="298.0" layoutX="171.0" layoutY="463.0">
+                <Image url="@Menu/BackToMenu.png" />
+            </ImageView>
+        </children>
     </Pane>
 </Pane>

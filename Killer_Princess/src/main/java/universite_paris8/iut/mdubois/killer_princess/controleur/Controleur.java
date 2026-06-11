@@ -3,16 +3,19 @@ package universite_paris8.iut.mdubois.killer_princess.controleur;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
+import javafx.scene.effect.BoxBlur;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.TilePane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
+import javafx.stage.Stage;
 import javafx.util.Duration;
+import org.controlsfx.control.ToggleSwitch;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
-import javafx.collections.ListChangeListener;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -31,10 +34,21 @@ public class Controleur implements Initializable {
     private Jeu partie;
     private AppelVagues spawner;
     private Timeline chronoVagues;
-    private Timeline pauseInterVague;
-    private GestionnaireClic gestionnaireClic;
-    private DragAndDrop gnd;
+    private boolean partieTerminee;
+    @FXML BorderPane root;
     @FXML private Pane paneEntitee;
+    @FXML private ImageView iconMenu;
+    @FXML private Pane menuJeu;
+    @FXML private ImageView returnMenu;
+    @FXML private ImageView settings;
+    @FXML private ImageView backToMenu;
+    @FXML private ImageView restartGame;
+    @FXML private Pane settingsMenu;
+    @FXML private Slider sliderMusique;
+    @FXML private ToggleSwitch switchSon;
+    @FXML private StackPane inventaire;
+    @FXML private HBox top;
+    @FXML private ImageView iconPause;
     @FXML private VBox cartePiege1;
     @FXML private VBox cartePiege2;
     @FXML private VBox cartePiege3;
@@ -49,6 +63,7 @@ public class Controleur implements Initializable {
     @FXML private ImageView MAGMA;
     @FXML private ImageView TOUR_ARCHERS;
     @FXML private ImageView CANON;
+    @FXML private BoxBlur blur;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -57,11 +72,11 @@ public class Controleur implements Initializable {
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
         spawner = new AppelVagues(partie);
-        this.pauseInterVague = new Timeline();
         this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
+        blur = new BoxBlur();
 
-        gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege, this);
+        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege, this);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
@@ -93,8 +108,76 @@ public class Controleur implements Initializable {
         Style.styleCarteHover(cartePiege5);
         Style.styleCarteHover(cartePiege6);
 
+        // Hover menu Bouton
+        Style.styleMenuBouton(iconMenu);
+        Style.styleMenuBouton(iconPause);
+        Style.styleMenuBouton(backToMenu);
+        Style.styleMenuBouton(restartGame);
+        Style.styleMenuBouton(returnMenu);
+
+
         initAnimation();
         gameLoop.play();
+    }
+
+    // Menu du Jeu
+    @FXML
+    public void menuJeu(){
+        Son.bruitageSelection();
+        blur.setIterations(1);
+        panneauTuile.setEffect(blur);
+        paneEntitee.setEffect(blur);
+        inventaire.setEffect(blur);
+        top.setEffect(blur);
+
+        menuJeu.setOpacity(1);
+        menuJeu.setMouseTransparent(false);
+        top.setMouseTransparent(true);
+        inventaire.setMouseTransparent(true);
+        if(!isPaused)
+            switchPause();
+    }
+
+
+    @FXML
+    public void backToMenu() throws Exception{
+        Son.bruitageSelection();
+        FXMLLoader vueFx = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/viewMenu.fxml"));
+        Pane rootJeu = vueFx.load();
+        Stage stage = (Stage) root.getScene().getWindow();
+        stage.setScene(new Scene(rootJeu));
+        stage.show();
+
+        // toujours inversion bizarre switchSon
+//        if(Menu.switchSon.isSelected()){
+//            Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/NoceEscape.wav"));
+//        }
+    }
+
+    @FXML
+    public void restartGame() throws Exception{
+        Son.bruitageSelection();
+        FXMLLoader vueFx = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/view.fxml"));
+        Pane rootJeu = vueFx.load();
+        Stage stage = (Stage) root.getScene().getWindow();
+        stage.setScene(new Scene(rootJeu));
+        stage.show();
+    }
+
+    @FXML
+    public void returnToGame(){
+        Son.bruitageSelection();
+        blur.setIterations(0);
+        menuJeu.setOpacity(0);
+        menuJeu.setMouseTransparent(true);
+        top.setMouseTransparent(false);
+        inventaire.setMouseTransparent(false);
+        switchPause();
+    }
+
+
+    public Pane getPaneEntitee(){
+        return paneEntitee;
     }
 
     private void initAnimation() {
@@ -116,43 +199,49 @@ public class Controleur implements Initializable {
 
     @FXML
     public void basculerPause(){
+        Son.bruitageSelection();
+        switchPause();
+    }
+
+    public void switchPause(){
         this.isPaused = !this.isPaused;
         if(this.isPaused){
             gameLoop.pause();
             chronoVagues.pause();
-            pauseInterVague.pause();
         }
         else{
             gameLoop.play();
             chronoVagues.play();
-            pauseInterVague.play();
         }
     }
+
 
     public boolean isPaused(){
         return this.isPaused;
     }
 
     public void boutonTestSpawnClique() {
-        if (chronoVagues == null || chronoVagues.getStatus() != Timeline.Status.RUNNING) {
-            System.out.println("La vague commence !");
-
-            KeyFrame actionSpawn = new KeyFrame(
-                    Duration.millis(1500),
-                    event -> gererApparitionEnnemi()
-            );
-
-            chronoVagues = new Timeline(actionSpawn);
-
-            int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
-            chronoVagues.setCycleCount(nbGroupesDansLaVague);
-
-            chronoVagues.play();
+        if (chronoVagues != null && chronoVagues.getStatus() == Timeline.Status.RUNNING) {
+            return;
         }
+
+        System.out.println("La vague commence !");
+
+        KeyFrame actionSpawn = new KeyFrame(
+                Duration.millis(1500),
+                event -> gererApparitionEnnemi()
+        );
+
+        chronoVagues = new Timeline(actionSpawn);
+
+        int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
+        chronoVagues.setCycleCount(nbGroupesDansLaVague);
+
+        chronoVagues.play();
     }
 
     private void gererApparitionEnnemi() {
-        if(!partie.estPartieGagnee()) {
+        if(!partieTerminee) {
             ArrayList<Ennemi> groupeMonstres = this.spawner.spawnUnGroupe();
 
             if (groupeMonstres != null) {
@@ -167,7 +256,7 @@ public class Controleur implements Initializable {
                 }
 
                 if (partie.getVague().get() < 4) {
-                    pauseInterVague = new Timeline(new KeyFrame(
+                    Timeline pauseInterVague = new Timeline(new KeyFrame(
                             Duration.millis(3000),
                             event -> {
                                 // Dès que les 3 secondes sont écoulées, on rappelle la méthode boutonTestSpawnClique
@@ -183,6 +272,7 @@ public class Controleur implements Initializable {
                     if (chronoVagues != null) {
                         chronoVagues.stop();
                     }
+                    partieTerminee = true;
                 }
             }
         }
