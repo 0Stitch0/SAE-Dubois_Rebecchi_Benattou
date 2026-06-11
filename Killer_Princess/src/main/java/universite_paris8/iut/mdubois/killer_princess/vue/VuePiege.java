@@ -59,45 +59,4 @@ public class VuePiege {
     public Image getImagePour(String libelle) {
         return imagesPieges.get(libelle);
     }
-
-    public void creerVuePourPiege(Piege piege, Pane paneEntitee) {
-        VBox conteneurPiege = new VBox(2);
-        ImageView imageViewPiege = new ImageView();
-
-        Image texture = getImagePour(piege.getNom());
-        if (texture != null) {
-            imageViewPiege.setImage(texture);
-        }
-
-        if (piege instanceof Destructible) {
-            Destructible piegeDestructible = (Destructible) piege;
-
-            ProgressBar barreDeVie = new ProgressBar();
-            barreDeVie.setPrefWidth(32);
-            barreDeVie.setPrefHeight(5);
-            barreDeVie.setStyle("-fx-accent: #2ecc71;");
-
-            /*barreDeVie.progressProperty().bind(
-                    piegeDestructible.getPdvProperty().divide(piegeDestructible.getVie())
-            );*/
-
-            // Dans ta classe VuePiege, au moment du binding :
-            barreDeVie.progressProperty().bind(
-                    piegeDestructible.getPdvProperty().divide((double) piegeDestructible.getVie())
-            );
-
-            barreDeVie.visibleProperty().bind(
-                    piegeDestructible.getPdvProperty().lessThan(piegeDestructible.getVie())
-            );
-
-            conteneurPiege.getChildren().addAll(barreDeVie, imageViewPiege);
-        }
-        else {
-            conteneurPiege.getChildren().add(imageViewPiege);
-        }
-
-        conteneurPiege.setLayoutX(piege.getX());
-        conteneurPiege.setLayoutY(piege.getY());
-        paneEntitee.getChildren().add(conteneurPiege);
-    }
 }

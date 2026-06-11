@@ -19,7 +19,7 @@ public class DragAndDrop {
     private Jeu partie;
     private VuePiege vuePiege;
     private Button bulleAmelioration;
-    //private GestionnaireClic gestionnaireClic;
+    private GestionnaireClic gestionnaireClic;
     private Controleur controleur;
 
     public DragAndDrop(TilePane panneauTuile, FabriqueInstance fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege, Controleur c) {
@@ -42,7 +42,7 @@ public class DragAndDrop {
                 System.out.println("Bulle fermée en cliquant sur le sol.");
             }
         });
-        //this.gestionnaireClic = new GestionnaireClic(partie, gestionnaireImages, bulleAmelioration, controleur, pan);
+        this.gestionnaireClic = new GestionnaireClic(partie, gestionnaireImages, bulleAmelioration, controleur, pan);
     }
 
     public void configurerSourceDrag(ImageView... boutonsBoutique) {
@@ -90,7 +90,7 @@ public class DragAndDrop {
         imageSurMap.setLayoutX(col * tailleTuile);
         imageSurMap.setLayoutY(lig * tailleTuile);
 
-        //gestionnaireClic.configurerClic(imageSurMap, lig * tailleTuile, col * tailleTuile, type, p);
+        gestionnaireClic.configurerClic(imageSurMap, lig * tailleTuile, col * tailleTuile, type, p);
         //vuePiege.creerVuePourPiege(p, pan);
 
         if (pan != null) {
