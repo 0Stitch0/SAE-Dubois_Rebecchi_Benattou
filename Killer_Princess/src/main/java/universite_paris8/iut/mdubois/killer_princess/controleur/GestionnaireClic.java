@@ -82,26 +82,27 @@ public class GestionnaireClic {
         else {
             texte = p.getCoutAmelioration() + " pieces";
             deco = "-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;";
+
+            btn.setOnAction(e -> {
+                if (controleur.isPaused()) {
+                    e.consume();
+                }
+                else {
+                    partie.selectionnerPiege(p);
+                    partie.AmeliorerPiege();
+
+                    Image nouvelleImage = vuePiege.getImagePour(type + p.getNiveau());
+                    if (nouvelleImage != null) {
+                        imageSurMap.setImage(nouvelleImage);
+                    }
+                    this.menuFlottant.setVisible(false);
+                }
+            });
         }
         btn.setText(texte);
         btn.setStyle(deco);
         btn.setVisible(true);
 
-        btn.setOnAction(e -> {
-            if (controleur.isPaused()) {
-                e.consume();
-            }
-            else {
-                partie.selectionnerPiege(p);
-                partie.AmeliorerPiege();
-
-                Image nouvelleImage = vuePiege.getImagePour(type + p.getNiveau());
-                if (nouvelleImage != null) {
-                    imageSurMap.setImage(nouvelleImage);
-                }
-                this.menuFlottant.setVisible(false);
-            }
-        });
         return btn;
     }
 
