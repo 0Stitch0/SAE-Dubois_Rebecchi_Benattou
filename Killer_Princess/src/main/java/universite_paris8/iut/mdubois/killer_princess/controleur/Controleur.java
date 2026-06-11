@@ -3,11 +3,14 @@ package universite_paris8.iut.mdubois.killer_princess.controleur;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
@@ -30,12 +33,14 @@ public class Controleur implements Initializable {
     private AppelVagues spawner;
     private Timeline chronoVagues;
     private boolean partieTerminee;
+    @FXML BorderPane root;
     @FXML private Pane paneEntitee;
     @FXML private ImageView iconMenu;
     @FXML private Pane menuJeu;
     @FXML private ImageView returnMenu;
     @FXML private ImageView settings;
     @FXML private ImageView backToMenu;
+    @FXML private ImageView restartGame;
     @FXML private StackPane inventaire;
     @FXML private HBox top;
     @FXML private ImageView iconPause;
@@ -103,6 +108,7 @@ public class Controleur implements Initializable {
         Style.styleMenuBouton(iconPause);
         Style.styleMenuBouton(backToMenu);
         Style.styleMenuBouton(settings);
+        Style.styleMenuBouton(restartGame);
         Style.styleMenuBouton(returnMenu);
 
 
@@ -113,6 +119,7 @@ public class Controleur implements Initializable {
     // Menu du Jeu
     @FXML
     public void menuJeu(){
+        Son.bruitageSelection();
         blur.setIterations(1);
         panneauTuile.setEffect(blur);
         paneEntitee.setEffect(blur);
@@ -123,11 +130,38 @@ public class Controleur implements Initializable {
         menuJeu.setMouseTransparent(false);
         top.setMouseTransparent(true);
         inventaire.setMouseTransparent(true);
-        switchPause();
+        if(!isPaused)
+            switchPause();
+    }
+
+
+    @FXML
+    public void backToMenu() throws Exception{
+        Son.bruitageSelection();
+        FXMLLoader vueFx = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/viewMenu.fxml"));
+        Pane rootJeu = vueFx.load();
+        Stage stage = (Stage) root.getScene().getWindow();
+        stage.setScene(new Scene(rootJeu));
+        stage.show();
+
+        // toujours inversion bizarre switchSon
+//        if(Menu.switchSon.isSelected()){
+//            Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/NoceEscape.wav"));
+//        }
+    }
+
+    @FXML
+    public void settings(){
+        Son.bruitageSelection();
+    }
+
+    @FXML
+    public void restartGame(){
     }
 
     @FXML
     public void returnToGame(){
+        Son.bruitageSelection();
         blur.setIterations(0);
         menuJeu.setOpacity(0);
         menuJeu.setMouseTransparent(true);
@@ -159,6 +193,7 @@ public class Controleur implements Initializable {
 
     @FXML
     public void basculerPause(){
+        Son.bruitageSelection();
         switchPause();
     }
 

@@ -12,9 +12,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.Controleur">
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.Controleur">
     <top>
-        <HBox fx:id="top" mouseTransparent="false" alignment="CENTER" prefHeight="50.0" spacing="225.0" style="-fx-background-color: grey;" BorderPane.alignment="CENTER">
+        <HBox fx:id="top" alignment="CENTER" mouseTransparent="false" prefHeight="50.0" spacing="225.0" style="-fx-background-color: grey;" BorderPane.alignment="CENTER">
             <children>
                 <ImageView fx:id="iconPause" fitHeight="31.0" fitWidth="35.0" onMouseClicked="#basculerPause">
                     <Image url="@Menu/Pause.png" />
@@ -51,13 +51,16 @@
                 <ImageView fitHeight="700" fitWidth="700" layoutX="139.0" layoutY="3.0">
                     <Image url="@Menu/Bouclier.png" />
                 </ImageView>
-                <ImageView fx:id="backToMenu" fitHeight="70.0" fitWidth="275.0" layoutX="355.0" layoutY="230.0" preserveRatio="true">
+                <ImageView fx:id="backToMenu" onMouseClicked="#backToMenu" fitHeight="70.0" fitWidth="275.0" layoutX="355.0" layoutY="230.0" preserveRatio="true">
                     <Image url="@Menu/BackToMenu.png" />
                 </ImageView>
-                <ImageView fx:id="settings" fitHeight="83.0" fitWidth="161.0" layoutX="410.0" layoutY="336.0" preserveRatio="true">
+                <ImageView fx:id="settings" onMouseClicked="#settings" fitHeight="93.0" fitWidth="171.0" layoutX="407.0" layoutY="298.0" preserveRatio="true">
                     <Image url="@Menu/Settings.png" />
                 </ImageView>
-                <ImageView fx:id="returnMenu" onMouseClicked="#returnToGame" fitHeight="52.0" fitWidth="121.0" layoutX="430.0" layoutY="444.0" preserveRatio="true">
+                <ImageView fx:id="restartGame" onMouseClicked="#restartGame" fitHeight="50.0" fitWidth="141.0" layoutX="420.0" layoutY="373.0" preserveRatio="true">
+                    <Image url="@Menu/Restart.png" />
+                </ImageView>
+                <ImageView fx:id="returnMenu" onMouseClicked="#returnToGame" fitHeight="52.0" fitWidth="121.0" layoutX="428.0" layoutY="444.0" preserveRatio="true">
                     <Image url="@Menu/Return.png" />
                 </ImageView>
             </Pane>
@@ -68,7 +71,7 @@
 
     <!-- Achat piège-->
    <bottom>
-      <StackPane fx:id="inventaire" style="-fx-background-color: grey; -fx-padding: 10;" mouseTransparent="false">
+      <StackPane fx:id="inventaire" mouseTransparent="false" style="-fx-background-color: grey; -fx-padding: 10;">
           <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" style="-fx-padding: 5" BorderPane.alignment="BOTTOM_CENTER">
               <children>
                   <!-- Squelette -->
