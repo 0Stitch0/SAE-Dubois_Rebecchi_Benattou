@@ -16,7 +16,7 @@
     <top>
         <HBox fx:id="top" mouseTransparent="false" alignment="CENTER" prefHeight="50.0" spacing="225.0" style="-fx-background-color: grey;" BorderPane.alignment="CENTER">
             <children>
-                <ImageView fitHeight="31.0" fitWidth="35.0" onMouseClicked="#basculerPause">
+                <ImageView fx:id="iconPause" fitHeight="31.0" fitWidth="35.0" onMouseClicked="#basculerPause">
                     <Image url="@Menu/Pause.png" />
                 </ImageView>
                 <Label fx:id="goldDisplay" text="Pièces : 200" textFill="WHITE">
@@ -25,7 +25,7 @@
                 <Label fx:id="waveDisplay" text="Vague : 1 / 5" textFill="WHITE">
                     <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                 </Label>
-                <ImageView fitHeight="37.0" fitWidth="37.0" onMouseClicked="#menuJeu">
+                <ImageView fx:id="iconMenu" fitHeight="37.0" fitWidth="37.0" onMouseClicked="#menuJeu">
                     <Image url="@Menu/iconMenu.png" />
                 </ImageView>
             </children>
@@ -51,14 +51,14 @@
                 <ImageView fitHeight="700" fitWidth="700" layoutX="139.0" layoutY="3.0">
                     <Image url="@Menu/Bouclier.png" />
                 </ImageView>
-                <ImageView fx:id="returnMenu" fitHeight="52.0" fitWidth="121.0" layoutX="430.0" layoutY="444.0" preserveRatio="true">
-                    <Image url="@Menu/Return.png" />
+                <ImageView fx:id="backToMenu" fitHeight="70.0" fitWidth="275.0" layoutX="355.0" layoutY="230.0" preserveRatio="true">
+                    <Image url="@Menu/BackToMenu.png" />
                 </ImageView>
                 <ImageView fx:id="settings" fitHeight="83.0" fitWidth="161.0" layoutX="410.0" layoutY="336.0" preserveRatio="true">
                     <Image url="@Menu/Settings.png" />
                 </ImageView>
-                <ImageView fx:id="backToMenu" fitHeight="70.0" fitWidth="275.0" layoutX="355.0" layoutY="230.0" preserveRatio="true">
-                    <Image url="@Menu/BackToMenu.png" />
+                <ImageView fx:id="returnMenu" onMouseClicked="#returnToGame" fitHeight="52.0" fitWidth="121.0" layoutX="430.0" layoutY="444.0" preserveRatio="true">
+                    <Image url="@Menu/Return.png" />
                 </ImageView>
             </Pane>
         </StackPane>

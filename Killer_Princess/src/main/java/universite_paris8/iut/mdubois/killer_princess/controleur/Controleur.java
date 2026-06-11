@@ -15,7 +15,6 @@ import universite_paris8.iut.mdubois.killer_princess.vue.*;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
-import java.util.Stack;
 
 public class Controleur implements Initializable {
     private Carte carte;
@@ -32,12 +31,14 @@ public class Controleur implements Initializable {
     private Timeline chronoVagues;
     private boolean partieTerminee;
     @FXML private Pane paneEntitee;
+    @FXML private ImageView iconMenu;
     @FXML private Pane menuJeu;
     @FXML private ImageView returnMenu;
     @FXML private ImageView settings;
     @FXML private ImageView backToMenu;
     @FXML private StackPane inventaire;
     @FXML private HBox top;
+    @FXML private ImageView iconPause;
     @FXML private VBox cartePiege1;
     @FXML private VBox cartePiege2;
     @FXML private VBox cartePiege3;
@@ -52,6 +53,7 @@ public class Controleur implements Initializable {
     @FXML private ImageView MAGMA;
     @FXML private ImageView TOUR_ARCHERS;
     @FXML private ImageView CANON;
+    @FXML private BoxBlur blur;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -62,6 +64,7 @@ public class Controleur implements Initializable {
         spawner = new AppelVagues(partie);
         this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
+        blur = new BoxBlur();
 
         DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege, this);
 
@@ -96,6 +99,8 @@ public class Controleur implements Initializable {
         Style.styleCarteHover(cartePiege6);
 
         // Hover menu Bouton
+        Style.styleMenuBouton(iconMenu);
+        Style.styleMenuBouton(iconPause);
         Style.styleMenuBouton(backToMenu);
         Style.styleMenuBouton(settings);
         Style.styleMenuBouton(returnMenu);
@@ -108,7 +113,6 @@ public class Controleur implements Initializable {
     // Menu du Jeu
     @FXML
     public void menuJeu(){
-        BoxBlur blur = new BoxBlur();
         blur.setIterations(1);
         panneauTuile.setEffect(blur);
         paneEntitee.setEffect(blur);
@@ -119,6 +123,17 @@ public class Controleur implements Initializable {
         menuJeu.setMouseTransparent(false);
         top.setMouseTransparent(true);
         inventaire.setMouseTransparent(true);
+        switchPause();
+    }
+
+    @FXML
+    public void returnToGame(){
+        blur.setIterations(0);
+        menuJeu.setOpacity(0);
+        menuJeu.setMouseTransparent(true);
+        top.setMouseTransparent(false);
+        inventaire.setMouseTransparent(false);
+        switchPause();
     }
 
     public Pane getPaneEntitee(){
@@ -144,6 +159,10 @@ public class Controleur implements Initializable {
 
     @FXML
     public void basculerPause(){
+        switchPause();
+    }
+
+    public void switchPause(){
         this.isPaused = !this.isPaused;
         if(this.isPaused){
             gameLoop.pause();
