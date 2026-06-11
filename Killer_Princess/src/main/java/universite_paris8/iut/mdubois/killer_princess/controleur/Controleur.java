@@ -54,7 +54,7 @@ public class Controleur implements Initializable {
         carte = new Carte();
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-        spawner = new AppelVagues(partie);
+        spawner = new AppelVagues(partie, paneEntitee);
         this.pauseInterVague = new Timeline();
         this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
@@ -150,7 +150,7 @@ public class Controleur implements Initializable {
     }
 
     private void gererApparitionEnnemi() {
-        if(!partieTerminee) {
+        if(!partie.estPartieGagnee()) {
             ArrayList<Ennemi> groupeMonstres = this.spawner.spawnUnGroupe();
 
             if (groupeMonstres != null) {
@@ -181,7 +181,6 @@ public class Controleur implements Initializable {
                     if (chronoVagues != null) {
                         chronoVagues.stop();
                     }
-                    partieTerminee = true;
                 }
             }
         }

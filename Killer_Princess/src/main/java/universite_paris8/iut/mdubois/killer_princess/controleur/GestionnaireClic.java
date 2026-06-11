@@ -1,6 +1,7 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.scene.control.Button;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -17,7 +18,6 @@ public class GestionnaireClic {
     private Pane paneEntitee;
     private HBox menuFlottant;
 
-    // 1. MODIFIE TON CONSTRUCTEUR POUR LUI PASSER LE PANE
     public GestionnaireClic(Jeu partie, VuePiege gestionnaireImages, Button bulleAmelioration, Controleur c, Pane paneEntitee) {
         this.partie = partie;
         this.vuePiege = gestionnaireImages;
@@ -115,10 +115,20 @@ public class GestionnaireClic {
                 e.consume();
             } else {
                 this.partie.VendrePiege();
+                ProgressBar barreAssociee = (ProgressBar) imageSurMap.getProperties().get("barre");
+
+                //Si l'image possède bien une barre de vie, on l'enlève du panneau
+                if (barreAssociee != null) {
+                    this.paneEntitee.getChildren().remove(barreAssociee);
+                }
                 this.paneEntitee.getChildren().remove(imageSurMap);
                 this.menuFlottant.setVisible(false);
             }
         });
         return btn;
+    }
+
+    public HBox getMenuFlottant() {
+        return menuFlottant;
     }
 }

@@ -54,6 +54,13 @@ public class Jeu {
         }
     }
 
+    public Piege getDernierPiegeAjoute() {
+        if (this.listePieges.isEmpty()) {
+            return null;
+        }
+        return this.listePieges.get(this.listePieges.size() - 1);
+    }
+
     public void depenserOr(int valeur){
         if(or.get() >= valeur) {
             or.set(or.get()-valeur);
@@ -71,6 +78,28 @@ public class Jeu {
             i++;
         }
         return caseOcc;
+    }
+
+    public boolean tenterPlacerPiege(String type, int col, int lig, FabriqueInstance fabriquePiege) {
+        if (caseOccupee(lig, col) || !getCarte().peutPoserPiege(col * 32, lig * 32)) {
+            return false;
+        }
+
+        int cout = fabriquePiege.getCoutPour(type);
+        if (getOr().get() < cout) {
+            return false;
+        }
+
+        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
+        if (nouveauPiege != null) {
+            nouveauPiege.setX(col);
+            nouveauPiege.setY(lig);
+            ajouterPiege(nouveauPiege);
+            depenserOr(cout);
+            return true;
+        }
+
+        return false;
     }
 
     public Piege getPiegeEn(int ligne, int colonne){
@@ -137,6 +166,18 @@ public class Jeu {
         }
     }
 
+    /*private void placerPiege(String type, int col, int lig) {
+        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
+
+        if (nouveauPiege != null) {
+            nouveauPiege.setX(col);
+            nouveauPiege.setY(lig);
+            partie.ajouterPiege(nouveauPiege);
+            partie.depenserOr(nouveauPiege.getCout());
+            afficherPiegeSurMap(col, lig, type, nouveauPiege);
+        }
+    }*/
+
     public void passerAVagueSuivante() {
         this.vague.set(this.vague.get() + 1);
         System.out.println("Passage à la vague numéro : " + this.vague);
@@ -144,8 +185,12 @@ public class Jeu {
     }
 
     public boolean estPartieGagnee() {
-        return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() && this.listeEnnemis.isEmpty();
+        return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() /*&& this.listeEnnemis.isEmpty()*/;
     }
+
+    /*public boolean estPartiePerdue() {
+        return this.listeEnnemis;
+    }*/
 
     public void supprimerEnnemi(Ennemi e) {
         listeEnnemis.remove(e);

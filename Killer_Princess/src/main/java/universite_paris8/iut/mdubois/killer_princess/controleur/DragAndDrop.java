@@ -7,20 +7,21 @@ import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
-import universite_paris8.iut.mdubois.killer_princess.modele.*;
-import universite_paris8.iut.mdubois.killer_princess.vue.*;
+import universite_paris8.iut.mdubois.killer_princess.modele.FabriqueInstance;
+import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
+import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
+import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
 
 public class DragAndDrop {
-    public final static int tailleTuile=32;
     private TilePane panneauTuile;
     private FabriqueInstance fabriquePiege;
-    private VuePiege gestionnaireImages;
     private Pane pan;
     private Jeu partie;
     private VuePiege vuePiege;
     private Button bulleAmelioration;
-    private GestionnaireClic gestionnaireClic;
     private Controleur controleur;
+    private GestionnaireClic gestionnaireClic;
+    private static int tailleTuile = 32;
 
     public DragAndDrop(TilePane panneauTuile, FabriqueInstance fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege, Controleur c) {
         this.panneauTuile = panneauTuile;
@@ -28,76 +29,48 @@ public class DragAndDrop {
         this.pan = pan;
         this.partie = partie;
         this.vuePiege = vuePiege;
-        this.gestionnaireImages = new VuePiege();
         this.bulleAmelioration = new Button();
         this.controleur = c;
 
         if (pan != null) {
             pan.getChildren().add(this.bulleAmelioration);
         }
+        this.gestionnaireClic = new GestionnaireClic(partie, vuePiege, bulleAmelioration, controleur, pan);
 
         this.panneauTuile.setOnMouseClicked(e -> {
             if (this.bulleAmelioration.isVisible()) {
                 this.bulleAmelioration.setVisible(false);
-                System.out.println("Bulle fermée en cliquant sur le sol.");
+            }
+            if (this.gestionnaireClic.getMenuFlottant() != null) {
+                this.gestionnaireClic.getMenuFlottant().setVisible(false);
             }
         });
-        this.gestionnaireClic = new GestionnaireClic(partie, gestionnaireImages, bulleAmelioration, controleur, pan);
     }
 
     public void configurerSourceDrag(ImageView... boutonsBoutique) {
-        javafx.event.EventHandler<javafx.scene.input.MouseEvent> auDragSurBouton = event -> {
-            ImageView boutonClique = (ImageView) event.getSource();
-            String libelleObjet = boutonClique.getId();
-
-            if (partie.getOr().get() >= fabriquePiege.getCoutPour(libelleObjet) && !controleur.isPaused()) {
-                Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
-                String urlImage = boutonClique.getImage().getUrl();
-                javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(urlImage, 64, 64, true, true);
-
-                db.setDragView(imageFantome);
-                db.setDragViewOffsetX(32);
-                db.setDragViewOffsetY(32);
-
-                ClipboardContent content = new ClipboardContent();
-                content.putString(libelleObjet);
-                db.setContent(content);
-
-                event.consume();
-            }
-        };
         for (ImageView bouton : boutonsBoutique) {
-            bouton.setOnDragDetected(auDragSurBouton);
+            bouton.setOnDragDetected(event -> {
+                if (controleur.isPaused()) return;
+
+                ImageView boutonClique = (ImageView) event.getSource();
+                String libelleObjet = boutonClique.getId();
+
+                if (partie.getOr().get() >= fabriquePiege.getCoutPour(libelleObjet)) {
+                    Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
+
+                    javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(boutonClique.getImage().getUrl(), 64, 64, true, true);
+                    db.setDragView(imageFantome);
+                    db.setDragViewOffsetX(32);
+                    db.setDragViewOffsetY(32);
+
+                    ClipboardContent content = new ClipboardContent();
+                    content.putString(libelleObjet);
+                    db.setContent(content);
+
+                    event.consume();
+                }
+            });
         }
-    }
-
-    private void placerPiege(String type, int col, int lig) {
-        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
-
-        if (nouveauPiege != null) {
-            nouveauPiege.setX(col);
-            nouveauPiege.setY(lig);
-            partie.ajouterPiege(nouveauPiege);
-            partie.depenserOr(nouveauPiege.getCout());
-            afficherPiegeSurMap(col, lig, type, nouveauPiege);
-        }
-    }
-
-    private void afficherPiegeSurMap(int col, int lig, String type, Piege p) {
-        ImageView imageSurMap = new ImageView(vuePiege.getImagePour(type));
-        imageSurMap.setFitWidth(tailleTuile);
-        imageSurMap.setFitHeight(tailleTuile);
-        imageSurMap.setLayoutX(col * tailleTuile);
-        imageSurMap.setLayoutY(lig * tailleTuile);
-
-        gestionnaireClic.configurerClic(imageSurMap, lig * tailleTuile, col * tailleTuile, type, p);
-        //vuePiege.creerVuePourPiege(p, pan);
-
-        if (pan != null) {
-            pan.getChildren().add(imageSurMap);
-        }
-        System.out.println(" créé [" + col + "," + lig + "]");
-        //partie.affichage();
     }
 
     public void configurerCibleDrag() {
@@ -106,12 +79,9 @@ public class DragAndDrop {
                 double x = event.getX();
                 double y = event.getY();
 
-                // On vérifie en temps réel si la souris survole de l'herbe
                 if (partie.getCarte().peutPoserPiege(x, y)) {
-                    //C'est de l'herbe -> Le curseur montre qu'on peut lâcher
                     event.acceptTransferModes(TransferMode.COPY);
                 } else {
-                    //C'est un obstacle -> L'image est relâchée dans le gestionnaire
                     event.acceptTransferModes(TransferMode.NONE);
                 }
             }
@@ -122,21 +92,19 @@ public class DragAndDrop {
             Dragboard db = event.getDragboard();
             boolean succes = false;
 
-            if (db.hasString()) {
+            if (db.hasString() && !controleur.isPaused()) {
                 String typePiegeEnCours = db.getString();
+                int col = (int) (event.getX() / tailleTuile);
+                int lig = (int) (event.getY() / tailleTuile);
 
-                double xSouris = event.getX();
-                double ySouris = event.getY();
+                boolean captureReussie = partie.tenterPlacerPiege(typePiegeEnCours, col, lig, fabriquePiege);
 
-                int col = (int) (xSouris / tailleTuile);
-                int lig = (int) (ySouris / tailleTuile);
-
-                // Double sécurité : On vérifie que la case finale est libre ET que c'est bien de l'herbe
-                if (!partie.caseOccupee(lig, col) && partie.getCarte().peutPoserPiege(xSouris, ySouris)) {
-                    placerPiege(typePiegeEnCours, col, lig);
+                if (captureReussie) {
+                    Piege dernierPiege = partie.getDernierPiegeAjoute();
+                    vuePiege.afficherPiegeSurMap(dernierPiege, typePiegeEnCours, pan, gestionnaireClic);
                     succes = true;
                 } else {
-                    System.out.println("Placement impossible (Case occupée ou mauvais terrain) !");
+                    System.out.println("Refus Modèle : Placement impossible.");
                 }
             }
             event.setDropCompleted(succes);
