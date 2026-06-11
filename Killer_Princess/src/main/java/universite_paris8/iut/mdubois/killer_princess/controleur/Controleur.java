@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
+import javafx.collections.ListChangeListener;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -31,7 +32,8 @@ public class Controleur implements Initializable {
     private AppelVagues spawner;
     private Timeline chronoVagues;
     private Timeline pauseInterVague;
-    private boolean partieTerminee;
+    private GestionnaireClic gestionnaireClic;
+    private DragAndDrop gnd;
     @FXML private Pane paneEntitee;
     @FXML private VBox cartePiege1;
     @FXML private VBox cartePiege2;
@@ -54,12 +56,12 @@ public class Controleur implements Initializable {
         carte = new Carte();
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-        spawner = new AppelVagues(partie, paneEntitee);
+        spawner = new AppelVagues(partie);
         this.pauseInterVague = new Timeline();
         this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
 
-        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege, this);
+        gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege, this);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();

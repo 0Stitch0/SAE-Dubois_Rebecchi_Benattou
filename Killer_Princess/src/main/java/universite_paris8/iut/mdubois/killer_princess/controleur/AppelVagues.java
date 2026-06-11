@@ -1,6 +1,5 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
-import javafx.scene.layout.Pane;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 
 import java.util.ArrayList;
@@ -9,11 +8,9 @@ public class AppelVagues {
     private Jeu partie;
     private GestionnaireVagues gestionnaireVagues;
     private FabriqueInstance fabriqueEnnemis;
-    private Pane pan;
 
-    public AppelVagues(Jeu partie, Pane pan) {
+    public AppelVagues(Jeu partie) {
         this.partie = partie;
-        this.pan = pan;
         this.gestionnaireVagues = partie.getGestionnaireVagues();
         this.fabriqueEnnemis = new FabriqueInstance(partie);
     }

@@ -2,14 +2,15 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
-import javafx.scene.control.Button;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
 
 public class Jeu {
     private IntegerProperty or;
-    private ArrayList<Piege> listePieges;
-    private ArrayList<Ennemi> listeEnnemis;
+    private ObservableList<Piege> listePieges;
+    private ObservableList<Ennemi> listeEnnemis;
     private static final int OR_INITIAL = 200;
     private Carte carte;
     private Piege piegeSelectionne;
@@ -19,11 +20,20 @@ public class Jeu {
     public Jeu () {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
         this.vague = new SimpleIntegerProperty(1);
-        this.listePieges = new ArrayList<>();
-        this.listeEnnemis = new ArrayList<>();
+        this.listePieges = FXCollections.observableArrayList();
+        this.listeEnnemis = FXCollections.observableArrayList();
         this.carte = new Carte();
         this.gestionnaireVagues = new GestionnaireVagues();
     }
+
+        public ObservableList<Piege> getListePieges() {
+            return this.listePieges;
+        }
+
+        public ObservableList<Ennemi> getListeEnnemis() {
+            return this.listeEnnemis;
+        }
+
 
     public IntegerProperty getOr(){
         return this.or;
@@ -126,13 +136,9 @@ public class Jeu {
         listePieges.remove(p);
     }
 
-    public ArrayList<Piege> getListePieges(){
-        return listePieges;
-    }
+    //public ArrayList<Piege> getListePieges(){return listePieges;}
 
-    public ArrayList<Ennemi> getListeEnnemis(){
-        return listeEnnemis;
-    }
+    //public ArrayList<Ennemi> getListeEnnemis(){return listeEnnemis;}
 
     public int getXCase(Piege p) {
         int tailleTuile = carte.getTailleTuile();
@@ -166,18 +172,6 @@ public class Jeu {
         }
     }
 
-    /*private void placerPiege(String type, int col, int lig) {
-        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
-
-        if (nouveauPiege != null) {
-            nouveauPiege.setX(col);
-            nouveauPiege.setY(lig);
-            partie.ajouterPiege(nouveauPiege);
-            partie.depenserOr(nouveauPiege.getCout());
-            afficherPiegeSurMap(col, lig, type, nouveauPiege);
-        }
-    }*/
-
     public void passerAVagueSuivante() {
         this.vague.set(this.vague.get() + 1);
         System.out.println("Passage à la vague numéro : " + this.vague);
@@ -195,11 +189,6 @@ public class Jeu {
     public void supprimerEnnemi(Ennemi e) {
         listeEnnemis.remove(e);
     }
-
-    /*@FXML
-    public void ameliorer(){
-        setOnMouseClicked()
-    }*/
 
     public void selectionnerPiege(Piege p) {
         this.piegeSelectionne = p;

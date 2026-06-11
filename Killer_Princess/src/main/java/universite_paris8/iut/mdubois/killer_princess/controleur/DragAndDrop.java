@@ -47,6 +47,10 @@ public class DragAndDrop {
         });
     }
 
+    public GestionnaireClic getGestionnaireClic() {
+        return gestionnaireClic;
+    }
+
     public void configurerSourceDrag(ImageView... boutonsBoutique) {
         for (ImageView bouton : boutonsBoutique) {
             bouton.setOnDragDetected(event -> {
