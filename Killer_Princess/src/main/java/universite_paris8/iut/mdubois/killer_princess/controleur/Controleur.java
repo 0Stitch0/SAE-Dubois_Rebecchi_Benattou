@@ -7,11 +7,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import org.controlsfx.control.ToggleSwitch;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
@@ -41,6 +43,9 @@ public class Controleur implements Initializable {
     @FXML private ImageView settings;
     @FXML private ImageView backToMenu;
     @FXML private ImageView restartGame;
+    @FXML private Pane settingsMenu;
+    @FXML private Slider sliderMusique;
+    @FXML private ToggleSwitch switchSon;
     @FXML private StackPane inventaire;
     @FXML private HBox top;
     @FXML private ImageView iconPause;
@@ -107,7 +112,6 @@ public class Controleur implements Initializable {
         Style.styleMenuBouton(iconMenu);
         Style.styleMenuBouton(iconPause);
         Style.styleMenuBouton(backToMenu);
-        Style.styleMenuBouton(settings);
         Style.styleMenuBouton(restartGame);
         Style.styleMenuBouton(returnMenu);
 
@@ -151,12 +155,13 @@ public class Controleur implements Initializable {
     }
 
     @FXML
-    public void settings(){
+    public void restartGame() throws Exception{
         Son.bruitageSelection();
-    }
-
-    @FXML
-    public void restartGame(){
+        FXMLLoader vueFx = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/view.fxml"));
+        Pane rootJeu = vueFx.load();
+        Stage stage = (Stage) root.getScene().getWindow();
+        stage.setScene(new Scene(rootJeu));
+        stage.show();
     }
 
     @FXML
@@ -169,6 +174,7 @@ public class Controleur implements Initializable {
         inventaire.setMouseTransparent(false);
         switchPause();
     }
+
 
     public Pane getPaneEntitee(){
         return paneEntitee;

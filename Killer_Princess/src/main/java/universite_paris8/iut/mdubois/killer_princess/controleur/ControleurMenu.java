@@ -25,7 +25,7 @@ public class ControleurMenu implements Initializable {
     @FXML private ImageView how;
     @FXML private ImageView settings;
     @FXML private ImageView quit;
-    @FXML private ImageView backToMenu;
+    @FXML private ImageView returnOption;
     @FXML private ToggleSwitch switchSon;
 
 
@@ -36,7 +36,7 @@ public class ControleurMenu implements Initializable {
         Style.styleMenuBouton(how);
         Style.styleMenuBouton(settings);
         Style.styleMenuBouton(quit);
-        Style.styleMenuBouton(backToMenu);
+        Style.styleMenuBouton(returnOption);
 
 
         // Mettre On ou Off le son
@@ -84,7 +84,7 @@ public class ControleurMenu implements Initializable {
     }
 
     @FXML
-    public void backToMenu(){
+    public void returnOption(){
         settingsMenu.setOpacity(0);
         settingsMenu.setMouseTransparent(true);
         menu.setMouseTransparent(false);

@@ -47,20 +47,17 @@
             </Pane>
 
             <!-- Menu Jeu -->
-            <Pane fx:id="menuJeu" opacity="0" mouseTransparent="true">
+            <Pane fx:id="menuJeu" mouseTransparent="true" opacity="0">
                 <ImageView fitHeight="700" fitWidth="700" layoutX="139.0" layoutY="3.0">
                     <Image url="@Menu/Bouclier.png" />
                 </ImageView>
-                <ImageView fx:id="backToMenu" onMouseClicked="#backToMenu" fitHeight="70.0" fitWidth="275.0" layoutX="355.0" layoutY="230.0" preserveRatio="true">
+                <ImageView fx:id="backToMenu" fitHeight="70.0" fitWidth="275.0" layoutX="355.0" layoutY="230.0" onMouseClicked="#backToMenu" preserveRatio="true">
                     <Image url="@Menu/BackToMenu.png" />
                 </ImageView>
-                <ImageView fx:id="settings" onMouseClicked="#settings" fitHeight="93.0" fitWidth="171.0" layoutX="407.0" layoutY="298.0" preserveRatio="true">
-                    <Image url="@Menu/Settings.png" />
-                </ImageView>
-                <ImageView fx:id="restartGame" onMouseClicked="#restartGame" fitHeight="50.0" fitWidth="141.0" layoutX="420.0" layoutY="373.0" preserveRatio="true">
+                <ImageView fx:id="restartGame" fitHeight="50.0" fitWidth="155.0" layoutX="420.0" layoutY="319.0" onMouseClicked="#restartGame" preserveRatio="true">
                     <Image url="@Menu/Restart.png" />
                 </ImageView>
-                <ImageView fx:id="returnMenu" onMouseClicked="#returnToGame" fitHeight="52.0" fitWidth="121.0" layoutX="428.0" layoutY="444.0" preserveRatio="true">
+                <ImageView fx:id="returnMenu" fitHeight="52.0" fitWidth="121.0" layoutX="428.0" layoutY="409.0" onMouseClicked="#returnToGame" preserveRatio="true">
                     <Image url="@Menu/Return.png" />
                 </ImageView>
             </Pane>
