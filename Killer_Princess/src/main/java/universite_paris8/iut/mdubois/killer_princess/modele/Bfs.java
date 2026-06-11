@@ -1,6 +1,7 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Map;
 
@@ -22,13 +23,14 @@ public class Bfs {
     private Entite entit;
     private double ligDep, colDep;
 
-    public Bfs(Case case, ){
-        ligDep= entit.getY()/32;
-        colDep= entit.getX()/32;
-        source= new Case(colDep,ligDep);
-        carte;
-        predec;
+    public Bfs(Carte carte, Case sourceCase){
+//        ligDep= entit.getY()/32;
+//        colDep= entit.getX()/32;
+        source= sourceCase;//new Case(colDep,ligDep);
+        this.carte= carte;
         parcours= new ArrayList<>();
+        predecesseurs= new HashMap<Case, Case>();
+        algoBFS();
     }
 
     private void algoBFS() {
@@ -51,16 +53,16 @@ public class Bfs {
 
     public ArrayList<Case> adjacents(Case c) {
         ArrayList<Case> voisins = new ArrayList<>();
-        int[][] directions = {{-1,0},{1,0},{0,-1},{0,1}}; // haut, bas, gauche, droite
+        int[][] directions = {{-1,0},{1,0},{0,-1},{0,1}}; // haut bas gauche droite
+        int id;
 
         for (int[] dir : directions) {
-            int newLig = carte.getLigne() + dir[0];
-            int newCol = carte.getColonne() + dir[1];
-
-            if (newLig >= 0 && newLig < this.carte.getLigne() && newCol >= 0 && newCol < this.carte.getColonne()) {
-                int id = carte[newLig][newCol];
-                if (id < 20 || id >= 30) { // pas un obstacle
-                    voisins.add(new Case(newLig, newCol));
+            int nouvLig= carte.getLigne()+dir[0];
+            int nouvCol= carte.getColonne()+dir[1];
+            if (nouvLig>=0 && nouvLig<this.carte.getLigne() && nouvCol>=0 && nouvCol<this.carte.getColonne()) {
+                id= carte.getCarte()[nouvLig][nouvCol];
+                if (id<20 || id>=30) { // dit que c'est pas un obstacle
+                    voisins.add(new Case(nouvLig, nouvCol));
                 }
             }
         }
