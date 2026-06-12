@@ -24,7 +24,7 @@ public class VueEnnemis {
         imageViewsEn.setFitWidth(32);
         paneEnnemie.getChildren().add(imageViewsEn);
         initializeEnnemis();
-        affichageEn(40);
+        //affichageEn(40);
     }
 
     //sencé recup le chemin
@@ -58,12 +58,12 @@ public class VueEnnemis {
     }
 
     //affiche les images via leurs id
-    public void affichageEn(int id){
+    /*public void affichageEn(int id){
         Image nouvIm = imageEn.get(id);
         if(nouvIm != null){
             imageViewsEn.setImage(nouvIm);
         }
-    }
+    }*/
 
     public ImageView getImageViewsEn(){
         return imageViewsEn;

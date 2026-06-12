@@ -2,14 +2,15 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
-import javafx.scene.control.Button;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
 
 public class Jeu {
     private IntegerProperty or;
-    private ArrayList<Piege> listePieges;
-    private ArrayList<Ennemi> listeEnnemis;
+    private ObservableList<Piege> listePieges;
+    private ObservableList<Ennemi> listeEnnemis;
     private static final int OR_INITIAL = 200;
     private Carte carte;
     private Piege piegeSelectionne;
@@ -19,11 +20,20 @@ public class Jeu {
     public Jeu () {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
         this.vague = new SimpleIntegerProperty(1);
-        this.listePieges = new ArrayList<>();
-        this.listeEnnemis = new ArrayList<>();
+        this.listePieges = FXCollections.observableArrayList();
+        this.listeEnnemis = FXCollections.observableArrayList();
         this.carte = new Carte();
         this.gestionnaireVagues = new GestionnaireVagues();
     }
+
+        public ObservableList<Piege> getListePieges() {
+            return this.listePieges;
+        }
+
+        public ObservableList<Ennemi> getListeEnnemis() {
+            return this.listeEnnemis;
+        }
+
 
     public IntegerProperty getOr(){
         return this.or;
@@ -54,6 +64,13 @@ public class Jeu {
         }
     }
 
+    public Piege getDernierPiegeAjoute() {
+        if (this.listePieges.isEmpty()) {
+            return null;
+        }
+        return this.listePieges.get(this.listePieges.size() - 1);
+    }
+
     public void depenserOr(int valeur){
         if(or.get() >= valeur) {
             or.set(or.get()-valeur);
@@ -71,6 +88,28 @@ public class Jeu {
             i++;
         }
         return caseOcc;
+    }
+
+    public boolean tenterPlacerPiege(String type, int col, int lig, FabriqueInstance fabriquePiege) {
+        if (caseOccupee(lig, col) || !getCarte().peutPoserPiege(col * 32, lig * 32)) {
+            return false;
+        }
+
+        int cout = fabriquePiege.getCoutPour(type);
+        if (getOr().get() < cout) {
+            return false;
+        }
+
+        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
+        if (nouveauPiege != null) {
+            nouveauPiege.setX(col);
+            nouveauPiege.setY(lig);
+            ajouterPiege(nouveauPiege);
+            depenserOr(cout);
+            return true;
+        }
+
+        return false;
     }
 
     public Piege getPiegeEn(int ligne, int colonne){
@@ -97,13 +136,9 @@ public class Jeu {
         listePieges.remove(p);
     }
 
-    public ArrayList<Piege> getListePieges(){
-        return listePieges;
-    }
+    //public ArrayList<Piege> getListePieges(){return listePieges;}
 
-    public ArrayList<Ennemi> getListeEnnemis(){
-        return listeEnnemis;
-    }
+    //public ArrayList<Ennemi> getListeEnnemis(){return listeEnnemis;}
 
     public int getXCase(Piege p) {
         int tailleTuile = carte.getTailleTuile();
@@ -144,17 +179,16 @@ public class Jeu {
     }
 
     public boolean estPartieGagnee() {
-        return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() && this.listeEnnemis.isEmpty();
+        return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() /*&& this.listeEnnemis.isEmpty()*/;
     }
+
+    /*public boolean estPartiePerdue() {
+        return this.listeEnnemis;
+    }*/
 
     public void supprimerEnnemi(Ennemi e) {
         listeEnnemis.remove(e);
     }
-
-    /*@FXML
-    public void ameliorer(){
-        setOnMouseClicked()
-    }*/
 
     public void selectionnerPiege(Piege p) {
         this.piegeSelectionne = p;
@@ -178,7 +212,7 @@ public class Jeu {
         }
     }
 
-    public void AméliorerPiege() {
+    public void AmeliorerPiege() {
         Piege piege = getPiegeSelectionne();
 
         if (piege != null) {
