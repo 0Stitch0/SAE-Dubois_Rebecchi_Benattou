@@ -27,10 +27,26 @@ public class ControleurMenu implements Initializable {
     @FXML private ImageView quit;
     @FXML private ImageView returnOption;
     @FXML private ToggleSwitch switchSon;
+    @FXML private Slider sliderMusique;
+    @FXML private Slider sliderBruitage;
 
 
     public void initialize(URL url, ResourceBundle resourceBundle){
+
+        // Régler le volume de la musique de fond
+        sliderMusique.valueProperty().addListener((obs, oldVal, newVal) -> {
+            Son.volumeMusique(newVal.floatValue());
+        });
+
+        // Régler le volume des bruitages
+        sliderBruitage.valueProperty().addListener((obs, oldVal, newVal) -> {
+            Son.volumeBruitage(newVal.floatValue());
+        });
+
+        sliderMusique.setValue(-30);
+        sliderBruitage.setValue(-25);
         Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/NoceEscape.wav"));
+
         // Hover sur les cartes  + bruitage
         Style.styleMenuBouton(start);
         Style.styleMenuBouton(how);
@@ -52,6 +68,7 @@ public class ControleurMenu implements Initializable {
                 Son.couperSon();
             }
         });
+
     }
 
     @FXML
