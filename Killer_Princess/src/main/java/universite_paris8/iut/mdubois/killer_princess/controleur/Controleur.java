@@ -2,6 +2,7 @@ package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -34,6 +35,7 @@ public class Controleur implements Initializable {
     private Jeu partie;
     private AppelVagues spawner;
     private Timeline chronoVagues;
+    private Timeline actionSpawn;
     private boolean partieTerminee;
     @FXML BorderPane root;
     @FXML private Pane paneEntitee;
@@ -74,9 +76,10 @@ public class Controleur implements Initializable {
         spawner = new AppelVagues(partie);
         this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
+        actionSpawn = new Timeline();
         blur = new BoxBlur();
 
-        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, vuePiege, this);
+        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
@@ -114,7 +117,6 @@ public class Controleur implements Initializable {
         Style.styleMenuBouton(backToMenu);
         Style.styleMenuBouton(restartGame);
         Style.styleMenuBouton(returnMenu);
-
 
         initAnimation();
         gameLoop.play();
@@ -175,11 +177,6 @@ public class Controleur implements Initializable {
         switchPause();
     }
 
-
-    public Pane getPaneEntitee(){
-        return paneEntitee;
-    }
-
     private void initAnimation() {
         gameLoop = new Timeline();
         temps = 0;
@@ -208,10 +205,12 @@ public class Controleur implements Initializable {
         if(this.isPaused){
             gameLoop.pause();
             chronoVagues.pause();
+            actionSpawn.pause();
         }
         else{
             gameLoop.play();
             chronoVagues.play();
+            actionSpawn.play();
         }
     }
 
@@ -240,14 +239,12 @@ public class Controleur implements Initializable {
         chronoVagues.play();
     }
 
-    private void gererApparitionEnnemi() {
+    /*private void gererApparitionEnnemi() {
         if(!partieTerminee) {
             ArrayList<Ennemi> groupeMonstres = this.spawner.spawnUnGroupe();
 
             if (groupeMonstres != null) {
-                for (Ennemi monstre : groupeMonstres) {
-                    this.vueEnnemis.creerVuePourEnnemi(monstre);
-                }
+
             }
 
             if (partie.getGestionnaireVagues().vagueTerminee()) {
@@ -273,6 +270,31 @@ public class Controleur implements Initializable {
                         chronoVagues.stop();
                     }
                     partieTerminee = true;
+                }
+            }
+        }
+    }*/
+
+    private void gererApparitionEnnemi() {
+        if (!partie.estPartieGagnee()) {
+            this.spawner.spawnUnGroupe(); // plus besoin de récupérer la liste
+
+            if (partie.getGestionnaireVagues().vagueTerminee()) {
+                if (chronoVagues != null) chronoVagues.stop();
+
+                if (partie.getVague().get() < 4) {
+                    Timeline pauseInterVague = new Timeline(new KeyFrame(
+                            Duration.millis(3000),
+                            event -> {
+                                partie.passerAVagueSuivante();
+                                boutonTestSpawnClique();
+                            }
+                    ));
+                    pauseInterVague.setCycleCount(1);
+                    pauseInterVague.play();
+                } else {
+                    System.out.println("Victoire !");
+                    chronoVagues.stop();
                 }
             }
         }
