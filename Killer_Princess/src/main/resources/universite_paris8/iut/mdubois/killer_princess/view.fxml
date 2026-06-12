@@ -37,7 +37,7 @@
             <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
 
                 <!-- ajout image ennemie-->
-            <Pane fx:id="paneEntitee" mouseTransparent="true">
+            <Pane fx:id="paneEntitee" mouseTransparent="false">
 <!--                <Button onAction="#basculerPause" text="PAUSE" />-->
                 <!--<ImageView fx:id="ennemie" fitWidth="64" fitHeight="64" layoutX="650" layoutY="350">
                     <image>
