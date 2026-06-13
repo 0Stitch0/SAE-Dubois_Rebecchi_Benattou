@@ -1,7 +1,6 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.scene.control.Button;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -51,7 +50,7 @@ public class GestionnaireClic {
                     this.menuFlottant.getChildren().clear();
 
                     Button btnAmeliorer = creerBoutonAmeliorer(imageSurMap, type, p);
-                    Button btnVendre = creerBoutonVendre(imageSurMap, p);
+                    Button btnVendre = creerBoutonVendre(p);
 
                     //Assemblage
                     this.menuFlottant.getChildren().addAll(btnAmeliorer, btnVendre);
@@ -106,22 +105,14 @@ public class GestionnaireClic {
         return btn;
     }
 
-    private Button creerBoutonVendre(ImageView imageSurMap, Piege p) {
+    private Button creerBoutonVendre(Piege p) {
         Button btn = new Button("Vendre: " + p.prixVente());
         btn.setStyle("-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4;");
 
         btn.setOnAction(e -> {
-            if (controleur.isPaused()) {
-                e.consume();
-            } else {
+            e.consume(); // Bloque la propagation pour éviter le bug du double-clic
+            if (!controleur.isPaused()) {
                 this.partie.VendrePiege();
-                ProgressBar barreAssociee = (ProgressBar) imageSurMap.getProperties().get("barre");
-
-                //Si l'image possède bien une barre de vie, on l'enlève du panneau
-                if (barreAssociee != null) {
-                    this.paneEntitee.getChildren().remove(barreAssociee);
-                }
-                this.paneEntitee.getChildren().remove(imageSurMap);
                 this.menuFlottant.setVisible(false);
             }
         });

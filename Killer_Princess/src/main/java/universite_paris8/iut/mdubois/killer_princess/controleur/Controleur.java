@@ -36,6 +36,7 @@ public class Controleur implements Initializable {
     private AppelVagues spawner;
     private Timeline chronoVagues;
     private Timeline actionSpawn;
+    private Timeline pauseInterVague;
     private boolean partieTerminee;
     @FXML BorderPane root;
     @FXML private Pane paneEntitee;
@@ -77,9 +78,10 @@ public class Controleur implements Initializable {
         this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
         actionSpawn = new Timeline();
+        pauseInterVague = new Timeline();
         blur = new BoxBlur();
-
         DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
+        this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
 
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
@@ -98,6 +100,42 @@ public class Controleur implements Initializable {
         waveDisplay.textProperty().bind(
                 partie.getVague().asString("Vague : %d /4")
         );
+
+        //Listener des pièges
+        partie.getListePieges().addListener((ListChangeListener<Piege>) change -> {
+            while (change.next()) {
+                //Un piège est ajouté via drag and drop
+                if (change.wasAdded()) {
+                    for (Piege nouveauPiege : change.getAddedSubList()) {
+                        vuePiege.afficherPiegeSurMap(nouveauPiege, nouveauPiege.getNom(), paneEntitee, gnd.getGestionnaireClic());
+                    }
+                }
+                //Un piège est vendu ou détruit pas ennemis
+                if (change.wasRemoved()) {
+                    for (Piege piegeSupprime : change.getRemoved()) {
+                        vuePiege.supprimerPiegeDeLaMap(piegeSupprime, paneEntitee);
+                    }
+                }
+            }
+        });
+
+        //Listener des Ennemis
+        partie.getListeEnnemis().addListener((ListChangeListener<Ennemi>) change -> {
+            while (change.next()) {
+                //Un ennemi apparait pendant les vagues
+                if (change.wasAdded()) {
+                    for (Ennemi nouvelEnnemi : change.getAddedSubList()) {
+                        vueEnnemis.creerVuePourEnnemi(nouvelEnnemi);
+                    }
+                }
+                //Un ennemi meurt
+                if (change.wasRemoved()) {
+                    for (Ennemi ennemiMort : change.getRemoved()) {
+                        //faut créer une méthode qui sup un ennemi à sa mortt dans vueEnemis
+                    }
+                }
+            }
+        });
 
         if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
             boutonTestSpawnClique();
@@ -206,11 +244,13 @@ public class Controleur implements Initializable {
             gameLoop.pause();
             chronoVagues.pause();
             actionSpawn.pause();
+            pauseInterVague.pause();
         }
         else{
             gameLoop.play();
             chronoVagues.play();
             actionSpawn.play();
+            pauseInterVague.play();
         }
     }
 
@@ -238,42 +278,6 @@ public class Controleur implements Initializable {
 
         chronoVagues.play();
     }
-
-    /*private void gererApparitionEnnemi() {
-        if(!partieTerminee) {
-            ArrayList<Ennemi> groupeMonstres = this.spawner.spawnUnGroupe();
-
-            if (groupeMonstres != null) {
-
-            }
-
-            if (partie.getGestionnaireVagues().vagueTerminee()) {
-                if (chronoVagues != null) {
-                    chronoVagues.stop();
-                }
-
-                if (partie.getVague().get() < 4) {
-                    Timeline pauseInterVague = new Timeline(new KeyFrame(
-                            Duration.millis(3000),
-                            event -> {
-                                // Dès que les 3 secondes sont écoulées, on rappelle la méthode boutonTestSpawnClique
-                                // pour reconfigurer et démarrer le chrono avec la nouvelle taille de groupe
-                                partie.passerAVagueSuivante();
-                                boutonTestSpawnClique();
-                            }
-                    ));
-                    pauseInterVague.setCycleCount(1);
-                    pauseInterVague.play();
-                } else {
-                    System.out.println("Victoire !");
-                    if (chronoVagues != null) {
-                        chronoVagues.stop();
-                    }
-                    partieTerminee = true;
-                }
-            }
-        }
-    }*/
 
     private void gererApparitionEnnemi() {
         if (!partie.estPartieGagnee()) {

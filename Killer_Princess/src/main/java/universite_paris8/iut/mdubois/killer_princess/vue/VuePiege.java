@@ -63,33 +63,24 @@ public class VuePiege {
         ImageView imageSurMap = new ImageView(this.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
-
-        //Positionnement de l'image
         imageSurMap.setLayoutX(p.getX() * tailleTuile);
         imageSurMap.setLayoutY(p.getY() * tailleTuile);
 
-        //Liaison du système d'amélioration/vente sur cette image
+        //Ajout d'attributs à l'image et au piège pour les associer
+        imageSurMap.getProperties().put("modele", p);
+        p.getProperties().put("node_image", imageSurMap);
+
         gestionnaireClic.configurerClic(imageSurMap, (int) p.getY() * tailleTuile, (int) p.getX() * tailleTuile, type, p);
 
-        //On crée la barre de vie
-        this.creerVuePourPiege(p, pan, imageSurMap);
-
-        //Ajout final au pane de jeu
-        if (pan != null) {
-            pan.getChildren().add(imageSurMap);
-        }
-        System.out.println("Piège créé visuellement [" + p.getX() + "," + p.getY() + "]");
-    }
-
-    public void creerVuePourPiege(Piege piege, Pane paneEntitee, ImageView imageSurMap) {
-        //Si le piège est destructible, on lui crée et affiche sa barre de vie
-        if (piege instanceof Destructible) {
-            Destructible piegeDestructible = (Destructible) piege;
-
+        //Création de la barre de vie
+        if (p instanceof Destructible) {
+            Destructible piegeDestructible = (Destructible) p;
             ProgressBar barreDeVie = new ProgressBar();
-            barreDeVie.setPrefWidth(tailleTuile);
+            barreDeVie.setPrefWidth(32);
             barreDeVie.setPrefHeight(10);
             barreDeVie.setStyle("-fx-accent: #2ecc71;");
+            barreDeVie.setLayoutX(p.getX() * tailleTuile);
+            barreDeVie.setLayoutY((p.getY() * tailleTuile) - 8);
 
             //La barre diminue correctement au contact de l'ennemi
             barreDeVie.progressProperty().bind(
@@ -101,19 +92,31 @@ public class VuePiege {
                     piegeDestructible.getPdvProperty().lessThan((double) piegeDestructible.getVie())
             );
 
-            barreDeVie.setPrefWidth(32);
-            barreDeVie.setPrefHeight(10);
+            //Stockage de la barre de vie dans le piège
+            p.getProperties().put("node_barre", barreDeVie);
 
-            //Positionnement de la barre juste au-dessus du piège
-            barreDeVie.setLayoutX(piege.getX() * tailleTuile);
-            barreDeVie.setLayoutY((piege.getY() * tailleTuile) - 8); // 8 pixels au-dessus de l'image
-
-            imageSurMap.getProperties().put("barre", barreDeVie);
-
-            //Ajout de la barre de vie au pane
-            if (paneEntitee != null) {
-                paneEntitee.getChildren().add(barreDeVie);
+            if (pan != null) {
+                pan.getChildren().add(barreDeVie);
             }
+        }
+
+        if (pan != null) {
+            pan.getChildren().add(imageSurMap);
+        }
+    }
+
+    public void supprimerPiegeDeLaMap(Piege p, Pane pan) {
+        if (p != null && pan != null) {
+            ImageView imageSurMap = (ImageView) p.getProperties().get("node_image");
+            ProgressBar barreDeVie = (ProgressBar) p.getProperties().get("node_barre");
+
+            if (imageSurMap != null) {
+                pan.getChildren().remove(imageSurMap);
+            }
+            if (barreDeVie != null) {
+                pan.getChildren().remove(barreDeVie);
+            }
+            System.out.println("Piège nettoyé de la carte.");
         }
     }
 }

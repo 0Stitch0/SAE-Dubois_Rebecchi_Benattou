@@ -1,5 +1,8 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableMap;
+
 import java.util.ArrayList;
 
 public abstract class Piege {
@@ -9,6 +12,10 @@ public abstract class Piege {
     private int niveau;
     private int nivMax;
     private String nom;
+    private final ObservableMap<Object, Object> properties = FXCollections.observableHashMap();
+    public final ObservableMap<Object, Object> getProperties() {
+        return this.properties;
+    }
 
     public Piege(double x, double y, int cout, int degat, String libelle){
         this.y=y;
@@ -36,8 +43,8 @@ public abstract class Piege {
         this.degat = degat;
     }
 
-    public Ennemi EnnemisLePlusProche(ArrayList<Ennemi> ennemis) {
-        Ennemi eProche = ennemis.get(0);
+    public universite_paris8.iut.mdubois.killer_princess.modele.Ennemi EnnemisLePlusProche(ArrayList<universite_paris8.iut.mdubois.killer_princess.modele.Ennemi> ennemis) {
+        universite_paris8.iut.mdubois.killer_princess.modele.Ennemi eProche = ennemis.get(0);
 
         for (int i=1; i<ennemis.size(); i++) {
 

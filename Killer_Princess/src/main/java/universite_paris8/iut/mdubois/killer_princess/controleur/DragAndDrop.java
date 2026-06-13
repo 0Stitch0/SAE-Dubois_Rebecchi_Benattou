@@ -9,7 +9,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
 import universite_paris8.iut.mdubois.killer_princess.modele.FabriqueInstance;
 import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
-import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
 import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
 
 public class DragAndDrop {
@@ -23,12 +22,12 @@ public class DragAndDrop {
     private GestionnaireClic gestionnaireClic;
     private static int tailleTuile = 32;
 
-    public DragAndDrop(TilePane panneauTuile, FabriqueInstance fabriquePiege, Pane pan, Jeu partie, VuePiege vuePiege, Controleur c) {
+    public DragAndDrop(TilePane panneauTuile, FabriqueInstance fabriquePiege, Pane pan, Jeu partie, Controleur c) {
         this.panneauTuile = panneauTuile;
         this.fabriquePiege = fabriquePiege;
         this.pan = pan;
         this.partie = partie;
-        this.vuePiege = vuePiege;
+        this.vuePiege = new VuePiege();
         this.bulleAmelioration = new Button();
         this.controleur = c;
 
@@ -104,11 +103,9 @@ public class DragAndDrop {
                 boolean captureReussie = partie.tenterPlacerPiege(typePiegeEnCours, col, lig, fabriquePiege);
 
                 if (captureReussie) {
-                    Piege dernierPiege = partie.getDernierPiegeAjoute();
-                    vuePiege.afficherPiegeSurMap(dernierPiege, typePiegeEnCours, pan, gestionnaireClic);
                     succes = true;
                 } else {
-                    System.out.println("Refus Modèle : Placement impossible.");
+                    System.out.println("Refus Modèle : Placement ou monnaie insuffisante."); //pour les affichages sur l'écran
                 }
             }
             event.setDropCompleted(succes);
