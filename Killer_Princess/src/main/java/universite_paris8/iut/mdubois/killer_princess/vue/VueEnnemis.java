@@ -7,6 +7,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import universite_paris8.iut.mdubois.killer_princess.modele.Ennemi;
+import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
 
 import java.net.URL;
 import java.util.HashMap;
@@ -123,6 +124,7 @@ public class VueEnnemis {
         imageViewsEn.setFitWidth(62);
 
         conteneurMonstre.getChildren().addAll(barreDeVie, imageViewsEn);
+        monstre.getProperties().put("node_barre", conteneurMonstre);
         System.out.println(monstre.getNom());
 
         // Changer selon run ou attaque
@@ -135,8 +137,19 @@ public class VueEnnemis {
         conteneurMonstre.layoutYProperty().bind(monstre.getYProp());
 
         // Car image ennemie trop bas
-        conteneurMonstre.setTranslateY(-32);
+        conteneurMonstre.setTranslateY(-30);
 
         this.paneEntitee.getChildren().add(conteneurMonstre);
+    }
+
+    public void supprimerEnnemiDeLaMap(Ennemi e, Pane pan) {
+        if (e != null && pan != null) {
+            VBox v = (VBox) e.getProperties().get("node_barre");
+
+            if (v != null) {
+                pan.getChildren().remove(v);
+            }
+            System.out.println("Ennemi nettoyé de la carte.");
+        }
     }
 }

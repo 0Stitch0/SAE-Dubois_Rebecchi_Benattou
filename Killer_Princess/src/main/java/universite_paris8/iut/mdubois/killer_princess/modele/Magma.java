@@ -8,5 +8,7 @@ public class Magma extends Piege{
         this.Pourcentagevitesse = 20;
     }
 
-
+    public boolean enPlace(){
+        return true;
+    }
 }
