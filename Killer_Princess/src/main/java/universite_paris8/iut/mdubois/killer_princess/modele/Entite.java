@@ -1,18 +1,18 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.*;
+
 import java.util.ArrayList;
 
 public abstract class Entite {
 
-    private double x, y;
+    private Carte carte;
     private DoubleProperty xProp; //x =  droite gauche en deplacement
     private DoubleProperty yProp; //y = haut bas en deplacement
-    private Carte carte;
-    private BooleanProperty attaqueProperty;
-    //private int ptVie;
+    private BooleanProperty attaque;
+    private int vie, degats, prime;
+    private IntegerProperty pdv;
+    private String nom;
     private double vitesse; // a voir si certain vont plus vite ex rat plus rapide que soldat ??
     private int hautEntit = 40;
     private int largEntit = 30;
@@ -25,18 +25,23 @@ public abstract class Entite {
     private int temps = 0;
     private Jeu partie;
     private boolean esquive;
-    private boolean attaque;
     private Piege piegeCible;
     private int directionEsquive, dureeEsquive;
 
 
+
     //mettre pointdevie
-    public Entite(double x, double y, Carte carte, double vitesse, Jeu partie){
+    public Entite(double x, double y, double vitesse, Jeu partie, int vie, int degats, String nom, int prime) {
         xProp= new SimpleDoubleProperty(x);//quand initial = point depart
         yProp=new SimpleDoubleProperty(y);
         this.carte=carte;
         this.vitesse=vitesse;
         this.partie=partie;
+        this.vie = vie;
+        this.degats = degats;
+        this.nom = nom;
+        this.prime = prime;
+        this.attaque = new SimpleBooleanProperty(false);
     }
     // mouvement hitboxObst
 
@@ -98,7 +103,7 @@ public abstract class Entite {
         else {
             gererCollision();
         }
-        if (attaque){
+        if (attaque.get()){
             attaque();
         }
         deplacement(deplX, deplY);
@@ -134,7 +139,9 @@ public abstract class Entite {
         vie = vie - degat;
     }
 
-
+    public BooleanProperty attaqueProperty() {
+        return attaque;
+    }
 
     private void gererCollision(){
         double nextX= getX()+(deplX*getVitesse());
@@ -148,7 +155,7 @@ public abstract class Entite {
         for (Piege piege: partie.getListePieges()) {
             if (piege.getX()==col && piege.getY()==lig) {
                 piegeCible= piege;
-                attaque= true;
+                attaque.set(true);
             }
         }
     }
@@ -175,6 +182,26 @@ public abstract class Entite {
 
     public DoubleProperty getYProp(){
         return yProp;
+    }
+
+    public String getNom() {
+        return this.nom;
+    }
+
+    public int getPrime(){
+        return this.prime;
+    }
+
+    public IntegerProperty pdvProperty() {
+        return this.pdv;
+    }
+
+    public int getVie(){
+        return vie;
+    }
+
+    public int getDegats(){
+        return degats;
     }
 
     public void setX(double x){

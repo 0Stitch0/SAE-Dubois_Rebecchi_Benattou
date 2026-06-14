@@ -62,14 +62,16 @@ public class VueEnnemis {
     //va chercher les images dans ressources
     public void initializeEnnemis(){
         ennemieRun("CHEVALIER","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
-        ennemieRun("RAT","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
-        ennemieRun("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
-        ennemieRun("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
+        ennemieRun("GOBELIN","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Gobelin_Run.gif");
+        ennemieRun("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Shrek_Run.gif");
+        ennemieRun("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Prince_Run.gif");
+        ennemieRun("INVINCIBLE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Invincible_Run.gif");
 
         ennemieAttaque("CHEVALIER","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
-        ennemieAttaque("RAT","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
-        ennemieAttaque("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
-        ennemieAttaque("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
+        ennemieAttaque("GOBELIN","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Gobelin_Attack.gif");
+        ennemieAttaque("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Shrek_Attack.gif");
+        ennemieAttaque("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Prince_Attack.gif");
+        ennemieRun("INVINCIBLE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Invincible_Run.gif");
     }
 
     // Change le gifs de l'ennemie en attaque
@@ -107,9 +109,33 @@ public class VueEnnemis {
         barreDeVie.setPrefWidth(32);
         barreDeVie.setPrefHeight(10);
 
-        // décalage de la barre de vie pour l'ennemi
-        barreDeVie.setTranslateX(15);
-        barreDeVie.setTranslateY(15);
+        // Taille différentes des images selon les perso
+        switch (monstre.getNom()) {
+            case "CHEVALIER":
+                barreDeVie.setTranslateX(20);
+                barreDeVie.setTranslateY(20);
+                break;
+            case "GOBELIN":
+                barreDeVie.setTranslateX(25);
+                barreDeVie.setTranslateY(30);
+                break;
+            case "SHREK":
+                barreDeVie.setTranslateX(12);
+                barreDeVie.setTranslateY(7);
+                break;
+            case "PRINCE":
+                barreDeVie.setTranslateX(22);
+                barreDeVie.setTranslateY(32);
+                break;
+            case "INVINCIBLE":
+                barreDeVie.setTranslateX(0);
+                barreDeVie.setTranslateY(0);
+                break;
+            default:
+                barreDeVie.setTranslateX(15);
+                barreDeVie.setTranslateY(15);
+                break;
+        }
 
         barreDeVie.progressProperty().bind(
                 monstre.pdvProperty().divide((double) monstre.getVie())
@@ -119,8 +145,34 @@ public class VueEnnemis {
 
         ImageView imageViewsEn = new ImageView();
         imagesEnnemies.put(monstre, imageViewsEn);
-        imageViewsEn.setFitHeight(64);
-        imageViewsEn.setFitWidth(62);
+
+        // Taille différentes des images selon les perso
+        switch (monstre.getNom()) {
+            case "CHEVALIER":
+                imageViewsEn.setFitWidth(72);
+                imageViewsEn.setFitHeight(74);
+                break;
+            case "GOBELIN":
+                imageViewsEn.setFitWidth(82);
+                imageViewsEn.setFitHeight(84);
+                break;
+            case "SHREK":
+                imageViewsEn.setFitWidth(52);
+                imageViewsEn.setFitHeight(54);
+                break;
+            case "PRINCE":
+                imageViewsEn.setFitWidth(80);
+                imageViewsEn.setFitHeight(90);
+                break;
+            case "INVINCIBLE":
+                imageViewsEn.setFitWidth(32);
+                imageViewsEn.setFitHeight(34);
+                break;
+            default:
+                imageViewsEn.setFitWidth(62);
+                imageViewsEn.setFitHeight(64);
+                break;
+        }
 
         conteneurMonstre.getChildren().addAll(barreDeVie, imageViewsEn);
         System.out.println(monstre.getNom());

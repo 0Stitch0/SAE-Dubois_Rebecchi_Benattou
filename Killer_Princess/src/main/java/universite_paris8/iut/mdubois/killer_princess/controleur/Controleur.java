@@ -79,7 +79,7 @@ public class Controleur implements Initializable {
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
         VuePiege vuePiege = new VuePiege();
-        ennemis = new Ennemi(800, 350, carte, 3.0, partie);
+       // ennemis = new Ennemi(800, 350, carte, 2.0, partie);
         listEntite = new ArrayList<>();
         listEntite.add(ennemis);
         this.fabriquePiege = new FabriqueInstance(partie);
@@ -240,7 +240,7 @@ public class Controleur implements Initializable {
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
                     partie.mettreAJour();
-                    ennemis.mouvementAutoVersObjctif();
+                  //  ennemis.mouvementAutoVersObjctif();
                     temps++;
                 })
         );

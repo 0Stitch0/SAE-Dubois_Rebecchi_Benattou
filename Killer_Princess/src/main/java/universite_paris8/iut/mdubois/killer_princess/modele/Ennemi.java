@@ -25,12 +25,10 @@ public class Ennemi extends Entite {
     private ArrayList<Case> chemin;
     private int positionActuelle;
 
-    public Ennemi(double x, double y, Carte carte, double vitesse, Jeu partie) {
-        super(x, y, carte, vitesse, partie);
+    public Ennemi(double x, double y, double vitesse, Jeu partie, int vie, int degats, String nom, int prime) {
+        super(x, y, vitesse, partie, 50, degats, nom, prime);
         this.partie = partie;
-       // this.carte = carte;
         esquive = false;
-        this.vie = 50;
         //bfs
         // Case de départ = position pixel de l'ennemi convertie en case
         int colonne = (int)(x / carte.getTailleTuile());
@@ -96,27 +94,12 @@ public class Ennemi extends Entite {
         this.vie = pdv;
     }
 
+//    public int getDegats(){
+//        return degats;
+//    }
+
+//    public String getNom() {
+//        return this.nom;
+//    }
+
 }
-
-
-///*
-//public class Ennemi {
-//    int x;
-//    int y;
-//    int pdv;
-//
-//    public Ennemi(int x, int y, int pdv){
-//        this.x = x;
-//        this.y = y;
-//        this.pdv = pdv;
-//    }
-//
-//    public int getX() {
-//        return x;
-//    }
-//
-//    public int getY() {
-//        return y;
-//    }
-//
-//}
