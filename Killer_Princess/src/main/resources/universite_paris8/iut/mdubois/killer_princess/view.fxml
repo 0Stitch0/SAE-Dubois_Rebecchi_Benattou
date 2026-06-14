@@ -36,6 +36,9 @@
         <StackPane>
             <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
             <ImageView fitHeight="165.0" fitWidth="100.0" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
+                <Image url="@Chateau/Princesse_Chateau.png" />
+            </ImageView>
+            <ImageView fitHeight="165.0" fitWidth="120.0" preserveRatio="true" translateX="-425.0" translateY="50.0">
                 <Image url="@Chateau/Chateau_Dragon.png" />
             </ImageView>
                 <!-- ajout image ennemie-->
@@ -135,7 +138,7 @@
                       <children>
                           <ImageView fx:id="TRAPPE" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
-                                  <Image url="@Piege/Trappe.png"/>
+                                  <Image url="@Piege/Trappe.png" />
                               </image>
                           </ImageView>
                           <HBox prefHeight="34.0" prefWidth="70.0">
