@@ -56,29 +56,33 @@ public class Ennemi extends Entite {
     private void mouvementBFS() {
         if (chemin == null || chemin.isEmpty() || positionActuelle <= 0) return;
 
-        // Prochaine case à atteindre
         Case prochaine = chemin.get(positionActuelle - 1);
 
-        // Coordonnées pixel du centre de la case
         double cibleX = prochaine.getColonne() * carte.getTailleTuile();
         double cibleY = prochaine.getLigne()   * carte.getTailleTuile();
 
-        // Distance restante vers la case
         double dx = cibleX - getX();
         double dy = cibleY - getY();
 
-        // Direction normalisée (-1, 0 ou 1)
-        double dirX = (dx == 0) ? 0 : dx / Math.abs(dx);
-        double dirY = (dy == 0) ? 0 : dy / Math.abs(dy);
-
-        // Déplace l'ennemi
-        deplacement(dirX, dirY);
-
-        // Si l'ennemi est suffisamment proche de la case, on passe à la suivante
-        if (Math.abs(dx) < getVitesse() && Math.abs(dy) < getVitesse()) {
+        // Si l'ennemi est arrivé sur la case, on snap et on passe à la suivante
+        if (Math.abs(dx) < getVitesse() * 2 && Math.abs(dy) < getVitesse() * 2) {
+            // On force la position exacte sur la case
+            getXProp().set(cibleX);
+            getYProp().set(cibleY);
             positionActuelle--;
+            return;
         }
+
+        // Normalise la direction
+        double distance = Math.sqrt(dx * dx + dy * dy);
+        double dirX = dx / distance;
+        double dirY = dy / distance;
+
+        // Déplace sans passer par colisionDetect
+        getXProp().set(getX() + dirX * getVitesse());
+        getYProp().set(getY() + dirY * getVitesse());
     }
+
 }
     // Attaque de l'ennemie (spécifiquement à barricade)
 //    public void attaque() {
