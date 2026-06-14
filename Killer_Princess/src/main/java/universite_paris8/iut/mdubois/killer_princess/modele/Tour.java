@@ -31,4 +31,8 @@ public abstract class Tour extends Destructible {
         super.amelioration();
         this.setPortee(this.portee+2);
     }
+
+    public boolean enPlace(){
+        return true;
+    }
 }

@@ -96,5 +96,5 @@ public abstract class Piege {
         return this.nom;
     }
 
-    //public abstract boolean enPlace();
+    public abstract boolean enPlace();
 }

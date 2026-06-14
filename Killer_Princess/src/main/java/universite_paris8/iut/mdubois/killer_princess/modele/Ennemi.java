@@ -4,6 +4,8 @@ import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableMap;
 
 public class Ennemi extends Entite {
     private Jeu partie;
@@ -20,6 +22,10 @@ public class Ennemi extends Entite {
     private int degats;
     private String nom;
     private int prime;
+    private final ObservableMap<Object, Object> properties = FXCollections.observableHashMap();
+    public final ObservableMap<Object, Object> getProperties() {
+        return this.properties;
+    }
 
     public Ennemi(double x, double y, double vitesse, Jeu partie, int vie, int degats, String nom, int prime) {
         super(x, y, partie.getCarte(), vitesse);
@@ -124,7 +130,7 @@ public class Ennemi extends Entite {
             if (temps == 60){
                 System.out.println("Attaque du chevalier");
                 barricade.pdvPerdus(5);
-                enleviePointDeVie(barricade.getDegat());
+                enleverPointDeVie(barricade.getDegat());
                 System.out.println("Barricade blesse ennemie");
                 System.out.println(this.pdvProperty());
                 System.out.println(((BarricadeBois) piegeCible).getPdvProperty());
@@ -133,7 +139,7 @@ public class Ennemi extends Entite {
             else
                 temps += 1;
             if (barricade.getPdvProperty().get() <= 0) {
-                partie.getListePieges().remove(barricade);
+                //partie.getListePieges().remove(barricade);
                 System.out.println("Barricade détruite");
                 attaque.set(false);
             }
@@ -142,10 +148,14 @@ public class Ennemi extends Entite {
     }
 
     // l'ennemie perd des points de vie
-    public void enleviePointDeVie(int degat){
+    public void enleverPointDeVie(int degat){
         int nouvelleVie = this.pdv.get() - degat;
 
         this.pdv.set(nouvelleVie);
+    }
+
+    public boolean estMort(){
+        return this.pdv.get()<=0;
     }
 
     public int getPrime(){

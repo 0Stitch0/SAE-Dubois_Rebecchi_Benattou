@@ -12,7 +12,7 @@ public class BarricadeBois extends Destructible {
     }
 
     public void attaquerEnnemis(ArrayList<Ennemi> ennemisSurLaCase) {
-        if (!estDetruit()) {
+        if (enPlace()) {
             for (Ennemi e : ennemisSurLaCase) {
                 //e.infligerDegats(this.getDegat());
             }

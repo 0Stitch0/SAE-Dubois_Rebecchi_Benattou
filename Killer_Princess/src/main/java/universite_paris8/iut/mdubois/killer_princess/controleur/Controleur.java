@@ -140,7 +140,7 @@ public class Controleur implements Initializable {
                 //Un ennemi meurt
                 if (change.wasRemoved()) {
                     for (Ennemi ennemiMort : change.getRemoved()) {
-                        //faut créer une méthode qui sup un ennemi à sa mortt dans vueEnemis
+                        vueEnnemis.supprimerEnnemiDeLaMap(ennemiMort, paneEntitee);
                     }
                 }
             }
