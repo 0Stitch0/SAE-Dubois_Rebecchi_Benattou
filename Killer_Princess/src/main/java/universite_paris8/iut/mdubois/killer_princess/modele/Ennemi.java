@@ -1,17 +1,19 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
+import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
 public class Ennemi extends Entite {
     private Jeu partie;
     private boolean esquive;
-    private boolean attaque;
+    private BooleanProperty attaque;
     private Piege piegeCible;
     private int directionEsquive, dureeEsquive;
     private Carte carteEn;
-    private int deplX = -1; //va vers la droite sinon -1 pour aller vers la gauche
-    private int deplY = 0; //pour aller en haut ou en bas
+    private double deplX = -0.1; //va vers la droite sinon -1 pour aller vers la gauche
+    private double deplY = 0; //pour aller en haut ou en bas
     private int temps = 0;
     private IntegerProperty pdv;
     private int vie;
@@ -29,6 +31,7 @@ public class Ennemi extends Entite {
         this.nom = nom;
         this.prime = prime;
         this.vie = vie;
+        this.attaque = new SimpleBooleanProperty(false);
     }
 
     public int getDegats(){
@@ -56,7 +59,7 @@ public class Ennemi extends Entite {
     }
 
     public void mouvementAutoVersObjctif() {
-        deplX = -1;
+        deplX = -0.05;
         deplY = 0;
 
         if (esquive) {
@@ -78,7 +81,7 @@ public class Ennemi extends Entite {
             gererCollision();
         }
 
-        if (attaque){
+        if (attaque.get()){
             attaque();
         }
 
@@ -98,7 +101,7 @@ public class Ennemi extends Entite {
         for (Piege piege: partie.getListePieges()) {
             if (piege.getX() == col && piege.getY() == lig) {
                 piegeCible = piege;
-                attaque = true;
+                attaque.set(true);
             }
         }
     }
@@ -132,7 +135,7 @@ public class Ennemi extends Entite {
             if (barricade.getPdvProperty().get() <= 0) {
                 partie.getListePieges().remove(barricade);
                 System.out.println("Barricade détruite");
-                attaque = false;
+                attaque.set(false);
             }
         }
 
@@ -147,6 +150,11 @@ public class Ennemi extends Entite {
 
     public int getPrime(){
         return this.prime;
+    }
+
+
+    public BooleanProperty attaqueProperty() {
+        return attaque;
     }
 }
 /*

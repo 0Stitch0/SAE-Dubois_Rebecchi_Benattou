@@ -19,7 +19,6 @@ import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Controleur implements Initializable {
@@ -119,13 +118,23 @@ public class Controleur implements Initializable {
             }
         });
 
-        //Listener des Ennemis
+        //Listener des Ennemis Vie
         partie.getListeEnnemis().addListener((ListChangeListener<Ennemi>) change -> {
             while (change.next()) {
                 //Un ennemi apparait pendant les vagues
                 if (change.wasAdded()) {
                     for (Ennemi nouvelEnnemi : change.getAddedSubList()) {
                         vueEnnemis.creerVuePourEnnemi(nouvelEnnemi);
+
+                        // Change image si attaque ou run
+                        nouvelEnnemi.attaqueProperty().addListener((obs, oldVal, newVal) -> {
+                            if(newVal){
+                                vueEnnemis.imageEnnemieEnAttaque(nouvelEnnemi);
+                            }
+                            else{
+                                vueEnnemis.imageEnnemieEnRun(nouvelEnnemi);
+                            }
+                        });
                     }
                 }
                 //Un ennemi meurt
@@ -136,6 +145,8 @@ public class Controleur implements Initializable {
                 }
             }
         });
+
+
 
         if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
             boutonTestSpawnClique();
@@ -288,7 +299,7 @@ public class Controleur implements Initializable {
 
                 if (partie.getVague().get() < 4) {
                     Timeline pauseInterVague = new Timeline(new KeyFrame(
-                            Duration.millis(3000),
+                            Duration.millis(30000),
                             event -> {
                                 partie.passerAVagueSuivante();
                                 boutonTestSpawnClique();
