@@ -19,8 +19,8 @@ public class GestionnaireVagues {
         Vague v1 = new Vague(1);
         GroupeParVague g1 = new GroupeParVague();
         GroupeParVague g2 = new GroupeParVague();
-        g1.ajouterEnnemi("PRINCE",3);
-        g2.ajouterEnnemi("RAT",2);
+        g1.ajouterEnnemi("GOBELIN",3);
+        g2.ajouterEnnemi("GOBELIN",2);
         g2.ajouterEnnemi("CHEVALIER",2);
         v1.ajouterGroupe(g1);
         v1.ajouterGroupe(g2);
@@ -29,7 +29,7 @@ public class GestionnaireVagues {
         Vague v2 = new Vague(2);
         GroupeParVague g3 = new GroupeParVague();
         GroupeParVague g4 = new GroupeParVague();
-        g3.ajouterEnnemi("RAT", 3);
+        g3.ajouterEnnemi("GOBELIN", 3);
         g4.ajouterEnnemi("SHREK",2);
         v2.ajouterGroupe(g3);
         v2.ajouterGroupe(g4);
@@ -39,7 +39,7 @@ public class GestionnaireVagues {
         GroupeParVague g5 = new GroupeParVague();
         GroupeParVague g6 = new GroupeParVague();
         GroupeParVague g7 = new GroupeParVague();
-        g5.ajouterEnnemi("RAT",5);
+        g5.ajouterEnnemi("GOBELIN",5);
         g6.ajouterEnnemi("CHEVALIER",2);
         g7.ajouterEnnemi("SHREK",1);
         v3.ajouterGroupe(g5);
@@ -50,8 +50,10 @@ public class GestionnaireVagues {
         Vague v4 = new Vague(3);
         GroupeParVague g8 = new GroupeParVague();
         GroupeParVague g9 = new GroupeParVague();
-        g8.ajouterEnnemi("RAT",10);
+        GroupeParVague g10 = new GroupeParVague();
+        g8.ajouterEnnemi("GOBELIN",10);
         g9.ajouterEnnemi("PRINCE",3);
+        g1.ajouterEnnemi("INVINCIBLE", 1);
         v4.ajouterGroupe(g8);
         v4.ajouterGroupe(g9);
         this.vagues.add(v4);
