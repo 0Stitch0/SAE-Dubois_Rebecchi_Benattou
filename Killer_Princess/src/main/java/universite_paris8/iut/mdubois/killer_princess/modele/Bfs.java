@@ -32,7 +32,6 @@ public class Bfs {
     // donc devrai faire la meme mais a la place de somme c'est des case
     private void algoBFS() {
         LinkedList<Case> fifo = new LinkedList<>();
-        // TODO fait
         Case sCourant;
         fifo.add(this.source);
         parcours.add(this.source);
@@ -55,7 +54,6 @@ public class Bfs {
     //donc nous retourne le chemin sous  liste de case
     public ArrayList<Case> cheminVersSource(Case cible) {
         ArrayList<Case> chemin = new ArrayList<>();
-        // TODO fait
         chemin.add(cible);
         Case courant=cible;
         while(!courant.equals(this.source)){
@@ -92,97 +90,4 @@ public class Bfs {
         this.parcours.clear();
         this.predecesseurs.clear();
     }
-
 }
-
-//    private Case source, cible; //case cible c'est les tuiles avec id 100
-//    private Carte carte;
-//    private ArrayList<Case> parcours;
-//    private Map<Case, Case> predecesseurs;
-//
-//    public Bfs(Carte carte, Case sourceCase){
-//        source= sourceCase;//new Case(colDep,ligDep);
-//        this.carte= carte;
-//        parcours= new ArrayList<>();
-//        predecesseurs= new HashMap<Case, Case>();
-//        algoBFS();
-//    }
-//
-//    private void algoBFS() {
-//        LinkedList<Case> fifo = new LinkedList<>();
-//        Case sCourant;
-//        fifo.add(this.source);
-//        parcours.add(this.source);
-//        this.predecesseurs.put(this.source, null);
-//        while(!fifo.isEmpty()){
-//            sCourant=fifo.poll();
-//            for(Case sVoisin : adjacents(sCourant)){
-//                if(!parcours.contains(sVoisin)){
-//                    this.parcours.add(sVoisin);
-//                    this.predecesseurs.put(sVoisin, sCourant);
-//                    fifo.add(sVoisin);
-//                }
-//            }
-//        }
-//    }
-//
-//    public ArrayList<Case> adjacents(Case c) {
-//        ArrayList<Case>voisins = new ArrayList<>();
-//        int[][] direction={{-1,0},{1,0},{0,-1},{0,1}}; // haut bas gauche droite
-//        int id;
-//
-//        for (int[] dir : direction) {
-//            int nouvLig= c.getLigne()+dir[0];
-//            int nouvCol= c.getColonne()+dir[1];
-//            if (nouvLig>=0 && nouvLig<this.carte.getLigne() && nouvCol>=0 && nouvCol<this.carte.getColonne()) {
-//                id= carte.getCarte()[nouvLig][nouvCol];
-//                if (id<20 || id>=30) { // dit que c'est pas un obstacle
-//                    voisins.add(new Case(nouvLig, nouvCol));
-//                }
-//            }
-//        }
-//        return voisins;
-//    }
-//
-//    public ArrayList<Case> chemVersCible(){
-//        cible=caseCible();
-//        ArrayList<Case> chemin = new ArrayList<>();
-//        if(cible==null){
-//            return null;
-//        }
-//        chemin.add(cible);
-//        Case courant=cible;
-//        while(predecesseurs.get(courant)!=null){
-//            courant=predecesseurs.get(courant);
-//            chemin.add(courant);
-//        }
-//        for(Case c : chemin){
-//            System.out.println(c.getLigne() + "," + c.getColonne());
-//        }
-//        return chemin;
-//    }
-//
-//    public Case caseCible(){
-//        int[][] tab = carte.getCarte();
-//        for(int i=0; i<tab.length; i++){
-//            for(int j=0; j<tab[i].length; j++){
-//                if(tab[i][j]==100){
-//                    return new Case(i,j);
-//                }
-//            }
-//        }
-//        return null;
-//    }
-//
-//    public ArrayList<Case> getParcours() {
-//        return parcours;
-//    }
-//
-//    public Map<Case, Case> getPredecesseurs() {
-//        return predecesseurs;
-//    }
-//
-//    private void clear() {
-//        this.parcours.clear();
-//        this.predecesseurs.clear();
-//    }

@@ -32,7 +32,7 @@ public class AppelVagues {
             int maxLigne = 21;
             int caseDepartY = minLigne + (int) (Math.random() * ((maxLigne - minLigne) + 1));
 
-            int caseDepartX = 800;
+            int caseDepartX = 29;
             int tailleTuile = 32;
 
             // Conversion en pixels

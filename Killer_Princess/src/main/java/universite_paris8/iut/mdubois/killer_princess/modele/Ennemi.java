@@ -1,7 +1,9 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 
 import java.util.ArrayList;
 
@@ -16,7 +18,8 @@ public class Ennemi extends Entite {
     private Carte carte;
     private int deplX = -1; //va vers la droite sinon -1 pour aller vers la gauche
     private int deplY = 0; //pour aller en haut ou en bas
-    private int vie, temps;
+    private int temps;
+    private IntegerProperty vie;
 
     // BFS
     private Bfs bfs;
@@ -29,6 +32,8 @@ public class Ennemi extends Entite {
         super(x, y, vitesse, partie, 50, degats, nom, prime);
         this.partie = partie;
         esquive = false;
+        this.carte = partie.getCarte();
+        this.vie = new SimpleIntegerProperty(vie);
         //bfs
         // Case de départ = position pixel de l'ennemi convertie en case
         int colonne = (int)(x / carte.getTailleTuile());
@@ -45,7 +50,13 @@ public class Ennemi extends Entite {
         chemin = bfs.cheminVersSource(cible);
 
         // On part de la fin de la liste (= source) vers le début (= cible)
-        positionActuelle = chemin.size() - 1;
+       // positionActuelle = chemin.size() - 1;
+        if (chemin == null || chemin.isEmpty()) {
+            System.out.println("Chemin introuvable pour l'ennemi à " + x + ", " + y);
+            positionActuelle = 0;
+        } else {
+            positionActuelle = chemin.size() - 1;
+        }
     }
 
     public void mouvementAutoVersObjctif() {
@@ -85,13 +96,16 @@ public class Ennemi extends Entite {
         getYProp().set(getY() + dirY * getVitesse());
     }
 
+    public void setPdv(int pdv) {
+        this.vie.set(pdv);
+    }
 
-    public int getPdv() {
+    public IntegerProperty pdvProperty() {
         return vie;
     }
 
-    public void setPdv(int pdv) {
-        this.vie = pdv;
+    public int getVie() {
+        return vie.get();
     }
 
 //    public int getDegats(){

@@ -42,6 +42,7 @@ public class Controleur implements Initializable {
     private Timeline actionSpawn;
     private Timeline pauseInterVague;
     private boolean partieTerminee;
+    private  DragAndDrop gnd;
     @FXML BorderPane root;
     @FXML private Pane paneEntitee;
     @FXML private ImageView iconMenu;
@@ -78,13 +79,13 @@ public class Controleur implements Initializable {
         carte = new Carte();
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-        VuePiege vuePiege = new VuePiege();
+        vuePiege = new VuePiege();
        // ennemis = new Ennemi(800, 350, carte, 2.0, partie);
         listEntite = new ArrayList<>();
         listEntite.add(ennemis);
         this.fabriquePiege = new FabriqueInstance(partie);
-        DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
 
+        gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
 
@@ -94,15 +95,12 @@ public class Controleur implements Initializable {
         if (paneEntitee != null) {
             paneEntitee.setPickOnBounds(false);
         }
-
         goldDisplay.textProperty().bind(
                 partie.getOr().asString("Or : %d")
         );
-
         waveDisplay.textProperty().bind(
                 partie.getVague().asString("Vague : %d /4")
         );
-
         //Listener des pièges
         partie.getListePieges().addListener((ListChangeListener<Piege>) change -> {
             while (change.next()) {
@@ -120,7 +118,6 @@ public class Controleur implements Initializable {
                 }
             }
         });
-
         //Listener des Ennemis Vie
         partie.getListeEnnemis().addListener((ListChangeListener<Ennemi>) change -> {
             while (change.next()) {
@@ -128,7 +125,6 @@ public class Controleur implements Initializable {
                 if (change.wasAdded()) {
                     for (Ennemi nouvelEnnemi : change.getAddedSubList()) {
                         vueEnnemis.creerVuePourEnnemi(nouvelEnnemi);
-
                         // Change image si attaque ou run
                         nouvelEnnemi.attaqueProperty().addListener((obs, oldVal, newVal) -> {
                             if(newVal){
@@ -148,9 +144,7 @@ public class Controleur implements Initializable {
                 }
             }
         });
-
-
-
+        this.spawner = new AppelVagues(partie);
         if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
             boutonTestSpawnClique();
         }
@@ -278,16 +272,13 @@ public class Controleur implements Initializable {
         if (chronoVagues != null && chronoVagues.getStatus() == Timeline.Status.RUNNING) {
             return;
         }
-
         System.out.println("La vague commence !");
 
         KeyFrame actionSpawn = new KeyFrame(
                 Duration.millis(1500),
                 event -> gererApparitionEnnemi()
         );
-
         chronoVagues = new Timeline(actionSpawn);
-
         int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
         chronoVagues.setCycleCount(nbGroupesDansLaVague);
 
@@ -295,13 +286,14 @@ public class Controleur implements Initializable {
     }
 
     private void gererApparitionEnnemi() {
-        if (!partie.estPartieGagnee()) {
+        if(!partie.estPartieGagnee()){
             this.spawner.spawnUnGroupe(); // plus besoin de récupérer la liste
 
-            if (partie.getGestionnaireVagues().vagueTerminee()) {
-                if (chronoVagues != null) chronoVagues.stop();
-
-                if (partie.getVague().get() < 4) {
+            if(partie.getGestionnaireVagues().vagueTerminee()){
+                if (chronoVagues != null){
+                    chronoVagues.stop();
+                }
+                if(partie.getVague().get() < 4){
                     Timeline pauseInterVague = new Timeline(new KeyFrame(
                             Duration.millis(30000),
                             event -> {
@@ -311,7 +303,7 @@ public class Controleur implements Initializable {
                     ));
                     pauseInterVague.setCycleCount(1);
                     pauseInterVague.play();
-                } else {
+                } else{
                     System.out.println("Victoire !");
                     chronoVagues.stop();
                 }

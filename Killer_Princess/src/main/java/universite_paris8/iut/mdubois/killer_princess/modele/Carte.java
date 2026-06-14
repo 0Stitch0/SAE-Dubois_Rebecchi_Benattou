@@ -2,7 +2,6 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.collections.FXCollections;
 import javafx.geometry.Rectangle2D;
 import java.util.ArrayList;
 import java.util.*;
@@ -61,7 +60,7 @@ public class Carte {
             for(int j=0; j< carte[i].length; j++){
                 int x= j*tailleTuile;//j=colonne donc colonne=x
                 int y= i*tailleTuile;//i=ligne donc ligne=y
-                hitBoxRect = new Rectangle2D(x, y, tailleTuile, tailleTuile);
+                hitBoxRect= new Rectangle2D(x, y, tailleTuile, tailleTuile);
                 if(carte[i][j]>19 && carte[i][j]<30){
                     listHitBox.add(hitBoxRect);
                 }
@@ -77,12 +76,12 @@ public class Carte {
         int[] cointX = {(int) entiteX, (int)(entiteX + largeur - 1)};
         int[] cointY = {(int) entiteY, (int)(entiteY + hauteur - 1)};
 
-        for (int cx : cointX) {
+        for (int cx : cointX){
             for (int cy : cointY) {
-                int col = cx/tailleTuile; // x = colonne (j)
-                int lig = cy/tailleTuile; // y = ligne (i)
+                int col= cx/tailleTuile; // x = colonne (j)
+                int lig= cy/tailleTuile; // y = ligne (i)
                 if (lig>=0 && lig<carte.length && col>=0 && col<carte[0].length) {
-                    int id = carte[lig][col];
+                    int id= carte[lig][col];
                     if (id>=20 && id<30) {
                         return true; //dit que y a colision
                     }
@@ -93,27 +92,28 @@ public class Carte {
     }
 
     // Retourne la Case qui contient l'id cherché (ex: 100)
-    public Case trouverTuile(int idRecherche) {
-        for (int i = 0; i < carte.length; i++) {
-            for (int j = 0; j < carte[i].length; j++) {
-                if (carte[i][j] == idRecherche) {
-                    return new Case(i, j, carte[i][j]);
+    public Case trouverTuile(int idRecherche){
+        for (int i=0; i<carte.length; i++){
+            for (int j=0; j<carte[i].length; j++){
+                if (carte[i][j]==idRecherche){
+                    //return new Case(i, j, carte[i][j]);
+                    return getCaseAlgo(j, i);
                 }
             }
         }
-        return null; // tuile introuvable
+        return null; //tuile introuvable
     }
 
     private void construitGraphe() {
-        // 1) Crée toutes les Cases / sommets
-        for (int i = 0; i < carte.length; i++) {
-            for (int j = 0; j < carte[i].length; j++) {
-                Case c = new Case(i, j, carte[i][j]); // x=colonne, y=ligne
+        //crée toutes les cases/sommets
+        for (int i=0; i<carte.length; i++) {
+            for (int j=0; j<carte[i].length; j++) {
+                Case c= new Case(i, j, carte[i][j]); // x=colonne y=ligne
                 listeAdj.put(c, new HashSet<>());
             }
         }
 
-        // 2) Relie chaque case à ses 4 voisins (haut/bas/gauche/droite)
+        // lies chaque case à ses voisins (haut/bas/gauche/droite)
         int[][] directions = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
         for (Case c : listeAdj.keySet()) {
             for (int[] d : directions) {
@@ -126,16 +126,15 @@ public class Carte {
             }
         }
 
-        // 3) Déconnecte les obstacles (tuiles 20-29)
+        // evite de mettre les obstacles (tuiles 20-29) dans la liste
         for (Case c : listeAdj.keySet()) {
             int id = carte[c.getLigne()][c.getColonne()];
-            if (id >= 20 && id < 30) {
+            if(id >= 20 && id < 30){
                 obstacles.add(c);
                 deconnecte(c);
             }
         }
     }
-
     /**
      * Reconnecte une case au graphe (ex : on retire un obstacle).
      */
@@ -144,11 +143,11 @@ public class Carte {
 
         int[][] directions = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
         for (int[] d : directions) {
-            int nx = c.getColonne() + d[0];
-            int ny = c.getLigne() + d[1];
-            if (dansGrille(nx, ny)) {
+            int nx= c.getColonne() + d[0];
+            int ny= c.getLigne() + d[1];
+            if(dansGrille(nx, ny)){
                 Case voisin = getCaseAlgo(nx, ny);
-                if (voisin != null) {
+                if(voisin != null){
                     listeAdj.get(c).add(voisin);
                     listeAdj.get(voisin).add(c);
                 }
@@ -163,7 +162,7 @@ public class Carte {
     public void deconnecte(Case c) {
         if (!listeAdj.containsKey(c)) return;
 
-        for (Case voisin : listeAdj.get(c)) {
+        for(Case voisin : listeAdj.get(c)){
             listeAdj.get(voisin).remove(c);
         }
         listeAdj.get(c).clear();
@@ -172,29 +171,29 @@ public class Carte {
     /**
      * Retourne true si la case n'a aucun voisin (= obstacle / déconnectée).
      */
-    public boolean estDeconnecte(Case c) {
+    public boolean estDeconnecte(Case c){
         Set<Case> voisins = listeAdj.get(c);
-        return voisins == null || voisins.isEmpty();
+        return voisins==null || voisins.isEmpty();
     }
 
     /**
      * Retourne les voisins accessibles d'une case.
      */
-    public Set<Case> adjacents(Case c) {
+    public Set<Case> adjacents(Case c){
         return listeAdj.getOrDefault(c, Collections.emptySet());
     }
 
     /**
      * Pose des obstacles aléatoires sur un pourcentage de cases libres.
      */
-    public void poseObstacles(int pourcent) {
-        List<Case> libres = new ArrayList<>();
-        for (Case c : listeAdj.keySet()) {
-            if (!estDeconnecte(c)) libres.add(c);
+    public void poseObstacles(int pourcent){
+        List<Case> libres= new ArrayList<>();
+        for(Case c : listeAdj.keySet()){
+            if(!estDeconnecte(c)) libres.add(c);
         }
-        int nb = (int)(libres.size() * pourcent / 100.0);
+        int nb= (int)(libres.size()*pourcent/100.0);
         Collections.shuffle(libres);
-        for (int i = 0; i < nb; i++) {
+        for(int i=0; i<nb; i++) {
             obstacles.add(libres.get(i));
             deconnecte(libres.get(i));
         }
@@ -229,7 +228,9 @@ public class Carte {
      */
     public Case getCaseAlgo(int x, int y) {
         for (Case c : listeAdj.keySet()) {
-            if (c.getColonne() == x && c.getLigne() == y) return c;
+            if (c.getColonne()==x && c.getLigne()==y){
+                return c;
+            }
         }
         return null;
     }
@@ -239,7 +240,7 @@ public class Carte {
      * Attention : convention d'origine de ta Carte (x=ligne, y=colonne).
      */
     public int getCaseBrute(int x, int y) {
-        if (x >= 0 && x < carte.length && y >= 0 && y < carte[0].length) {
+        if(x>=0 && x<carte.length && y>=0 && y<carte[0].length){
             return carte[x][y];
         }
         return 0;
@@ -295,27 +296,6 @@ public class Carte {
         return 0;
     }
 
-    public int getLigneId(int id){
-        for(int i = 0; i < carte.length; i++){
-            for(int j = 0; j < carte[0].length ; j++){
-                if (carte[i][j] == id) {
-                    return i;
-                }
-            }
-        }
-        return -1;
-    }
-
-    public int getColId(int id){
-        for(int i = 0; i < carte.length; i++){
-            for(int j = 0; j < carte[0].length ; j++){
-                if (carte[i][j] == id) {
-                    return j;
-                }
-            }
-        }
-        return -1;
-    }
     public boolean peutPoserPiege(double pixelX, double pixelY) {
         //Convertit les pixels en index de case (ligne/colonne)
         int col = (int) (pixelX / tailleTuile);
@@ -324,7 +304,6 @@ public class Carte {
         //on vérifie qu'on ne clique pas en dehors des limites de la carte
         if (lig >= 0 && lig < carte.length && col >= 0 && col < carte[0].length) {
             int idTuile = carte[lig][col];
-
             //UNIQUEMENT sur l'herbe
             return idTuile == 12;
         }

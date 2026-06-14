@@ -28,14 +28,13 @@ public class Jeu {
         this.ennemisTues = 0;
     }
 
-        public ObservableList<Piege> getListePieges() {
+    public ObservableList<Piege> getListePieges() {
             return this.listePieges;
         }
 
-        public ObservableList<Ennemi> getListeEnnemis() {
+    public ObservableList<Ennemi> getListeEnnemis() {
             return this.listeEnnemis;
         }
-
 
     public IntegerProperty getOr(){
         return this.or;
@@ -81,7 +80,6 @@ public class Jeu {
 
     public boolean caseOccupee(int ligne, int colonne){
         boolean caseOcc = false;
-
         int i=0;
         while (i < listePieges.size() && !caseOcc) {
             if (listePieges.get(i).getX() == colonne && listePieges.get(i).getY() == ligne) {
@@ -96,12 +94,10 @@ public class Jeu {
         if (caseOccupee(lig, col) || !getCarte().peutPoserPiege(col * 32, lig * 32)) {
             return false;
         }
-
         int cout = fabriquePiege.getCoutPour(type);
         if (getOr().get() < cout) {
             return false;
         }
-
         Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
         if (nouveauPiege != null) {
             nouveauPiege.setX(col);
@@ -110,13 +106,11 @@ public class Jeu {
             depenserOr(cout);
             return true;
         }
-
         return false;
     }
 
     public Piege getPiegeEn(int ligne, int colonne){
         int i=0;
-
         while(listePieges.size()>i && getXCase(listePieges.get(i))!=ligne && getYCase(listePieges.get(i))!=colonne) {
             i++;
         }
@@ -144,27 +138,21 @@ public class Jeu {
 
     public int getXCase(Piege p) {
         int tailleTuile = carte.getTailleTuile();
-
         int col = (int) (p.getX() / tailleTuile);
-
         return col;
     }
 
     public int getYCase(Piege p) {
         int tailleTuile = carte.getTailleTuile();
-
         int lig = (int) (p.getY() / tailleTuile);
-
         return lig;
     }
 
     public void mettreAJour() {
         for (int i = 0; i < listeEnnemis.size(); i++) {
             Ennemi e = listeEnnemis.get(i);
-
             if(e != null) {
                 e.mouvementAutoVersObjctif();
-
                 if (e.getVie() <= 0) {
                     supprimerEnnemi(e);
                     ajouterOr(e.getPrime());
@@ -217,7 +205,6 @@ public class Jeu {
 
     public void AmeliorerPiege() {
         Piege piege = getPiegeSelectionne();
-
         if (piege != null) {
             int cout = piege.getCoutAmelioration();
             if (this.or.get() >= cout && piege.getNiveau() < 5) {
@@ -226,14 +213,12 @@ public class Jeu {
             } else {
                 System.out.println("Pas assez d'or pour améliorer !");
             }
-
             deselectionner();
         }
     }
 
     public void VendrePiege() {
         Piege piege = getPiegeSelectionne();
-
         if (piege != null) {
             ajouterOr(piege.prixVente());
             deselectionner();
