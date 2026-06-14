@@ -76,7 +76,7 @@
                       <children>
                           <ImageView fx:id="squelette" fitHeight="69.0" fitWidth="78.0" pickOnBounds="true">
                               <image>
-                                  <Image url="@Piege/Squelette.png" />
+                                  <Image url="@Piege/Inventaire/squeletteChapeau.png" />
                               </image>
                           </ImageView>
                           <HBox prefHeight="34.0" prefWidth="70.0">
@@ -155,12 +155,12 @@
                       </padding>
                   </VBox>
 
-                  <!-- Piège 4 -->
+                  <!-- Magma -->
                   <VBox fx:id="cartePiege4" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
                           <ImageView fx:id="MAGMA" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
-                                  <Image url="@Piege/Inventaire/Barricade.png" />
+                                  <Image url="@Piege/Magma.png" />
                               </image>
                           </ImageView>
                           <HBox prefHeight="34.0" prefWidth="70.0">
@@ -209,12 +209,12 @@
                       </padding>
                   </VBox>
 
-                  <!-- Piège 6 -->
+                  <!-- Canon -->
                   <VBox fx:id="cartePiege6" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
                           <ImageView fx:id="CANON" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
-                                  <Image url="@Piege/Inventaire/Barricade.png" />
+                                  <Image url="@Piege/Canon.png" />
                               </image>
                           </ImageView>
                           <HBox prefHeight="34.0" prefWidth="70.0">
