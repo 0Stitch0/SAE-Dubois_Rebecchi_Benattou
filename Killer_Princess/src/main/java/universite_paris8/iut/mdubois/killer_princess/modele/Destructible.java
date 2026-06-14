@@ -17,8 +17,8 @@ public abstract class Destructible extends Piege {
         return vie;
     }
 
-    public boolean estDetruit() {
-        return this.pdv.get() <= 0;
+    public boolean enPlace(){
+        return this.pdv.get() > 0;
     }
 
     public void pdvPerdus(int degats){

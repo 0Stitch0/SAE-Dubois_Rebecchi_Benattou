@@ -28,13 +28,14 @@ public class Jeu {
         this.ennemisTues = 0;
     }
 
-    public ObservableList<Piege> getListePieges() {
+        public ObservableList<Piege> getListePieges() {
             return this.listePieges;
         }
 
-    public ObservableList<Ennemi> getListeEnnemis() {
+        public ObservableList<Ennemi> getListeEnnemis() {
             return this.listeEnnemis;
         }
+
 
     public IntegerProperty getOr(){
         return this.or;
@@ -132,6 +133,11 @@ public class Jeu {
         listePieges.remove(p);
     }
 
+    /*public void retirerEnnemi(Ennemi e){
+        listeEnnemis.remove(e);
+    }*/
+
+
     //public ArrayList<Piege> getListePieges(){return listePieges;}
 
     //public ArrayList<Ennemi> getListeEnnemis(){return listeEnnemis;}
@@ -153,11 +159,18 @@ public class Jeu {
             Ennemi e = listeEnnemis.get(i);
             if(e != null) {
                 e.mouvementAutoVersObjctif();
-                if (e.getVie() <= 0) {
+                if (e.estMort()){
                     supprimerEnnemi(e);
                     ajouterOr(e.getPrime());
                     i--;
                 }
+            }
+        }
+        for (int i = 0; i < listePieges.size(); i++) {
+            Piege p = listePieges.get(i);
+            if (!p.enPlace()) {
+                retirerPiege(p);
+                i--;
             }
         }
     }

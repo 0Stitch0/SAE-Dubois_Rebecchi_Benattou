@@ -7,6 +7,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import universite_paris8.iut.mdubois.killer_princess.modele.Ennemi;
+import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
 
 import java.net.URL;
 import java.util.HashMap;
@@ -190,5 +191,16 @@ public class VueEnnemis {
         conteneurMonstre.setTranslateY(-32);
 
         this.paneEntitee.getChildren().add(conteneurMonstre);
+    }
+
+    public void supprimerEnnemiDeLaMap(Ennemi e, Pane pan) {
+        if (e != null && pan != null) {
+            VBox v = (VBox) e.getProperties().get("node_barre");
+
+            if (v != null) {
+                pan.getChildren().remove(v);
+            }
+            System.out.println("Ennemi nettoyé de la carte.");
+        }
     }
 }

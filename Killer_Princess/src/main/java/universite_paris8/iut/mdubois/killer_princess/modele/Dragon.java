@@ -8,7 +8,7 @@ public class Dragon extends Piege {
         super( 120, 220, 10, 1000, "DRAGON");
     }
 
-    /*public Ennemi EnnemisLePlusProche(ArrayList<Ennemi> ennemis) {
+    public Ennemi EnnemisLePlusProche(ArrayList<Ennemi> ennemis) {
         Ennemi eProche = ennemis.get(0);
 
         for (int i=1; i<ennemis.size(); i++) {
@@ -21,6 +21,10 @@ public class Dragon extends Piege {
 
     public void attaque(ArrayList<Ennemi> ennemis){
         Ennemi e = EnnemisLePlusProche(ennemis);
-        e.setPdv(e.getPdv()-this.getDegat());
-    }*/
+        e.enleverPdv(e.pdvProperty().get()-this.getDegat());
+    }
+
+    public boolean enPlace(){
+        return true;
+    }
 }

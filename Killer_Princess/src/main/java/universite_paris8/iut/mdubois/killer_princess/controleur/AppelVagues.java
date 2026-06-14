@@ -29,7 +29,7 @@ public class AppelVagues {
 
         for (String type : groupeMetier.getTypesEnnemis()) {
             int minLigne = 1;
-            int maxLigne = 21;
+            int maxLigne = 19;
             int caseDepartY = minLigne + (int) (Math.random() * ((maxLigne - minLigne) + 1));
 
             int caseDepartX = 29;

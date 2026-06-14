@@ -72,6 +72,10 @@ public class Controleur implements Initializable {
     @FXML private ImageView TOUR_ARCHERS;
     @FXML private ImageView CANON;
     @FXML private BoxBlur blur;
+    @FXML private ImageView nouvelleVague;
+    @FXML private ImageView trois;
+    @FXML private ImageView deux;
+    @FXML private ImageView un;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -79,11 +83,13 @@ public class Controleur implements Initializable {
         carte = new Carte();
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
-        vuePiege = new VuePiege();
-       // ennemis = new Ennemi(800, 350, carte, 2.0, partie);
-        listEntite = new ArrayList<>();
-        listEntite.add(ennemis);
+        spawner = new AppelVagues(partie);
+        this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
+        actionSpawn = new Timeline();
+        pauseInterVague = new Timeline();
+        blur = new BoxBlur();
+       this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
 
         gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
@@ -139,7 +145,7 @@ public class Controleur implements Initializable {
                 //Un ennemi meurt
                 if (change.wasRemoved()) {
                     for (Ennemi ennemiMort : change.getRemoved()) {
-                        //faut créer une méthode qui sup un ennemi à sa mortt dans vueEnemis
+                        vueEnnemis.supprimerEnnemiDeLaMap(ennemiMort, paneEntitee);
                     }
                 }
             }
@@ -234,7 +240,6 @@ public class Controleur implements Initializable {
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
                     partie.mettreAJour();
-                  //  ennemis.mouvementAutoVersObjctif();
                     temps++;
                 })
         );
@@ -289,18 +294,32 @@ public class Controleur implements Initializable {
         if(!partie.estPartieGagnee()){
             this.spawner.spawnUnGroupe(); // plus besoin de récupérer la liste
 
-            if(partie.getGestionnaireVagues().vagueTerminee()){
-                if (chronoVagues != null){
-                    chronoVagues.stop();
-                }
-                if(partie.getVague().get() < 4){
-                    Timeline pauseInterVague = new Timeline(new KeyFrame(
-                            Duration.millis(30000),
-                            event -> {
+            if (partie.getGestionnaireVagues().vagueTerminee()) {
+                if (chronoVagues != null) chronoVagues.stop();
+
+                if (partie.getVague().get() < 4) {
+                    Timeline pauseInterVague = new Timeline(
+                            new KeyFrame(Duration.seconds(26), event -> {
+                                nouvelleVague.setOpacity(1);
+                            }),
+                            new KeyFrame(Duration.seconds(27), event -> {
+                                nouvelleVague.setOpacity(0);
+                                trois.setOpacity(1);
+                            }),
+                            new KeyFrame(Duration.seconds(28), event -> {
+                                trois.setOpacity(0);
+                                deux.setOpacity(1);
+                            }),
+                            new KeyFrame(Duration.seconds(29), event -> {
+                                deux.setOpacity(0);
+                                un.setOpacity(1);
+                            }),
+                            new KeyFrame(Duration.seconds(30), event -> {
+                                un.setOpacity(0);
                                 partie.passerAVagueSuivante();
                                 boutonTestSpawnClique();
-                            }
-                    ));
+                            })
+                    );
                     pauseInterVague.setCycleCount(1);
                     pauseInterVague.play();
                 } else{
