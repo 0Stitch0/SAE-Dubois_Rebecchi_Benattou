@@ -36,7 +36,7 @@ public class FabriqueInstance {
             case "SHREK":
                 return new Chevalier(partie, x, y);
             case "PRINCE":
-                return new Chevalier(partie, x, y);
+                return new Prince(partie, x, y);
             default:
                 return null;
         }

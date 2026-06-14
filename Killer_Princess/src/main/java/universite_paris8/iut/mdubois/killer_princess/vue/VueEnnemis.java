@@ -64,12 +64,12 @@ public class VueEnnemis {
         ennemieRun("CHEVALIER","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
         ennemieRun("RAT","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
         ennemieRun("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Shrek_Run.gif");
-        ennemieRun("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
+        ennemieRun("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Prince_Run.gif");
 
         ennemieAttaque("CHEVALIER","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
         ennemieAttaque("RAT","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
         ennemieAttaque("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Shrek_Attack.gif");
-        ennemieAttaque("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
+        ennemieAttaque("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Prince_Attack.gif");
     }
 
     // Change le gifs de l'ennemie en attaque

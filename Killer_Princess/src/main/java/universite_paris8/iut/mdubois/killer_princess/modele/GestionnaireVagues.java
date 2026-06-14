@@ -19,7 +19,7 @@ public class GestionnaireVagues {
         Vague v1 = new Vague(1);
         GroupeParVague g1 = new GroupeParVague();
         GroupeParVague g2 = new GroupeParVague();
-        g1.ajouterEnnemi("RAT",3);
+        g1.ajouterEnnemi("PRINCE",3);
         g2.ajouterEnnemi("RAT",2);
         g2.ajouterEnnemi("CHEVALIER",2);
         v1.ajouterGroupe(g1);
