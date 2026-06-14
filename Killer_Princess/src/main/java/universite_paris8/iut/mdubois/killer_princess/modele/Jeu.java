@@ -16,6 +16,7 @@ public class Jeu {
     private Piege piegeSelectionne;
     private GestionnaireVagues gestionnaireVagues;
     private IntegerProperty vague;
+    private int ennemisTues;
 
     public Jeu () {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
@@ -24,6 +25,7 @@ public class Jeu {
         this.listeEnnemis = FXCollections.observableArrayList();
         this.carte = new Carte();
         this.gestionnaireVagues = new GestionnaireVagues();
+        this.ennemisTues = 0;
     }
 
         public ObservableList<Piege> getListePieges() {
@@ -188,6 +190,7 @@ public class Jeu {
 
     public void supprimerEnnemi(Ennemi e) {
         listeEnnemis.remove(e);
+        //ennemisTues++;
     }
 
     public void selectionnerPiege(Piege p) {
