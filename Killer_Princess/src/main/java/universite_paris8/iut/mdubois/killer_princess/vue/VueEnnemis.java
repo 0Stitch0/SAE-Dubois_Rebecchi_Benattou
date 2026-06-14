@@ -68,7 +68,7 @@ public class VueEnnemis {
 
         ennemieAttaque("CHEVALIER","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
         ennemieAttaque("RAT","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
-        ennemieAttaque("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Shrek_Run.gif");
+        ennemieAttaque("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Shrek_Attack.gif");
         ennemieAttaque("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
     }
 
