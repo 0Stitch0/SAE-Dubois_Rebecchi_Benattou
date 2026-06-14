@@ -64,6 +64,8 @@ public class VuePiege {
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
 
+
+
         //Positionnement de l'image
         imageSurMap.setLayoutX(p.getX() * tailleTuile);
         imageSurMap.setLayoutY(p.getY() * tailleTuile);
@@ -91,6 +93,7 @@ public class VuePiege {
             barreDeVie.setPrefHeight(10);
             barreDeVie.setStyle("-fx-accent: #2ecc71;");
 
+
             //La barre diminue correctement au contact de l'ennemi
             barreDeVie.progressProperty().bind(
                     piegeDestructible.getPdvProperty().divide((double) piegeDestructible.getVie())
@@ -114,6 +117,13 @@ public class VuePiege {
             if (paneEntitee != null) {
                 paneEntitee.getChildren().add(barreDeVie);
             }
+
+            // Supression piège détruit
+            ((Destructible) piege).getPdvProperty().addListener((abs, oldVal, newVal) ->{
+                if(newVal.intValue() <= 0){
+                    paneEntitee.getChildren().remove(imageSurMap);
+                }
+            });
         }
     }
 }
