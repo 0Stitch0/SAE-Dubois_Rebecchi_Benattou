@@ -35,7 +35,12 @@
     <center>
         <StackPane>
             <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
-
+            <ImageView fitHeight="165.0" fitWidth="100.0" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
+                <Image url="@Chateau/Princesse_Chateau.png" />
+            </ImageView>
+            <ImageView fitHeight="165.0" fitWidth="120.0" preserveRatio="true" translateX="-425.0" translateY="50.0">
+                <Image url="@Chateau/Chateau_Dragon.png" />
+            </ImageView>
                 <!-- ajout image ennemie-->
             <Pane fx:id="paneEntitee" mouseTransparent="false">
 <!--                <Button onAction="#basculerPause" text="PAUSE" />-->
@@ -76,7 +81,7 @@
                       <children>
                           <ImageView fx:id="squelette" fitHeight="69.0" fitWidth="78.0" pickOnBounds="true">
                               <image>
-                                  <Image url="@Piege/Squelette.png" />
+                                  <Image url="@Piege/Inventaire/squeletteChapeau.png" />
                               </image>
                           </ImageView>
                           <HBox prefHeight="34.0" prefWidth="70.0">
@@ -128,12 +133,12 @@
                       </padding>
                   </VBox>
 
-                  <!-- Piège 3 -->
+                  <!-- Trappe -->
                   <VBox fx:id="cartePiege3" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
                           <ImageView fx:id="TRAPPE" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
-                                  <Image url="@Piege/Squelette.png" />
+                                  <Image url="@Piege/Trappe.png" />
                               </image>
                           </ImageView>
                           <HBox prefHeight="34.0" prefWidth="70.0">
@@ -155,12 +160,12 @@
                       </padding>
                   </VBox>
 
-                  <!-- Piège 4 -->
+                  <!-- Magma -->
                   <VBox fx:id="cartePiege4" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
                           <ImageView fx:id="MAGMA" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
-                                  <Image url="@Piege/Inventaire/Barricade.png" />
+                                  <Image url="@Piege/Magma.png" />
                               </image>
                           </ImageView>
                           <HBox prefHeight="34.0" prefWidth="70.0">
@@ -182,12 +187,12 @@
                       </padding>
                   </VBox>
 
-                  <!-- Piège 5 -->
+                  <!-- Tour Archers-->
                   <VBox fx:id="cartePiege5" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
                           <ImageView fx:id="TOUR_ARCHERS" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
-                                  <Image url="@Piege/Squelette.png" />
+                                  <Image url="@Piege/Tour_Archer.png" />
                               </image>
                           </ImageView>
                           <HBox prefHeight="34.0" prefWidth="70.0">
@@ -209,12 +214,12 @@
                       </padding>
                   </VBox>
 
-                  <!-- Piège 6 -->
+                  <!-- Canon -->
                   <VBox fx:id="cartePiege6" prefHeight="100.0" prefWidth="90.0" style="-fx-background-color: #C2B8B8;-fx-background-radius: 15;-fx-border-radius: 15; -fx-padding: 10;">
                       <children>
                           <ImageView fx:id="CANON" fitHeight="69.0" fitWidth="80.0" pickOnBounds="true">
                               <image>
-                                  <Image url="@Piege/Inventaire/Barricade.png" />
+                                  <Image url="@Piege/Canon.png" />
                               </image>
                           </ImageView>
                           <HBox prefHeight="34.0" prefWidth="70.0">
