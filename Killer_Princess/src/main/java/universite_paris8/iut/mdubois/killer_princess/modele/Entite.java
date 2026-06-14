@@ -1,8 +1,8 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
+import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
-
 import java.util.ArrayList;
 
 public abstract class Entite {
@@ -11,6 +11,7 @@ public abstract class Entite {
     private DoubleProperty xProp; //x =  droite gauche en deplacement
     private DoubleProperty yProp; //y = haut bas en deplacement
     private Carte carte;
+    private BooleanProperty attaqueProperty;
     //private int ptVie;
     private double vitesse; // a voir si certain vont plus vite ex rat plus rapide que soldat ??
     private int hautEntit = 40;
@@ -37,6 +38,7 @@ public abstract class Entite {
         this.vitesse=vitesse;
         this.partie=partie;
     }
+    // mouvement hitboxObst
 
     public void deplacement(double deplaX, double deplaY){
         double nextPosiX=getX()+vitesse*deplaX;
@@ -96,11 +98,43 @@ public abstract class Entite {
         else {
             gererCollision();
         }
-//        if (attaque){
-//            attaque();
-//        }
+        if (attaque){
+            attaque();
+        }
         deplacement(deplX, deplY);
     }
+
+
+    //  Attaque de l'ennemie (spécifiquement à barricade)
+    public void attaque() {
+        deplX = 0;
+        deplY = 0;
+
+        if (piegeCible instanceof BarricadeBois) {
+            BarricadeBois barricade = (BarricadeBois) piegeCible;
+            if (temps == 60){
+                System.out.println("Attaque du chevalier");
+                barricade.pdvPerdus(5);
+                enleviePointDeVie(barricade.getDegat());
+                System.out.println("Barricade blesse ennemie");
+                temps = 0;
+            }
+            else
+                temps += 1;
+            if (barricade.getVie() <= 0) {
+                partie.getListePieges().remove(barricade);
+                System.out.println("Barricade détruite");
+                attaque.set(true);
+            }
+        }
+
+    }
+    // l'ennemie perd des points de vie
+    public void enleviePointDeVie(int degat){
+        vie = vie - degat;
+    }
+
+
 
     private void gererCollision(){
         double nextX= getX()+(deplX*getVitesse());
@@ -134,12 +168,20 @@ public abstract class Entite {
     public double getY(){
         return getYProp().getValue();
     }
+
     public DoubleProperty getXProp(){
         return xProp;
     }
 
     public DoubleProperty getYProp(){
         return yProp;
+    }
+
+    public void setX(double x){
+        xProp.set(x);
+    }
+    public void setY(double y){
+        yProp.set(y);
     }
 
     public double getVitesse(){

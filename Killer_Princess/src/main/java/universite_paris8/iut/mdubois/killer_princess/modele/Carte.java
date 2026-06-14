@@ -2,8 +2,9 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.FXCollections;
 import javafx.geometry.Rectangle2D;
-
+import java.util.ArrayList;
 import java.util.*;
 
 public class Carte {
@@ -17,8 +18,8 @@ public class Carte {
 
     public Carte(){
         tailleTuile= 32;
-        listHitBox= new ArrayList<>();
-        listPiegeHitBox= new ArrayList<>();
+        listHitBox = new ArrayList<>();
+        listPiegeHitBox = new ArrayList<>();
         listeAdj= new HashMap<>();
         obstacles= FXCollections.observableArrayList();
 
@@ -294,25 +295,39 @@ public class Carte {
         return 0;
     }
 
-//    public int getLigneId(int id){
-//        for(int i = 0; i < carte.length; i++){
-//            for(int j = 0; j < carte[0].length ; j++){
-//                if (carte[i][j] == id) {
-//                    return i;
-//                }
-//            }
-//        }
-//        return -1;
-//    }
-//
-//    public int getColId(int id){
-//        for(int i = 0; i < carte.length; i++){
-//            for(int j = 0; j < carte[0].length ; j++){
-//                if (carte[i][j] == id) {
-//                    return j;
-//                }
-//            }
-//        }
-//        return -1;
-//    }
+    public int getLigneId(int id){
+        for(int i = 0; i < carte.length; i++){
+            for(int j = 0; j < carte[0].length ; j++){
+                if (carte[i][j] == id) {
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
+    public int getColId(int id){
+        for(int i = 0; i < carte.length; i++){
+            for(int j = 0; j < carte[0].length ; j++){
+                if (carte[i][j] == id) {
+                    return j;
+                }
+            }
+        }
+        return -1;
+    }
+    public boolean peutPoserPiege(double pixelX, double pixelY) {
+        //Convertit les pixels en index de case (ligne/colonne)
+        int col = (int) (pixelX / tailleTuile);
+        int lig = (int) (pixelY / tailleTuile);
+
+        //on vérifie qu'on ne clique pas en dehors des limites de la carte
+        if (lig >= 0 && lig < carte.length && col >= 0 && col < carte[0].length) {
+            int idTuile = carte[lig][col];
+
+            //UNIQUEMENT sur l'herbe
+            return idTuile == 12;
+        }
+        return false; // Hors de la carte = interdit
+    }
 }

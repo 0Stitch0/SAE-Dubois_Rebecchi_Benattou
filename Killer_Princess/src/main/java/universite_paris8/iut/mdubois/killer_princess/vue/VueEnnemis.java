@@ -1,28 +1,34 @@
 package universite_paris8.iut.mdubois.killer_princess.vue;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
+import universite_paris8.iut.mdubois.killer_princess.modele.Ennemi;
 
 import java.net.URL;
 import java.util.HashMap;
 
 public class VueEnnemis {
-    private HashMap<Integer, Image> imageEn;
-    @FXML
-    private Pane paneEntitee;
-    private ImageView imageViewsEn;
+    private HashMap<String, Image> ennemieRun;
+    private HashMap<String, Image> ennemieAttaque;
+    @FXML private Pane paneEntitee;
+    //private ImageView imageViewsEn;
+    private HashMap<Ennemi, ImageView> imagesEnnemies = new HashMap<>();
 
     public VueEnnemis(Pane paneEnnemie){
-        imageEn = new HashMap<>();
-        this.paneEntitee= paneEntitee;
-        this.imageViewsEn = new ImageView();
-        imageViewsEn.setFitHeight(35);
-        imageViewsEn.setFitWidth(32);
-        paneEnnemie.getChildren().add(imageViewsEn);
+        ennemieRun = new HashMap<>();
+        ennemieAttaque = new HashMap<>();
+
+        this.paneEntitee = paneEnnemie;
+//        this.imageViewsEn = new ImageView();
+//        imageViewsEn.setFitHeight(35);
+//        imageViewsEn.setFitWidth(32);
+//        paneEnnemie.getChildren().add(imageViewsEn);
         initializeEnnemis();
-        affichageEn(40); //image de base où il fait rien
+        //affichageEn(40);
     }
 
     //sencé recup le chemin
@@ -35,10 +41,16 @@ public class VueEnnemis {
         return new Image(urlIm.toString());
     }
 
-    public void ajoutPoses(int id, String chemin){
+    public void ennemieRun(String id, String chemin){
         Image image = creerImage(chemin);
         if(image != null){
-            imageEn.put(id, image);
+            ennemieRun.put(id, image);
+        }
+    }
+    public void ennemieAttaque(String id, String chemin){
+        Image image = creerImage(chemin);
+        if(image != null){
+            ennemieAttaque.put(id, image);
         }
     }
 
@@ -49,18 +61,82 @@ public class VueEnnemis {
 
     //va chercher les images dans ressources
     public void initializeEnnemis(){
-        ajoutPoses(40,"/universite_paris8/iut/mdubois/killer_princess/Ennemie/chevalierTest.png");
+        ennemieRun("CHEVALIER","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
+        ennemieRun("RAT","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
+        ennemieRun("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
+        ennemieRun("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Run.gif");
+
+        ennemieAttaque("CHEVALIER","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
+        ennemieAttaque("RAT","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
+        ennemieAttaque("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
+        ennemieAttaque("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Warrior_Blue_Attack.gif");
     }
 
+    // Change le gifs de l'ennemie en attaque
+    public void imageEnnemieEnAttaque(Ennemi ennemi){
+        ImageView image = imagesEnnemies.get(ennemi);
+        Image gif = ennemieAttaque.get(ennemi.getNom());
+        image.setImage(gif);
+    }
+
+    // Change le gifs de l'ennemie en run
+    public void imageEnnemieEnRun(Ennemi ennemi){
+        ImageView image = imagesEnnemies.get(ennemi);
+        Image gif = ennemieRun.get(ennemi.getNom());
+        image.setImage(gif);
+    }
+
+    //
+
     //affiche les images via leurs id
-    public void affichageEn(int id){
+    /*public void affichageEn(int id){
         Image nouvIm = imageEn.get(id);
         if(nouvIm != null){
             imageViewsEn.setImage(nouvIm);
         }
-    }
+    }*/
 
-    public ImageView getImageViewsEn(){
-        return imageViewsEn;
+//    public ImageView getImageViewsEn(){
+//        return imageViewsEn;
+//    }
+
+    public void creerVuePourEnnemi(Ennemi monstre) {
+        VBox conteneurMonstre = new VBox(2);
+
+        ProgressBar barreDeVie = new ProgressBar();
+        barreDeVie.setPrefWidth(32);
+        barreDeVie.setPrefHeight(10);
+
+        // décalage de la barre de vie pour l'ennemi
+        barreDeVie.setTranslateX(15);
+        barreDeVie.setTranslateY(15);
+
+        barreDeVie.progressProperty().bind(
+                monstre.pdvProperty().divide((double) monstre.getVie())
+        );
+
+        barreDeVie.setStyle("-fx-accent: red;");
+
+        ImageView imageViewsEn = new ImageView();
+        imagesEnnemies.put(monstre, imageViewsEn);
+        imageViewsEn.setFitHeight(64);
+        imageViewsEn.setFitWidth(62);
+
+        conteneurMonstre.getChildren().addAll(barreDeVie, imageViewsEn);
+        System.out.println(monstre.getNom());
+
+        // Changer selon run ou attaque
+        Image texture = ennemieRun.get(monstre.getNom());
+        if (texture != null) {
+            imageViewsEn.setImage(texture);
+        }
+
+        conteneurMonstre.layoutXProperty().bind(monstre.getXProp());
+        conteneurMonstre.layoutYProperty().bind(monstre.getYProp());
+
+        // Car image ennemie trop bas
+        conteneurMonstre.setTranslateY(-32);
+
+        this.paneEntitee.getChildren().add(conteneurMonstre);
     }
 }
