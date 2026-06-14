@@ -66,6 +66,10 @@ public class Controleur implements Initializable {
     @FXML private ImageView TOUR_ARCHERS;
     @FXML private ImageView CANON;
     @FXML private BoxBlur blur;
+    @FXML private ImageView nouvelleVague;
+    @FXML private ImageView trois;
+    @FXML private ImageView deux;
+    @FXML private ImageView un;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -145,7 +149,6 @@ public class Controleur implements Initializable {
                 }
             }
         });
-
 
 
         if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
@@ -298,13 +301,28 @@ public class Controleur implements Initializable {
                 if (chronoVagues != null) chronoVagues.stop();
 
                 if (partie.getVague().get() < 4) {
-                    Timeline pauseInterVague = new Timeline(new KeyFrame(
-                            Duration.millis(30000),
-                            event -> {
+                    Timeline pauseInterVague = new Timeline(
+                            new KeyFrame(Duration.seconds(26), event -> {
+                                nouvelleVague.setOpacity(1);
+                            }),
+                            new KeyFrame(Duration.seconds(27), event -> {
+                                nouvelleVague.setOpacity(0);
+                                trois.setOpacity(1);
+                            }),
+                            new KeyFrame(Duration.seconds(28), event -> {
+                                trois.setOpacity(0);
+                                deux.setOpacity(1);
+                            }),
+                            new KeyFrame(Duration.seconds(29), event -> {
+                                deux.setOpacity(0);
+                                un.setOpacity(1);
+                            }),
+                            new KeyFrame(Duration.seconds(30), event -> {
+                                un.setOpacity(0);
                                 partie.passerAVagueSuivante();
                                 boutonTestSpawnClique();
-                            }
-                    ));
+                            })
+                    );
                     pauseInterVague.setCycleCount(1);
                     pauseInterVague.play();
                 } else {
