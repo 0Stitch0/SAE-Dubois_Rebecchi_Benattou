@@ -51,7 +51,7 @@ public class VueCarte {
     //va chercher les image dans ressources
     public void initialaseTuile(){
         ajoutTuile(10,"/universite_paris8/iut/mdubois/killer_princess/Tile/testePierre.png");
-       // ajoutTuile(11,"/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
+        ajoutTuile(100,"/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png");
         ajoutTuile(12,"/universite_paris8/iut/mdubois/killer_princess/Tile/herbe3.png");
         ajoutTuile(13,"/universite_paris8/iut/mdubois/killer_princess/Tile/herbe2.png");
         ajoutTuile(20, "/universite_paris8/iut/mdubois/killer_princess/Obstacle/arbreSeul.png");

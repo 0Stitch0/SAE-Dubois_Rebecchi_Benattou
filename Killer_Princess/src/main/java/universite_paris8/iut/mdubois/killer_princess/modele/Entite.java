@@ -3,6 +3,8 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 
+import java.util.ArrayList;
+
 public abstract class Entite {
 
     private double x, y;
@@ -26,6 +28,7 @@ public abstract class Entite {
     private Piege piegeCible;
     private int directionEsquive, dureeEsquive;
 
+
     //mettre pointdevie
     public Entite(double x, double y, Carte carte, double vitesse, Jeu partie){
         xProp= new SimpleDoubleProperty(x);//quand initial = point depart
@@ -34,11 +37,11 @@ public abstract class Entite {
         this.vitesse=vitesse;
         this.partie=partie;
     }
-    // mouvement hitboxObst
 
     public void deplacement(double deplaX, double deplaY){
         double nextPosiX=getX()+vitesse*deplaX;
         double nextPosiY=getY()+vitesse*deplaY;
+        System.out.println("tentative deplacement : " + nextPosiX + ", " + nextPosiY);
 
         //en X
         if( nextPosiX < minCarteX){
@@ -131,7 +134,6 @@ public abstract class Entite {
     public double getY(){
         return getYProp().getValue();
     }
-
     public DoubleProperty getXProp(){
         return xProp;
     }
