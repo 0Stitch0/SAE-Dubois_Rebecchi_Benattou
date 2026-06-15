@@ -117,8 +117,8 @@ public class VueEnnemis {
                 barreDeVie.setTranslateY(0);
                 break;
             case "GOBELIN":
-                barreDeVie.setTranslateX(25);
-                barreDeVie.setTranslateY(30);
+                barreDeVie.setTranslateX(0);
+                barreDeVie.setTranslateY(10);
                 break;
             case "SHREK":
                 barreDeVie.setTranslateX(12);
