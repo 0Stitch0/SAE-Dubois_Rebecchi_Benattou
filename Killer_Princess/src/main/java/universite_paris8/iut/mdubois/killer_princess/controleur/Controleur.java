@@ -84,19 +84,19 @@ public class Controleur implements Initializable {
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
         spawner = new AppelVagues(partie);
-        this.vuePiege = new VuePiege();
-        this.fabriquePiege = new FabriqueInstance(partie);
+        vuePiege = new VuePiege();
+        fabriquePiege = new FabriqueInstance(partie);
         actionSpawn = new Timeline();
         pauseInterVague = new Timeline();
         blur = new BoxBlur();
-       this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
-
         gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
+        inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
+
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
 
         panneauTuile.setPickOnBounds(true);
-        panneauTuile.setMinSize(960, 672); // 30 colonnes x 21 lignes en 32px
+        panneauTuile.setMinSize(960, 740); // 30 colonnes x 21 lignes en 32px
 
         if (paneEntitee != null) {
             paneEntitee.setPickOnBounds(false);
@@ -154,7 +154,6 @@ public class Controleur implements Initializable {
         if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
             boutonTestSpawnClique();
         }
-
         // Hover sur les cartes
         Style.styleCarteHover(cartePiege1);
         Style.styleCarteHover(cartePiege2);
@@ -162,7 +161,6 @@ public class Controleur implements Initializable {
         Style.styleCarteHover(cartePiege4);
         Style.styleCarteHover(cartePiege5);
         Style.styleCarteHover(cartePiege6);
-
         // Hover menu Bouton
         Style.styleMenuBouton(iconMenu);
         Style.styleMenuBouton(iconPause);
@@ -183,7 +181,6 @@ public class Controleur implements Initializable {
         paneEntitee.setEffect(blur);
         inventaire.setEffect(blur);
         top.setEffect(blur);
-
         menuJeu.setOpacity(1);
         menuJeu.setMouseTransparent(false);
         top.setMouseTransparent(true);
@@ -230,8 +227,8 @@ public class Controleur implements Initializable {
     }
 
     private void initAnimation() {
-        gameLoop = new Timeline();
-        temps = 0;
+        gameLoop= new Timeline();
+        temps= 0;
         gameLoop.setCycleCount(Timeline.INDEFINITE);
 
         KeyFrame kf = new KeyFrame(
@@ -278,7 +275,6 @@ public class Controleur implements Initializable {
             return;
         }
         System.out.println("La vague commence !");
-
         KeyFrame actionSpawn = new KeyFrame(
                 Duration.millis(1500),
                 event -> gererApparitionEnnemi()
@@ -286,17 +282,14 @@ public class Controleur implements Initializable {
         chronoVagues = new Timeline(actionSpawn);
         int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
         chronoVagues.setCycleCount(nbGroupesDansLaVague);
-
         chronoVagues.play();
     }
 
     private void gererApparitionEnnemi() {
         if(!partie.estPartieGagnee()){
             this.spawner.spawnUnGroupe(); // plus besoin de récupérer la liste
-
             if (partie.getGestionnaireVagues().vagueTerminee()) {
                 if (chronoVagues != null) chronoVagues.stop();
-
                 if (partie.getVague().get() < 4) {
                     Timeline pauseInterVague = new Timeline(
                             new KeyFrame(Duration.seconds(26), event -> {

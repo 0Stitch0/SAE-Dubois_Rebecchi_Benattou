@@ -16,32 +16,27 @@ public class AppelVagues {
     }
 
     public ArrayList<Ennemi> spawnUnGroupe() {
-        GroupeParVague groupeMetier = partie.getGestionnaireVagues().getVagueActuelle().appelrochainGroupe();
+        GroupeParVague groupeMetier= partie.getGestionnaireVagues().getVagueActuelle().appelrochainGroupe();
 
-        if (groupeMetier == null) {
-            if (gestionnaireVagues.vagueTerminee()) {
+        if(groupeMetier== null){
+            if(gestionnaireVagues.vagueTerminee()){
                 gestionnaireVagues.vagueSuivante();
             }
             return null;
         }
+        ArrayList<Ennemi> ennemisCrees= new ArrayList<>();
 
-        ArrayList<Ennemi> ennemisCrees = new ArrayList<>();
-
-        for (String type : groupeMetier.getTypesEnnemis()) {
-            int minLigne = 1;
-            int maxLigne = 19;
-            int caseDepartY = minLigne + (int) (Math.random() * ((maxLigne - minLigne) + 1));
-
-            int caseDepartX = 29;
-            int tailleTuile = 32;
-
-            // Conversion en pixels
-            int pixelX = caseDepartX * tailleTuile;
-            int pixelY = caseDepartY * tailleTuile;
-
-            Ennemi nouveau = fabriqueEnnemis.creerInstanceEnnemi(type, pixelX, pixelY);
+        for(String type : groupeMetier.getTypesEnnemis()){
+            int minLigne= 0;
+            int maxLigne= 18;
+            int caseDepartY= minLigne+(int)(Math.random()*((maxLigne-minLigne)+1));
+            int caseDepartX= 29;
+            int tailleTuile= 32;
+            // conv en pixels
+            int pixelX= caseDepartX*tailleTuile;
+            int pixelY= caseDepartY*tailleTuile;
+            Ennemi nouveau= fabriqueEnnemis.creerInstanceEnnemi(type, pixelX, pixelY);
             partie.ajouterEnnemi(nouveau);
-
             ennemisCrees.add(nouveau);
         }
         return ennemisCrees;

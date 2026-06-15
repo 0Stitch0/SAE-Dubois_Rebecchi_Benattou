@@ -14,8 +14,8 @@ public abstract class Entite {
     private IntegerProperty pdv;
     private String nom;
     private double vitesse; // a voir si certain vont plus vite ex rat plus rapide que soldat ??
-    private int hautEntit = 30;
-    private int largEntit = 25;
+    private int hautEntit = 32;
+    private int largEntit = 32;
     private final int minCarteX=0;
     private final int maxCarteX=1000;
     private final int minCarteY=0;
@@ -148,7 +148,7 @@ public abstract class Entite {
         int col= (int) (nextX/32);
         int lig= (int) (nextY/32);
 
-        if (carte.estObstacle(nextX, nextY, 25, 40)) {
+        if (carte.estObstacle(nextX, nextY, 32, 32)) {
             declencherEsquive();
         }
         for (Piege piege: partie.getListePieges()) {
