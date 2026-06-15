@@ -14,8 +14,8 @@ public abstract class Entite {
     private IntegerProperty pdv;
     private String nom;
     private double vitesse; // a voir si certain vont plus vite ex rat plus rapide que soldat ??
-    private int hautEntit = 40;
-    private int largEntit = 30;
+    private int hautEntit = 30;
+    private int largEntit = 25;
     private final int minCarteX=0;
     private final int maxCarteX=1000;
     private final int minCarteY=0;
@@ -31,10 +31,9 @@ public abstract class Entite {
 
 
     //mettre pointdevie
-    public Entite(double x, double y, double vitesse, Jeu partie, int vie, int degats, String nom, int prime) {
+    public Entite(double x, double y, double vitesse, Carte carte, Jeu partie, int vie, int degats, String nom, int prime) {
         xProp= new SimpleDoubleProperty(x);//quand initial = point depart
         yProp=new SimpleDoubleProperty(y);
-        this.carte=carte;
         this.vitesse=vitesse;
         this.partie=partie;
         this.vie = vie;

@@ -43,9 +43,11 @@ public class Bfs {
                     this.parcours.add(sVoisin);
                     this.predecesseurs.put(sVoisin, sCourant);
                     fifo.add(sVoisin);
+
                 }
             }
         }
+
     }
 
     ///retour liste donne suite des somm depuis al cible jusqu'a a la cible
