@@ -1,6 +1,4 @@
-package universite_paris8.iut.mdubois.killer_princess.controleur;
-
-import universite_paris8.iut.mdubois.killer_princess.modele.*;
+package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import java.util.ArrayList;
 

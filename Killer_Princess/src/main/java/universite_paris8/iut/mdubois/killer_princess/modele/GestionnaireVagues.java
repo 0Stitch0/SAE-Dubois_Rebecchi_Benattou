@@ -15,17 +15,27 @@ public class GestionnaireVagues {
         return this.vagues;
     }
 
+    //Génère les ennemis qui vont spawn dans l'ordre qu'on veut
     public void genererVagues() {
+        //Crée une vague
         Vague v1 = new Vague(1);
+
+        //Crée le nombre de Groupe de vagues qu'on veut
         GroupeParVague g1 = new GroupeParVague();
         GroupeParVague g2 = new GroupeParVague();
+
+        //Ajoute les ennemis et leur nombre à notre guise
         g1.ajouterEnnemi("GOBELIN",3);
         g2.ajouterEnnemi("GOBELIN",2);
         g2.ajouterEnnemi("CHEVALIER",2);
+
+        //Ajoute chaque groupes à la vague créée
         v1.ajouterGroupe(g1);
         v1.ajouterGroupe(g2);
-        this.vagues.add(v1);
+        this.vagues.add(v1);    //ajoute la vague créée à la liste des vagues du Gestionnaire de vagues
 
+
+        //La même chose pour les autres vagues
         Vague v2 = new Vague(2);
         GroupeParVague g3 = new GroupeParVague();
         GroupeParVague g4 = new GroupeParVague();
@@ -56,26 +66,15 @@ public class GestionnaireVagues {
         g1.ajouterEnnemi("INVINCIBLE", 1);
         v4.ajouterGroupe(g8);
         v4.ajouterGroupe(g9);
+        v4.ajouterGroupe(g10);
         this.vagues.add(v4);
 
         //CHARMANT et INVINCIBLE
     }
 
-    /*public boolean vagueTerminee(){
-        Vague v = this.vagues.get(vagueActuelle);
-        return v.getEnnemis().size()==ennemiActuelle;
-    }
-
-    public void vagueSuivante(){
-        if(vagueTerminee()){
-            this.vagueActuelle++;
-            this.ennemiActuelle=0;
-        }
-    }*/
-
     public Vague getVagueActuelle() {
         if (this.vagueActuelle >= this.vagues.size()) {
-            return this.vagues.get(this.vagues.size() - 1);
+            return this.vagues.get(this.vagues.size());
         }
         return this.vagues.get(this.vagueActuelle);
     }
@@ -87,7 +86,7 @@ public class GestionnaireVagues {
 
     public void vagueSuivante() {
         if (vagueTerminee()) {
-            if (this.vagueActuelle < this.vagues.size() - 1) {
+            if (this.vagueActuelle < this.vagues.size()) {
                 this.vagueActuelle++;
             }
         }
