@@ -121,8 +121,8 @@ public class VueEnnemis {
                 barreDeVie.setTranslateY(10);
                 break;
             case "SHREK":
-                barreDeVie.setTranslateX(12);
-                barreDeVie.setTranslateY(7);
+                barreDeVie.setTranslateX(0);
+                barreDeVie.setTranslateY(0);
                 break;
             case "PRINCE":
                 barreDeVie.setTranslateX(0);
@@ -157,9 +157,9 @@ public class VueEnnemis {
                 imageViewsEn.setFitWidth(32);
                 imageViewsEn.setFitHeight(34);
                 break;
-            case "SHREK":
-                imageViewsEn.setFitWidth(52);
-                imageViewsEn.setFitHeight(54);
+            case "SHREK"://revoir taille si possible
+                imageViewsEn.setFitWidth(32);
+                imageViewsEn.setFitHeight(34);
                 break;
             case "PRINCE":
                 imageViewsEn.setFitWidth(32);
