@@ -14,13 +14,14 @@ public class AppelVagues {
     }
 
     public ArrayList<Ennemi> spawnUnGroupe() {
-        GroupeParVague groupeMetier = partie.getGestionnaireVagues().getVagueActuelle().appelrochainGroupe();
+        GroupeParVague groupeMetier = partie.getGestionnaireVagues().getVagueActuelle().appelrochainGroupe();       //cherche le groupe de la vague actuelle de la classe Jeu
 
-        if (groupeMetier == null) {
+        //Si le groupe est null
+        if (groupeMetier == null) {     //et que la vague est finie, on passe à la vague suivante
             if (gestionnaireVagues.vagueTerminee()) {
                 gestionnaireVagues.vagueSuivante();
             }
-            return null;
+            return null;    //on retourne null dans tous les cas
         }
 
         ArrayList<Ennemi> ennemisCrees = new ArrayList<>();

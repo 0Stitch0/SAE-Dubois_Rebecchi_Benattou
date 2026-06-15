@@ -288,7 +288,7 @@ public class Controleur implements Initializable {
 
     private void gererApparitionEnnemi() {
         if(!partie.estPartieGagnee()){      //Si la partie n'est toujours pas gagnée/perdue
-            this.spawner.spawnUnGroupe(); //Appel la méthode qui initialise les ennemis par Groupe
+            this.spawner.spawnUnGroupe();   //Appel la méthode qui initialise les ennemis par Groupe
 
             if (partie.getGestionnaireVagues().vagueTerminee()) {   //si  la vague est terminée
                 if (chronoVagues != null) {
