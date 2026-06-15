@@ -1,8 +1,0 @@
-package universite_paris8.iut.mdubois.killer_princess.modele;
-
-public class Rat extends Ennemi {
-
-    public Rat(Jeu partie, int x, int y) {
-        super(x, y , 2, partie, 15, 4, "RAT", 15 );
-    }
-}

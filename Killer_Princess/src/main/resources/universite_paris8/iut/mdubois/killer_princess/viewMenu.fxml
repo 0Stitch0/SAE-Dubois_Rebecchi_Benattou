@@ -31,7 +31,7 @@
             <ImageView fx:id="start" fitHeight="87.0" fitWidth="159.0" onMouseClicked="#startGame" preserveRatio="true">
                 <Image url="@Menu/Start.png" />
             </ImageView>
-            <ImageView fx:id="how" fitHeight="121.0" fitWidth="340.0" onMouseClicked="#howToPlay" preserveRatio="true">
+            <ImageView fx:id="survieMode" onMouseClicked="#survieMode" fitHeight="121.0" fitWidth="340.0" preserveRatio="true">
                 <Image url="@Menu/SurvivalMode.png" />
             </ImageView>
             <ImageView fx:id="settings" onMouseClicked="#settings" fitHeight="97.0" fitWidth="208.0"  preserveRatio="true">

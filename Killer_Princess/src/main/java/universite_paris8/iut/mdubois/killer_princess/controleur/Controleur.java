@@ -150,9 +150,17 @@ public class Controleur implements Initializable {
                 }
             }
         });
-        this.spawner = new AppelVagues(partie);
-        if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
-            boutonTestSpawnClique();
+
+        // mode normal avec des vagues
+        if (!ControleurMenu.survie){
+            this.spawner = new AppelVagues(partie);
+            if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
+                boutonTestSpawnClique();
+            }
+        }
+        // survie mode
+        else{
+
         }
 
         // Hover sur les cartes
