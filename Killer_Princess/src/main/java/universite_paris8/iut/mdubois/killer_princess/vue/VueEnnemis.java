@@ -125,8 +125,8 @@ public class VueEnnemis {
                 barreDeVie.setTranslateY(7);
                 break;
             case "PRINCE":
-                barreDeVie.setTranslateX(22);
-                barreDeVie.setTranslateY(32);
+                barreDeVie.setTranslateX(0);
+                barreDeVie.setTranslateY(0);
                 break;
             case "INVINCIBLE":
                 barreDeVie.setTranslateX(0);
@@ -162,8 +162,8 @@ public class VueEnnemis {
                 imageViewsEn.setFitHeight(54);
                 break;
             case "PRINCE":
-                imageViewsEn.setFitWidth(80);
-                imageViewsEn.setFitHeight(90);
+                imageViewsEn.setFitWidth(32);
+                imageViewsEn.setFitHeight(34);
                 break;
             case "INVINCIBLE":
                 imageViewsEn.setFitWidth(32);
