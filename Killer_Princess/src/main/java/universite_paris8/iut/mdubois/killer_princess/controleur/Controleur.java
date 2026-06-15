@@ -172,7 +172,9 @@ public class Controleur implements Initializable {
 
     @FXML
     public void Dragon(){
-        partie.declencherBouleDeFeu();
+        if(!isPaused) {
+            partie.declencherBouleDeFeu();
+        }
     }
 
     // Menu du Jeu
