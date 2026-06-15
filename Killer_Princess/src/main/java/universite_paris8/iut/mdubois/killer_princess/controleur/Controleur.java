@@ -69,6 +69,8 @@ public class Controleur implements Initializable {
     @FXML private ImageView trois;
     @FXML private ImageView deux;
     @FXML private ImageView un;
+    @FXML private StackPane ecranFinPartie;
+    @FXML private Label texteFin;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -250,16 +252,22 @@ public class Controleur implements Initializable {
                     }
                     else{
                         if(partie.estPartiePerdue()){
-                            System.out.println("perdu !");
+                            affichageFinPartie("Game Over");
                         }
                         else {
-                            System.out.println("gagné !");
+                            affichageFinPartie("WINNER");
                         }
                         finPartie();
                     }
                 })
         );
         gameLoop.getKeyFrames().add(kf);
+    }
+
+    public void affichageFinPartie(String texte) {
+        menuJeu();
+        this.texteFin.setText(texte);
+        menuJeu.getChildren().add(texteFin);
     }
 
     @FXML

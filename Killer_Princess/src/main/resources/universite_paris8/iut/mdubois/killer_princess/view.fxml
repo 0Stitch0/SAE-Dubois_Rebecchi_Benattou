@@ -281,4 +281,9 @@
           </HBox>
       </StackPane>
    </bottom>
+    <StackPane fx:id="ecranFinPartie" opacity="0.0" mouseTransparent="true" prefHeight="672.0" prefWidth="960.0" style="-fx-font-size: 40px; -fx-font-weight: bold;">
+        <children>
+            <Label fx:id="texteFin" style="-fx-font-size: 50px; -fx-text-fill: white; -fx-font-weight: bold;" translateX="350" translateY="80"/>
+        </children>
+    </StackPane>
 </BorderPane>
