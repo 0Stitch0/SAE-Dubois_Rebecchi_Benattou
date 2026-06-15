@@ -147,6 +147,9 @@ public class Controleur implements Initializable {
         if(this.partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
             SpawnVagues();
         }
+        else{
+            System.out.println("perdu !");
+        }
 
         // Hover sur les cartes
         Style.styleCarteHover(cartePiege1);
@@ -237,8 +240,21 @@ public class Controleur implements Initializable {
              Duration.seconds(0.017),
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
-                    partie.mettreAJour();
-                    temps++;
+
+                    //met à jour la partie si elle n'est toujours pas gagnée ou perdue
+                    if (!partie.estPartiePerdue() && !partie.estPartieGagnee()) {
+                        partie.mettreAJour();
+                        temps++;
+                    }
+                    else{
+                        if(partie.estPartiePerdue()){
+                            System.out.println("perdu !");
+                        }
+                        else {
+                            System.out.println("gagné !");
+                        }
+                        finPartie();
+                    }
                 })
         );
         gameLoop.getKeyFrames().add(kf);
@@ -248,6 +264,13 @@ public class Controleur implements Initializable {
     public void basculerPause(){
         Son.bruitageSelection();
         switchPause();
+    }
+
+    public void finPartie(){
+        gameLoop.stop();
+        chronoVagues.stop();
+        actionSpawn.stop();
+        pauseInterVague.stop();
     }
 
     //change l'état du jeu en pause/play
@@ -292,17 +315,16 @@ public class Controleur implements Initializable {
     }
 
     private void gererApparitionEnnemi() {
-        if(!partie.estPartieGagnee()){      //Si la partie n'est toujours pas gagnée/perdue
             this.spawner.spawnUnGroupe();   //Appel la méthode qui initialise les ennemis par Groupe
 
-            if (partie.getGestionnaireVagues().vagueTerminee()) {   //si  la vague est terminée
+        if (partie.getGestionnaireVagues().vagueTerminee()) {   //si  la vague est terminée
                 if (chronoVagues != null) {
                     chronoVagues.stop();
                 }
 
                 if (partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {      //Si le nombre de vagues final n'est pas atteint
                     //Timers pour l'affichage du décompte juste avant la vague
-                    Timeline pauseInterVague = new Timeline(
+                    this.pauseInterVague = new Timeline(
                             new KeyFrame(Duration.seconds(26), event -> {
                                 nouvelleVague.setOpacity(1);
                             }),
@@ -327,11 +349,10 @@ public class Controleur implements Initializable {
                     );
                     pauseInterVague.setCycleCount(1);       //programme le timer de pause entre vagues pour se lancer qu'une seule fois
                     pauseInterVague.play();         //appelle le timer
-                } else{
+                } else {
                     System.out.println("Victoire !");
                     chronoVagues.stop();
                 }
             }
-        }
     }
 }

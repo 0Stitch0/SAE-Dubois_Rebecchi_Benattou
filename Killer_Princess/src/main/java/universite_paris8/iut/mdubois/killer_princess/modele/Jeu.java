@@ -6,6 +6,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class Jeu {
+    private static int x_Porte=2*32;
+    private static int y_Porte=10*32;
     private IntegerProperty or;
     private ObservableList<Piege> listePieges;
     private ObservableList<Ennemi> listeEnnemis;
@@ -92,6 +94,8 @@ public class Jeu {
                 }
             }
         }
+
+        //System.out.println(carte.trouverTuile(100));
         //pour les pièges
         for (int i = 0; i < listePieges.size(); i++) {
             Piege p = listePieges.get(i);
@@ -138,14 +142,14 @@ public class Jeu {
 
     public void declencherBouleDeFeu() {
         //S'il y a un ennemi en jeu et que le nombre d'ennemis tués est supérieur à 5
-        if (!this.listeEnnemis.isEmpty() && ennemisTues>=5) {
+        if (!this.listeEnnemis.isEmpty() /*&& ennemisTues>=5*/) {
             Ennemi plusProche = null;
             double distanceMin = Double.MAX_VALUE;
 
             //Calcul de distance de chaque ennemi par Théorème de Pythagore (a^2 + b^2 = c^2)
             for (Ennemi e : this.listeEnnemis) {
-                double dx = e.getX() - (3 * 32);        //a --> distance entre le x de l'ennemi et celui de la porte
-                double dy = e.getY() - (11 * 32);       //b --> distance entre le y de l'ennemi et celui de la porte
+                double dx = e.getX() - x_Porte;        //a --> distance entre le x de l'ennemi et celui de la porte
+                double dy = e.getY() - y_Porte;       //b --> distance entre le y de l'ennemi et celui de la porte
                 double distance = Math.sqrt(dx * dx + dy * dy);     //c --> distance réelle entre l'ennemi et la porte
 
                 //change l'ennemi le plus proche si sa distance est moins élevée
@@ -159,7 +163,7 @@ public class Jeu {
             if (plusProche != null) {
                 //On le "tue" en le retirant directement de la liste d'ennemis
                 this.listeEnnemis.remove(plusProche);
-
+                System.out.println(plusProche.getX() + "y = " + plusProche.getY());
                 ajouterOr(plusProche.getPrime());       //on gagne l'argent de sa prime
                 this.ennemisTues = 0;       //on remet le compteur d'ennemis tués à 0
             }
@@ -175,9 +179,16 @@ public class Jeu {
         return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() /*&& this.listeEnnemis.isEmpty()*/;
     }
 
-    /*public boolean estPartiePerdue() {
-        return this.listeEnnemis;
-    }*/
+    public boolean estPartiePerdue() {
+        if(listeEnnemis!=null){
+            for(Ennemi e : listeEnnemis){
+                if(e.getX() == x_Porte && e.getY()==y_Porte){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
 
 
