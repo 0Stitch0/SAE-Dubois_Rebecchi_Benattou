@@ -27,6 +27,24 @@ public class FabriqueInstance {
         }
     }
 
+    // Pour le mode Survie car choisit aléatoire appelé par le controleur
+    public String retournerStringEnnemi (int chiffre){
+        switch (chiffre) {
+            case 1:
+                return "GOBELIN";
+            case 2:
+                return "CHEVALIER";
+            case 3:
+                return "SHREK";
+            case 4:
+                return "PRINCE";
+            case 5:
+                return "INVINCIBLE";
+            default:
+                return null;
+        }
+    }
+
     public Ennemi creerInstanceEnnemi(String type, int x, int y) {
         switch (type) {
             case "GOBELIN":

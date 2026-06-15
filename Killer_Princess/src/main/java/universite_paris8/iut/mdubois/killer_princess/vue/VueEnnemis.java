@@ -147,7 +147,7 @@ public class VueEnnemis {
         ImageView imageViewsEn = new ImageView();
         imagesEnnemies.put(monstre, imageViewsEn);
 
-        // Taille différentes des images selon les perso
+        // Ajustement de la barre selon l'ennemie
         switch (monstre.getNom()) {
             case "CHEVALIER":
                 imageViewsEn.setFitWidth(72);

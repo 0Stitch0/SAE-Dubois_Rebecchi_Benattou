@@ -1,5 +1,6 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
+import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.ListChangeListener;
@@ -36,12 +37,14 @@ public class Controleur implements Initializable {
     private boolean isPaused = false;
     private ArrayList<Entite> listEntite;
     private FabriqueInstance fabriquePiege;
+    private FabriqueInstance creationEnnemi;
     private Jeu partie;
     private AppelVagues spawner;
     private Timeline chronoVagues;
     private Timeline actionSpawn;
     private Timeline pauseInterVague;
     private boolean partieTerminee;
+    private boolean defaite = false;
     private  DragAndDrop gnd;
     @FXML BorderPane root;
     @FXML private Pane paneEntitee;
@@ -86,6 +89,7 @@ public class Controleur implements Initializable {
         spawner = new AppelVagues(partie);
         this.vuePiege = new VuePiege();
         this.fabriquePiege = new FabriqueInstance(partie);
+        this.creationEnnemi = new FabriqueInstance(partie);
         actionSpawn = new Timeline();
         pauseInterVague = new Timeline();
         blur = new BoxBlur();
@@ -160,7 +164,7 @@ public class Controleur implements Initializable {
         }
         // survie mode
         else{
-
+            vagueInfini();
         }
 
         // Hover sur les cartes
@@ -281,6 +285,26 @@ public class Controleur implements Initializable {
         return this.isPaused;
     }
 
+    // Mode survie Vague infini
+    public void vagueInfini(){
+        System.out.println("La vague infini commence");
+        chronoVagues = new Timeline(new KeyFrame(Duration.seconds(2), e -> {
+            if(!defaite){
+                int aleatoireEnnemi;
+                int aleatoirePositionY;
+                aleatoireEnnemi = (int) (Math.random() * 5) + 1;
+                aleatoirePositionY = (int) (Math.random() * 19) + 1;
+                String ennemiNom = creationEnnemi.retournerStringEnnemi(aleatoireEnnemi);
+                // 31 est mieux que 32 car ennemie a moitié sur la map
+                Ennemi ennemi = creationEnnemi.creerInstanceEnnemi(ennemiNom, 29 * 31, aleatoirePositionY * 31);
+                partie.ajouterEnnemi(ennemi);
+            }
+        }));
+        chronoVagues.setCycleCount(Timeline.INDEFINITE);
+        chronoVagues.play();
+    }
+
+    // Appel Vague
     public void boutonTestSpawnClique() {
         if (chronoVagues != null && chronoVagues.getStatus() == Timeline.Status.RUNNING) {
             return;
