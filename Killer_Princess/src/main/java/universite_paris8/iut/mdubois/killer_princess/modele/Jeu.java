@@ -6,8 +6,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class Jeu {
-    private static int x_Porte=2*32;
-    private static int y_Porte=10*32;
     private IntegerProperty or;
     private ObservableList<Piege> listePieges;
     private ObservableList<Ennemi> listeEnnemis;
@@ -17,6 +15,9 @@ public class Jeu {
     private GestionnaireVagues gestionnaireVagues;
     private IntegerProperty vague;
     private int ennemisTues;
+    private Case porte;
+    private final int x_Porte;
+    private final int y_Porte;
 
     public Jeu () {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
@@ -26,6 +27,9 @@ public class Jeu {
         this.carte = new Carte();
         this.gestionnaireVagues = new GestionnaireVagues();
         this.ennemisTues = 0;
+        porte = carte.trouverTuile(100);
+        this.x_Porte = porte.getColonne()*32;
+        this.y_Porte = porte.getLigne()*32;
     }
 
     //Vérifie si la case actuelle est déjà occupée par un autre piège
