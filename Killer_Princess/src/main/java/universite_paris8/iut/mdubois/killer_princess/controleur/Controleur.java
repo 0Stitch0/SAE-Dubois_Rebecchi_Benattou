@@ -80,7 +80,7 @@ public class Controleur implements Initializable {
         pauseInterVague = new Timeline();
         blur = new BoxBlur();
         DragAndDrop gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
-        this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
+        //this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
 
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();

@@ -85,7 +85,7 @@ public class GestionnaireVagues {
 
     public void vagueSuivante() {
         if (vagueTerminee()) {
-            if (this.vagueActuelle < this.vagues.size() - 1) {
+            if (this.vagueActuelle < this.vagues.size()) {
                 this.vagueActuelle++;
             }
         }

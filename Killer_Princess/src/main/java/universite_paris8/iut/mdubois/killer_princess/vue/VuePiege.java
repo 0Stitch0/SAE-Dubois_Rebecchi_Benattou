@@ -60,6 +60,7 @@ public class VuePiege {
     }
 
     public void afficherPiegeSurMap(Piege p, String type, Pane pan, GestionnaireClic gestionnaireClic) {
+        //création de l'image du piège en fonction de son type
         ImageView imageSurMap = new ImageView(this.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
@@ -72,13 +73,17 @@ public class VuePiege {
 
         gestionnaireClic.configurerClic(imageSurMap, (int) p.getY() * tailleTuile, (int) p.getX() * tailleTuile, type, p);
 
-        //Création de la barre de vie
+        //Création de la barre de vie seulement pour les pièges destructibles (avec pdv)
         if (p instanceof Destructible) {
             Destructible piegeDestructible = (Destructible) p;
+
+            //création de la barre de vie
             ProgressBar barreDeVie = new ProgressBar();
-            barreDeVie.setPrefWidth(32);
-            barreDeVie.setPrefHeight(10);
-            barreDeVie.setStyle("-fx-accent: #2ecc71;");
+            barreDeVie.setPrefWidth(tailleTuile);    //sa longueur
+            barreDeVie.setPrefHeight(10);   //sa largeur
+            barreDeVie.setStyle("-fx-accent: #2ecc71;");    //sa couleur (verte)
+
+            //on la place sur la même colonne que le piège mais un peu au dessus (de 8px)
             barreDeVie.setLayoutX(p.getX() * tailleTuile);
             barreDeVie.setLayoutY((p.getY() * tailleTuile) - 8);
 
@@ -95,11 +100,13 @@ public class VuePiege {
             //Stockage de la barre de vie dans le piège
             p.getProperties().put("node_barre", barreDeVie);
 
+            //ajout de ma barre de vie au pan
             if (pan != null) {
                 pan.getChildren().add(barreDeVie);
             }
         }
 
+        //ajout du piège au pan
         if (pan != null) {
             pan.getChildren().add(imageSurMap);
         }
@@ -107,16 +114,18 @@ public class VuePiege {
 
     public void supprimerPiegeDeLaMap(Piege p, Pane pan) {
         if (p != null && pan != null) {
+            //rangement de ma barre de vie ET de son image dans son "bagage" personnel
             ImageView imageSurMap = (ImageView) p.getProperties().get("node_image");
             ProgressBar barreDeVie = (ProgressBar) p.getProperties().get("node_barre");
 
+            //surrpime l'image du piège si elle est non nulle
             if (imageSurMap != null) {
                 pan.getChildren().remove(imageSurMap);
             }
+            //surrpime l'image du piège si il en possède une
             if (barreDeVie != null) {
                 pan.getChildren().remove(barreDeVie);
             }
-            System.out.println("Piège nettoyé de la carte.");
         }
     }
 }
