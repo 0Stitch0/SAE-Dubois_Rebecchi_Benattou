@@ -136,6 +136,37 @@ public class Jeu {
     }
 
 
+    public void declencherBouleDeFeu() {
+        //S'il y a un ennemi en jeu et que le nombre d'ennemis tués est supérieur à 5
+        if (!this.listeEnnemis.isEmpty() && ennemisTues>=5) {
+            Ennemi plusProche = null;
+            double distanceMin = Double.MAX_VALUE;
+
+            //Calcul de distance de chaque ennemi par Théorème de Pythagore (a^2 + b^2 = c^2)
+            for (Ennemi e : this.listeEnnemis) {
+                double dx = e.getX() - (3 * 32);        //a --> distance entre le x de l'ennemi et celui de la porte
+                double dy = e.getY() - (11 * 32);       //b --> distance entre le y de l'ennemi et celui de la porte
+                double distance = Math.sqrt(dx * dx + dy * dy);     //c --> distance réelle entre l'ennemi et la porte
+
+                //change l'ennemi le plus proche si sa distance est moins élevée
+                if (distance < distanceMin) {
+                    distanceMin = distance;
+                    plusProche = e;
+                }
+            }
+
+            //Si on a trouvé l'ennemi le plus proche
+            if (plusProche != null) {
+                //On le "tue" en le retirant directement de la liste d'ennemis
+                this.listeEnnemis.remove(plusProche);
+
+                ajouterOr(plusProche.getPrime());       //on gagne l'argent de sa prime
+                this.ennemisTues = 0;       //on remet le compteur d'ennemis tués à 0
+            }
+        }
+    }
+
+
 
 
 

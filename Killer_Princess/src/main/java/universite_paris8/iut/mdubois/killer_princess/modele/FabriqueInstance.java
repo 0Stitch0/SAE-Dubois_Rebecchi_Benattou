@@ -16,8 +16,6 @@ public class FabriqueInstance {
                 return new TourDarchers();
             case "CANON":
                 return new Canon();
-            case "DRAGON":
-                return new Dragon();
             case "MAGMA":
                 return new Magma();
             case "TRAPPE":

@@ -176,6 +176,7 @@ public class VueEnnemis {
         }
 
         conteneurMonstre.getChildren().addAll(barreDeVie, imageViewsEn);
+        monstre.getProperties().put("node_barre", conteneurMonstre);
         System.out.println(monstre.getNom());
 
         // Changer selon run ou attaque
