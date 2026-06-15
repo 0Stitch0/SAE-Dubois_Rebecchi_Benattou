@@ -113,8 +113,8 @@ public class VueEnnemis {
         // Taille différentes des images selon les perso
         switch (monstre.getNom()) {
             case "CHEVALIER":
-                barreDeVie.setTranslateX(20);
-                barreDeVie.setTranslateY(20);
+                barreDeVie.setTranslateX(0);
+                barreDeVie.setTranslateY(0);
                 break;
             case "GOBELIN":
                 barreDeVie.setTranslateX(25);
@@ -150,12 +150,12 @@ public class VueEnnemis {
         // Taille différentes des images selon les perso
         switch (monstre.getNom()) {
             case "CHEVALIER":
-                imageViewsEn.setFitWidth(72);
-                imageViewsEn.setFitHeight(74);
+                imageViewsEn.setFitWidth(32);
+                imageViewsEn.setFitHeight(34);
                 break;
             case "GOBELIN":
-                imageViewsEn.setFitWidth(82);
-                imageViewsEn.setFitHeight(84);
+                imageViewsEn.setFitWidth(32);
+                imageViewsEn.setFitHeight(34);
                 break;
             case "SHREK":
                 imageViewsEn.setFitWidth(52);
@@ -188,7 +188,7 @@ public class VueEnnemis {
         conteneurMonstre.layoutYProperty().bind(monstre.getYProp());
 
         // Car image ennemie trop bas
-        conteneurMonstre.setTranslateY(-32);
+        conteneurMonstre.setTranslateY(-15);
 
         this.paneEntitee.getChildren().add(conteneurMonstre);
     }
