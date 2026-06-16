@@ -176,10 +176,6 @@ public class Controleur implements Initializable {
                 }
             }
         });
-        this.spawner = new AppelVagues(this.partie);
-        if (this.partie.getGestionnaireVagues().getVagueActuelle().getNum() < 4) {
-            SpawnVagues();
-        }
 
         // mode normal avec des vagues
         if (!ControleurMenu.survie){
@@ -294,12 +290,14 @@ public class Controleur implements Initializable {
                         partie.mettreAJour();
                         temps++;
 
-                        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {     //On vérifie si la vague a finie de spawner ET qu'il n'y a plus aucun ennemi
-                            if (!modeRapideDeclenche && partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
-                                System.out.println("Tous les ennemis sont morts ! Passage en mode rapide.");
+                        if(!ControleurMenu.survie) {
+                            if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {     //On vérifie si la vague a finie de spawner ET qu'il n'y a plus aucun ennemi
+                                if (!modeRapideDeclenche && partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
+                                    System.out.println("Tous les ennemis sont morts ! Passage en mode rapide.");
 
-                                modeRapideDeclenche = true; // On verrouille pour ne passer ici qu'UNE seule fois
-                                declencherPauseInterVague(1, 2, 3, 3.5, 4); //Décompte de 3s
+                                    modeRapideDeclenche = true; // On verrouille pour ne passer ici qu'UNE seule fois
+                                    declencherPauseInterVague(1, 2, 3, 3.5, 4); //Décompte de 3s
+                                }
                             }
                         }
                     } else {
