@@ -107,7 +107,9 @@ public class Controleur implements Initializable {
     @FXML
     private StackPane ecranFinPartie;
     @FXML
-    private Label texteFin;
+    private ImageView victoire;
+    @FXML
+    private ImageView perte;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -184,8 +186,6 @@ public class Controleur implements Initializable {
         this.spawner = new AppelVagues(this.partie);
         if (this.partie.getGestionnaireVagues().getVagueActuelle().getNum() < 4) {
             SpawnVagues();
-        } else {
-            System.out.println("perdu !");
         }
 
         // Hover sur les cartes
@@ -288,33 +288,35 @@ public class Controleur implements Initializable {
                         partie.mettreAJour();
                         temps++;
 
-                        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {     //On vérifie si la vague est finie de spawner ET qu'il n'y a plus aucun ennemi
-                            if (!modeRapideDeclenche) {         //On vérifie qu'on n'a pas DÉJÀ enclenché le décompte rapide des 3 secondes
+                        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {     //On vérifie si la vague a finie de spawner ET qu'il n'y a plus aucun ennemi
+                            if (!modeRapideDeclenche && partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
+                                System.out.println("Tous les ennemis sont morts ! Passage en mode rapide.");
 
-                                if (partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
-                                    System.out.println("Tous les ennemis sont morts ! Passage en mode rapide.");
-
-                                    modeRapideDeclenche = true; // On verrouille pour ne passer ici qu'UNE seule fois
-                                    declencherPauseInterVague(1, 2, 3, 3.5, 4); //Décompte de 3s
-                                }
+                                modeRapideDeclenche = true; // On verrouille pour ne passer ici qu'UNE seule fois
+                                declencherPauseInterVague(1, 2, 3, 3.5, 4); //Décompte de 3s
                             }
                         }
                     } else {
+                        ecranFinPartie.setOpacity(1.0);
+                        ecranFinPartie.setMouseTransparent(false);
+
                         if (partie.estPartiePerdue()) {
-                            affichageFinPartie("Game Over");
+                            perte.setOpacity(1);
+                            affichageFinPartie(perte);
                         } else {
-                            affichageFinPartie("WINNER");
+                            victoire.setOpacity(1);
+                            affichageFinPartie(victoire);
                         }
+                        finPartie();
                     }
                 })
         );
         gameLoop.getKeyFrames().add(kf);
     }
 
-    public void affichageFinPartie(String texte) {
+    public void affichageFinPartie(ImageView i) {
         menuJeu();
-        this.texteFin.setText(texte);
-        menuJeu.getChildren().add(texteFin);
+        menuJeu.getChildren().add(i);
     }
 
     @FXML
@@ -392,36 +394,34 @@ public class Controleur implements Initializable {
     }
 
     private void declencherPauseInterVague(double message, double three, double two, double one, double vague) {
-        //Timers pour l'affichage du décompte juste avant la vague
-        this.pauseInterVague = new Timeline(
-                new KeyFrame(Duration.seconds(message), event -> {
-                    nouvelleVague.setOpacity(1);
-                }),
-                new KeyFrame(Duration.seconds(three), event -> {
-                    nouvelleVague.setOpacity(0);
-                    trois.setOpacity(1);
-                }),
-                new KeyFrame(Duration.seconds(two), event -> {
-                    trois.setOpacity(0);
-                    deux.setOpacity(1);
-                }),
-                new KeyFrame(Duration.seconds(one), event -> {
-                    deux.setOpacity(0);
-                    un.setOpacity(1);
-                }),
-                new KeyFrame(Duration.seconds(vague), event -> {
-                    if (this.isPaused) {
-                        return;
-                    }
-                    un.setOpacity(0);
+        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
+            //Timers pour l'affichage du décompte juste avant la vague
+            this.pauseInterVague = new Timeline(
+                    new KeyFrame(Duration.seconds(message), event -> {
+                        nouvelleVague.setOpacity(1);
+                    }),
+                    new KeyFrame(Duration.seconds(three), event -> {
+                        nouvelleVague.setOpacity(0);
+                        trois.setOpacity(1);
+                    }),
+                    new KeyFrame(Duration.seconds(two), event -> {
+                        trois.setOpacity(0);
+                        deux.setOpacity(1);
+                    }),
+                    new KeyFrame(Duration.seconds(one), event -> {
+                        deux.setOpacity(0);
+                        un.setOpacity(1);
+                    }),
+                    new KeyFrame(Duration.seconds(vague), event -> {
+                        un.setOpacity(0);
+                        this.modeRapideDeclenche = false;       //rechanche le boolean pour la prochaine vague
 
-                    this.modeRapideDeclenche = false;       //rechanche le boolean pour la prochaine vague
                         partie.passerAVagueSuivante();      //change la vague de la classe Jeu
                         SpawnVagues();      //rappel la méthode pour initialiser une TimeLine avec la taille du nombre de groupes de la vague suivante
-                })
-        );
-        pauseInterVague.setCycleCount(1);   //programme le timer de pause entre vagues pour se lancer qu'une seule fois
-        pauseInterVague.play();         //lance le timer
-
+                    })
+            );
+            pauseInterVague.setCycleCount(1);   //programme le timer de pause entre vagues pour se lancer qu'une seule fois
+            pauseInterVague.play();         //lance le timer
+        }
     }
 }

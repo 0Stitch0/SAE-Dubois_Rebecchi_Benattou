@@ -73,9 +73,16 @@ public class GestionnaireVagues {
         //CHARMANT et INVINCIBLE
     }
 
-    public Vague getVagueActuelle() {
+    /*public Vague getVagueActuelle() {
         if (this.vagueActuelle >= this.vagues.size()) {
             return this.vagues.get(this.vagues.size());
+        }
+        return this.vagues.get(this.vagueActuelle);
+    }*/
+
+    public Vague getVagueActuelle() {
+        if (this.vagueActuelle >= this.vagues.size()) {
+            return this.vagues.get(this.vagues.size() - 1); // dernière vague
         }
         return this.vagues.get(this.vagueActuelle);
     }
@@ -85,9 +92,17 @@ public class GestionnaireVagues {
         return v.vagueTerminee();
     }
 
-    public void vagueSuivante() {
+    /*public void vagueSuivante() {
         if (vagueTerminee()) {
             if (this.vagueActuelle < this.vagues.size()) {
+                this.vagueActuelle++;
+            }
+        }
+    }*/
+
+    public void vagueSuivante() {
+        if (vagueTerminee()) {
+            if (this.vagueActuelle < this.vagues.size() - 1) {
                 this.vagueActuelle++;
             }
         }
