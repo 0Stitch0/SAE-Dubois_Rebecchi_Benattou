@@ -29,12 +29,13 @@ public class Controleur implements Initializable {
     private int temps;
     private Timeline gameLoop;
     private boolean isPaused = false;
-    private FabriqueInstance fabriquePiege;
+    private FabriqueInstance fabriqueInstance;
     private Jeu partie;
     private AppelVagues spawner;
     private Timeline chronoVagues;
     private Timeline actionSpawn;
     private Timeline pauseInterVague;
+    private boolean defaite = false;
     private DragAndDrop gnd;
     private int numeroMapActuelle = 1;
     private boolean modeRapideDeclenche = false;
@@ -49,17 +50,9 @@ public class Controleur implements Initializable {
     @FXML
     private ImageView returnMenu;
     @FXML
-    private ImageView settings;
-    @FXML
     private ImageView backToMenu;
     @FXML
     private ImageView restartGame;
-    @FXML
-    private Pane settingsMenu;
-    @FXML
-    private Slider sliderMusique;
-    @FXML
-    private ToggleSwitch switchSon;
     @FXML
     private StackPane inventaire;
     @FXML
@@ -119,13 +112,13 @@ public class Controleur implements Initializable {
         this.vueEnnemis = new VueEnnemis(paneEntitee);
         this.spawner = new AppelVagues(partie);
         this.vuePiege = new VuePiege();
-        this.fabriquePiege = new FabriqueInstance(partie);
+        this.fabriqueInstance = new FabriqueInstance(partie);
         this.actionSpawn = new Timeline();
         this.pauseInterVague = new Timeline();
         this.blur = new BoxBlur();
         //this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
 
-        this.gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
+        this.gnd = new DragAndDrop(panneauTuile, fabriqueInstance, paneEntitee, partie, this);
         this.gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         this.gnd.configurerCibleDrag();
 
@@ -187,6 +180,19 @@ public class Controleur implements Initializable {
         if (this.partie.getGestionnaireVagues().getVagueActuelle().getNum() < 4) {
             SpawnVagues();
         }
+
+        // mode normal avec des vagues
+        if (!ControleurMenu.survie){
+            this.spawner = new AppelVagues(partie);
+            if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
+                SpawnVagues();
+            }
+        }
+        // survie mode
+        else{
+            vagueInfini();
+        }
+
 
         // Hover sur les cartes
         Style.styleCarteHover(cartePiege1);
@@ -356,6 +362,25 @@ public class Controleur implements Initializable {
 
     public boolean isPaused() {
         return this.isPaused;
+    }
+
+    // Mode survie Vague infini
+    public void vagueInfini(){
+        System.out.println("La vague infini commence");
+        chronoVagues = new Timeline(new KeyFrame(Duration.seconds(2), e -> {
+            if(!defaite){
+                int aleatoireEnnemi;
+                int aleatoirePositionY;
+                aleatoireEnnemi = (int) (Math.random() * 100) + 1;
+                aleatoirePositionY = (int) (Math.random() * 19) + 1;
+                String ennemiNom = fabriqueInstance.retournerStringEnnemi(aleatoireEnnemi);
+                // 31 est mieux que 32 car ennemie a moitié sur la map
+                Ennemi ennemi = fabriqueInstance.creerInstanceEnnemi(ennemiNom, 29 * 31, aleatoirePositionY * 31);
+                partie.ajouterEnnemi(ennemi);
+            }
+        }));
+        chronoVagues.setCycleCount(Timeline.INDEFINITE);
+        chronoVagues.play();
     }
 
     public void SpawnVagues() {
