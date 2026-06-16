@@ -152,9 +152,6 @@ public class Controleur implements Initializable {
                 }
             }
         });
-
-        // Bind Chrono
-        //chrono.textProperty().bind(gameLoop.get);
         
 
         // mode normal avec des vagues
@@ -216,7 +213,7 @@ public class Controleur implements Initializable {
         stage.setScene(new Scene(rootJeu));
         stage.show();
 
-        // toujours inversion bizarre switchSon
+        //toujours inversion bizarre switchSon
 //        if(Menu.switchSon.isSelected()){
 //            Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/NoceEscape.wav"));
 //        }
