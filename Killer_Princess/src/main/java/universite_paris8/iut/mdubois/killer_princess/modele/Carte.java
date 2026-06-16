@@ -1,58 +1,93 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
 
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Rectangle2D;
 import java.util.ArrayList;
 import java.util.*;
 
-public class Carte {
 
-    private int tailleTuile, id;
+public class Carte {
+    public static int tailleTuile = 32;
     private Rectangle2D hitBoxRect;
     private ArrayList<Rectangle2D> listHitBox;
     private ArrayList<Rectangle2D> listPiegeHitBox;
     private Map<Case, Set<Case>> listeAdj;
     private ObservableList<Case> obstacles;
+    private int[][] carte;
+    private int modeJeu;
 
-    public Carte(){
-        tailleTuile= 32;
+
+    public Carte(int modeJeu){
         listHitBox = new ArrayList<>();
         listPiegeHitBox = new ArrayList<>();
         listeAdj= new HashMap<>();
         obstacles= FXCollections.observableArrayList();
+        this.modeJeu= modeJeu;
+
+        if (this.modeJeu == 1) {
+            this.carte = new int[][] {
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 21, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 21, 20, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 21, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 20, 12, 21, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 100, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 20, 20, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12},//100=tuile qui determine le point cible du bfs avant de prendre toute la ligne
+                    {10, 10, 10, 12, 12, 13, 13, 13, 20, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 13, 13, 13, 13, 20, 21, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 13, 13, 13, 20, 21, 12, 12, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 13, 12, 13, 13, 20, 21, 12, 12, 12, 12, 12, 12, 12, 12, 20, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 13, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12},
+                    {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
+            };
+        }
+        else {
+            this.carte = new int[][] {
+                    {20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 12, 12, 12, 21, 21, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 12, 12, 12, 12, 20, 20, 20, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 12, 12, 12, 12, 12, 12, 12, 20, 20, 20, 20, 20, 20, 12, 12, 20, 20, 12, 12, 12, 12, 12, 12, 20},
+                    {20, 20, 20, 20, 12, 12, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 12, 12, 12, 20, 20, 20, 12, 20, 20, 20, 12, 20, 20},
+                    {11, 12, 12, 12, 12, 20, 20, 20, 20, 20, 20, 20, 12, 12, 12, 12, 12, 20, 20, 12, 12, 12, 12, 12, 20, 20, 20, 12, 20, 20},
+                    {20, 20, 20, 12, 12, 20, 20, 20, 20, 20, 12, 12, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 20, 20},
+                    {20, 20, 20, 20, 12, 12, 20, 20, 20, 12, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 12, 20, 20},
+                    {20, 20, 20, 20, 20, 12, 12, 12, 12, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 20, 20, 12, 20, 20, 20, 20, 100, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 20, 20, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {20, 20, 12, 12, 12, 12, 12, 12, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {20, 20, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {9, 12, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 12, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 12, 12, 8},
+                    {20, 20, 20, 20, 20, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 12, 20, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 20, 20, 20, 20, 20},
+                    {20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 12, 12, 12, 12, 7},
+            };
+        }
 
         creeHitbox();
         construitGraphe();
     }
 
-    private static int[][] carte ={
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 21, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 21, 20, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 21, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 20, 12, 21, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 100, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 20, 20, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12},//100=tuile qui determine le point cible du bfs avant de prendre toute la ligne
-            {10, 10, 10, 12, 12, 13, 13, 13, 20, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 13, 13, 13, 13, 20, 21, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 13, 13, 13, 20, 21, 12, 12, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 13, 12, 13, 13, 20, 21, 12, 12, 12, 12, 12, 12, 12, 12, 20, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 13, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 21, 12, 12, 12, 12, 12, 12, 12, 12, 12},
-            {10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 20, 12, 12, 12, 12, 12, 12, 12, 12},
-    };
 
     //tile qui sont entre 10 et 19 compris = sol (10=fer, 11=sable, 12=herbe, ...)
     //tile entre 20 et 29 compris = obstacle (20=arbe, 21=buisson, 22=eau?...)
     //tile entre 30 et 39 compris = piege (30= trappe, 31=magma, ...)
+
 
     //hitbox des tile entre >=20 et <=29, des "boites" pour les collisions
     public void creeHitbox(){
@@ -70,11 +105,12 @@ public class Carte {
             }
         }
     }
-//dit quel tuiles est un obstacle pour la colision
+    //dit quel tuiles est un obstacle pour la colision
     public boolean estObstacle(double entiteX, double entiteY, int largeur, int hauteur) {
         // Les coins de la hiybox de l'entite
         int[] cointX = {(int) entiteX, (int)(entiteX + largeur - 1)};
         int[] cointY = {(int) entiteY, (int)(entiteY + hauteur - 1)};
+
 
         for (int cx : cointX){
             for (int cy : cointY) {
@@ -91,6 +127,7 @@ public class Carte {
         return false;
     }
 
+
     // Retourne la Case qui contient l'id cherché (ex: 100)
     public Case trouverTuile(int idRecherche){
         for (int i=0; i<carte.length; i++){
@@ -104,6 +141,7 @@ public class Carte {
         return null; //tuile introuvable
     }
 
+
     private void construitGraphe() {
         //crée toutes les cases/sommets
         for (int i=0; i<carte.length; i++) {
@@ -112,6 +150,7 @@ public class Carte {
                 listeAdj.put(c, new HashSet<>());
             }
         }
+
 
         // lies chaque case à ses voisins (haut/bas/gauche/droite)
         int[][] directions = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
@@ -125,6 +164,7 @@ public class Carte {
                 }
             }
         }
+
 
         // evite de mettre les obstacles (tuiles 20-29) dans la liste
         for (Case c : listeAdj.keySet()) {
@@ -141,6 +181,7 @@ public class Carte {
     public void reconnecte(Case c) {
         if (!listeAdj.containsKey(c)) return;
 
+
         int[][] directions = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
         for (int[] d : directions) {
             int nx= c.getColonne() + d[0];
@@ -156,17 +197,20 @@ public class Carte {
         obstacles.remove(c);
     }
 
+
     /**
      * Déconnecte une case du graphe (ex : on pose un obstacle).
      */
     public void deconnecte(Case c) {
         if (!listeAdj.containsKey(c)) return;
 
+
         for(Case voisin : listeAdj.get(c)){
             listeAdj.get(voisin).remove(c);
         }
         listeAdj.get(c).clear();
     }
+
 
     /**
      * Retourne true si la case n'a aucun voisin (= obstacle / déconnectée).
@@ -176,12 +220,14 @@ public class Carte {
         return voisins==null || voisins.isEmpty();
     }
 
+
     /**
      * Retourne les voisins accessibles d'une case.
      */
     public Set<Case> adjacents(Case c){
         return listeAdj.getOrDefault(c, Collections.emptySet());
     }
+
 
     /**
      * Pose des obstacles aléatoires sur un pourcentage de cases libres.
@@ -215,13 +261,16 @@ public class Carte {
 //        }
 //    }
 
+
     private boolean dansGrille(int x, int y) {
         return x >= 0 && x < carte[0].length && y >= 0 && y < carte.length;
     }
 
+
     public Set<Case> getSommets(){
         return listeAdj.keySet();
     }
+
 
     /**
      * Retourne la Case à la position (x=colonne, y=ligne) dans le graphe.
@@ -235,6 +284,7 @@ public class Carte {
         return null;
     }
 
+
     /**
      * Retourne l'id de tuile brut à la position (x=ligne, y=colonne).
      * Attention : convention d'origine de ta Carte (x=ligne, y=colonne).
@@ -245,6 +295,7 @@ public class Carte {
         }
         return 0;
     }
+
 
     @Override
     public String toString() {
@@ -261,33 +312,42 @@ public class Carte {
     }
 
 
+
+
     public int[][] getCarte() {
         return carte;
     }
+
 
     public int getTailleTuile(){
         return tailleTuile;
     }
 
+
     public  int getColonne(){
         return carte[0].length;
     }
+
 
     public int getLigne(){
         return carte.length;
     }
 
+
     public Rectangle2D getHitBoxRect(){
         return hitBoxRect;
     }
+
 
     public ArrayList<Rectangle2D> getListHitBox(){
         return listHitBox;
     }
 
+
     public ArrayList<Rectangle2D> getListPiegeHitBox(){
         return listPiegeHitBox;
     }
+
 
     public int getCase(int x, int y){
         if (x >= 0 && x < carte.length && y >= 0 && y < carte[0].length){
@@ -296,10 +356,12 @@ public class Carte {
         return 0;
     }
 
+
     public boolean peutPoserPiege(double pixelX, double pixelY) {
         //Convertit les pixels en index de case (ligne/colonne)
         int col = (int) (pixelX / tailleTuile);
         int lig = (int) (pixelY / tailleTuile);
+
 
         //on vérifie qu'on ne clique pas en dehors des limites de la carte
         if (lig >= 0 && lig < carte.length && col >= 0 && col < carte[0].length) {
@@ -310,3 +372,4 @@ public class Carte {
         return false; // Hors de la carte = interdit
     }
 }
+

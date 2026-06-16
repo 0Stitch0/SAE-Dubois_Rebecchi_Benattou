@@ -27,16 +27,24 @@ public class AppelVagues {
         ArrayList<Ennemi> ennemisCrees = new ArrayList<>();
 
         for (String type : groupeMetier.getTypesEnnemis()) {
-            int minLigne = 1;
-            int maxLigne = 19;
-            int caseDepartY = minLigne + (int) (Math.random() * ((maxLigne - minLigne) + 1));
+            int caseDepartX, caseDepartY;
+            int v=0;
+            if(partie.getModeJeu() == 1) {
+                int minLigne = 1;
+                int maxLigne = 19;
+                caseDepartY = minLigne + (int) (Math.random() * ((maxLigne - minLigne) + 1));
 
-            int caseDepartX = 29;
-            int tailleTuile = 32;
+                caseDepartX = 29;
+            }
+            else{
+                Case caseDepart = partie.getCarte().trouverTuile(groupeMetier.getIdEntree());
+                caseDepartX = caseDepart.getColonne();
+                caseDepartY = caseDepart.getLigne();
+            }
 
             // Conversion en pixels
-            int pixelX = caseDepartX * tailleTuile;
-            int pixelY = caseDepartY * tailleTuile;
+            int pixelX = caseDepartX * 32;
+            int pixelY = caseDepartY * 32;
 
             Ennemi nouveau = fabriqueEnnemis.creerInstanceEnnemi(type, pixelX, pixelY);
             partie.ajouterEnnemi(nouveau);

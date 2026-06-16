@@ -35,47 +35,84 @@ public class Controleur implements Initializable {
     private Timeline chronoVagues;
     private Timeline actionSpawn;
     private Timeline pauseInterVague;
-    private  DragAndDrop gnd;
-    @FXML BorderPane root;
-    @FXML private Pane paneEntitee;
-    @FXML private ImageView iconMenu;
-    @FXML private Pane menuJeu;
-    @FXML private ImageView returnMenu;
-    @FXML private ImageView settings;
-    @FXML private ImageView backToMenu;
-    @FXML private ImageView restartGame;
-    @FXML private Pane settingsMenu;
-    @FXML private Slider sliderMusique;
-    @FXML private ToggleSwitch switchSon;
-    @FXML private StackPane inventaire;
-    @FXML private HBox top;
-    @FXML private ImageView iconPause;
-    @FXML private VBox cartePiege1;
-    @FXML private VBox cartePiege2;
-    @FXML private VBox cartePiege3;
-    @FXML private VBox cartePiege4;
-    @FXML private VBox cartePiege5;
-    @FXML private VBox cartePiege6;
-    @FXML private TilePane panneauTuile;
-    @FXML private Label goldDisplay;
-    @FXML private Label waveDisplay;
-    @FXML private ImageView BARRICADE_BOIS;
-    @FXML private ImageView TRAPPE;
-    @FXML private ImageView MAGMA;
-    @FXML private ImageView TOUR_ARCHERS;
-    @FXML private ImageView CANON;
-    @FXML private BoxBlur blur;
-    @FXML private ImageView nouvelleVague;
-    @FXML private ImageView trois;
-    @FXML private ImageView deux;
-    @FXML private ImageView un;
-    @FXML private StackPane ecranFinPartie;
-    @FXML private Label texteFin;
+    private DragAndDrop gnd;
+    private int numeroMapActuelle = 1;
+    private boolean modeRapideDeclenche = false;
+    @FXML
+    BorderPane root;
+    @FXML
+    private Pane paneEntitee;
+    @FXML
+    private ImageView iconMenu;
+    @FXML
+    private Pane menuJeu;
+    @FXML
+    private ImageView returnMenu;
+    @FXML
+    private ImageView settings;
+    @FXML
+    private ImageView backToMenu;
+    @FXML
+    private ImageView restartGame;
+    @FXML
+    private Pane settingsMenu;
+    @FXML
+    private Slider sliderMusique;
+    @FXML
+    private ToggleSwitch switchSon;
+    @FXML
+    private StackPane inventaire;
+    @FXML
+    private HBox top;
+    @FXML
+    private ImageView iconPause;
+    @FXML
+    private VBox cartePiege1;
+    @FXML
+    private VBox cartePiege2;
+    @FXML
+    private VBox cartePiege3;
+    @FXML
+    private VBox cartePiege4;
+    @FXML
+    private VBox cartePiege5;
+    @FXML
+    private VBox cartePiege6;
+    @FXML
+    private TilePane panneauTuile;
+    @FXML
+    private Label goldDisplay;
+    @FXML
+    private Label waveDisplay;
+    @FXML
+    private ImageView BARRICADE_BOIS;
+    @FXML
+    private ImageView TRAPPE;
+    @FXML
+    private ImageView MAGMA;
+    @FXML
+    private ImageView TOUR_ARCHERS;
+    @FXML
+    private ImageView CANON;
+    @FXML
+    private BoxBlur blur;
+    @FXML
+    private ImageView nouvelleVague;
+    @FXML
+    private ImageView trois;
+    @FXML
+    private ImageView deux;
+    @FXML
+    private ImageView un;
+    @FXML
+    private StackPane ecranFinPartie;
+    @FXML
+    private Label texteFin;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        this.partie = new Jeu();
-        this.carte = new Carte();
+        this.carte = new Carte(numeroMapActuelle);
+        this.partie = new Jeu(numeroMapActuelle, carte);
         this.vueCarte = new VueCarte(panneauTuile, carte);
         this.vueEnnemis = new VueEnnemis(paneEntitee);
         this.spawner = new AppelVagues(partie);
@@ -84,7 +121,7 @@ public class Controleur implements Initializable {
         this.actionSpawn = new Timeline();
         this.pauseInterVague = new Timeline();
         this.blur = new BoxBlur();
-        this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
+        //this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
 
         this.gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
         this.gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
@@ -128,10 +165,9 @@ public class Controleur implements Initializable {
                         this.vueEnnemis.creerVuePourEnnemi(nouvelEnnemi);
                         // Change image si attaque ou run
                         nouvelEnnemi.attaqueProperty().addListener((obs, oldVal, newVal) -> {
-                            if(newVal){
+                            if (newVal) {
                                 this.vueEnnemis.imageEnnemieEnAttaque(nouvelEnnemi);
-                            }
-                            else{
+                            } else {
                                 this.vueEnnemis.imageEnnemieEnRun(nouvelEnnemi);
                             }
                         });
@@ -146,10 +182,9 @@ public class Controleur implements Initializable {
             }
         });
         this.spawner = new AppelVagues(this.partie);
-        if(this.partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
+        if (this.partie.getGestionnaireVagues().getVagueActuelle().getNum() < 4) {
             SpawnVagues();
-        }
-        else{
+        } else {
             System.out.println("perdu !");
         }
 
@@ -172,16 +207,20 @@ public class Controleur implements Initializable {
         this.gameLoop.play();
     }
 
+    public void setNumeroMap(int numeroMap) {
+        this.numeroMapActuelle = numeroMap;
+    }
+
     @FXML
-    public void Dragon(){
-        if(!isPaused) {
+    public void Dragon() {
+        if (!isPaused) {
             partie.declencherBouleDeFeu();
         }
     }
 
     // Menu du Jeu
     @FXML
-    public void menuJeu(){
+    public void menuJeu() {
         Son.bruitageSelection();
         blur.setIterations(1);
         panneauTuile.setEffect(blur);
@@ -193,13 +232,13 @@ public class Controleur implements Initializable {
         menuJeu.setMouseTransparent(false);
         top.setMouseTransparent(true);
         inventaire.setMouseTransparent(true);
-        if(!isPaused)
+        if (!isPaused)
             switchPause();
     }
 
 
     @FXML
-    public void backToMenu() throws Exception{
+    public void backToMenu() throws Exception {
         Son.bruitageSelection();
         FXMLLoader vueFx = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/viewMenu.fxml"));
         Pane rootJeu = vueFx.load();
@@ -208,13 +247,13 @@ public class Controleur implements Initializable {
         stage.show();
 
         // toujours inversion bizarre switchSon
-//        if(Menu.switchSon.isSelected()){
-//            Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/NoceEscape.wav"));
-//        }
+        // if(Menu.switchSon.isSelected()){
+        // Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/NoceEscape.wav"));
+        // }
     }
 
     @FXML
-    public void restartGame() throws Exception{
+    public void restartGame() throws Exception {
         Son.bruitageSelection();
         FXMLLoader vueFx = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/view.fxml"));
         Pane rootJeu = vueFx.load();
@@ -224,7 +263,7 @@ public class Controleur implements Initializable {
     }
 
     @FXML
-    public void returnToGame(){
+    public void returnToGame() {
         Son.bruitageSelection();
         blur.setIterations(0);
         menuJeu.setOpacity(0);
@@ -240,24 +279,32 @@ public class Controleur implements Initializable {
         gameLoop.setCycleCount(Timeline.INDEFINITE);
 
         KeyFrame kf = new KeyFrame(
-                // on définit le FPS (nbre de frame par seconde)
-             Duration.seconds(0.017),
-                // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
-                (ev -> {//pas de if pour mouvement lisse pas sacadé
-
-                    //met à jour la partie si elle n'est toujours pas gagnée ou perdue
+                Duration.seconds(0.017),
+                (ev -> {
+                    if (this.isPaused) {
+                        return;
+                    }
                     if (!partie.estPartiePerdue() && !partie.estPartieGagnee()) {
                         partie.mettreAJour();
                         temps++;
-                    }
-                    else{
-                        if(partie.estPartiePerdue()){
-                            affichageFinPartie("Game Over");
+
+                        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {     //On vérifie si la vague est finie de spawner ET qu'il n'y a plus aucun ennemi
+                            if (!modeRapideDeclenche) {         //On vérifie qu'on n'a pas DÉJÀ enclenché le décompte rapide des 3 secondes
+
+                                if (partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
+                                    System.out.println("Tous les ennemis sont morts ! Passage en mode rapide.");
+
+                                    modeRapideDeclenche = true; // On verrouille pour ne passer ici qu'UNE seule fois
+                                    declencherPauseInterVague(1, 2, 3, 3.5, 4); //Décompte de 3s
+                                }
+                            }
                         }
-                        else {
+                    } else {
+                        if (partie.estPartiePerdue()) {
+                            affichageFinPartie("Game Over");
+                        } else {
                             affichageFinPartie("WINNER");
                         }
-                        finPartie();
                     }
                 })
         );
@@ -271,12 +318,12 @@ public class Controleur implements Initializable {
     }
 
     @FXML
-    public void basculerPause(){
+    public void basculerPause() {
         Son.bruitageSelection();
         switchPause();
     }
 
-    public void finPartie(){
+    public void finPartie() {
         gameLoop.stop();
         chronoVagues.stop();
         actionSpawn.stop();
@@ -284,33 +331,35 @@ public class Controleur implements Initializable {
     }
 
     //change l'état du jeu en pause/play
-    public void switchPause(){
-        this.isPaused = !this.isPaused;     //inverse le booléen de pause
-        if(this.isPaused){      //si le bouton devient vrai on met en pause toutes les TimeLine initialisée dans le Controleur
+    public void switchPause() {
+        this.isPaused = !this.isPaused;         //inverse le booléen de pause
+        if (this.isPaused) {            //si le bouton devient vrai on met en pause toutes les TimeLine initialisée dans le Controleur
             gameLoop.pause();
-            chronoVagues.pause();
-            actionSpawn.pause();
-            pauseInterVague.pause();
-        }
-        else{           //sinon (booléen faux) on remet en marche toutes les TimeLine initialisée dans le Controleur
+            if (chronoVagues != null) chronoVagues.pause();
+            if (actionSpawn != null) actionSpawn.pause();
+            if (pauseInterVague != null) pauseInterVague.pause();
+        } else {                //sinon (booléen faux) on remet en marche toutes les TimeLine initialisée dans le Controleur
             gameLoop.play();
-            chronoVagues.play();
-            actionSpawn.play();
-            pauseInterVague.play();
+            if (chronoVagues != null && chronoVagues.getStatus() == Timeline.Status.PAUSED) {
+                chronoVagues.play();
+            }
+            if (actionSpawn != null && actionSpawn.getStatus() == Timeline.Status.PAUSED) {
+                actionSpawn.play();
+            }
+            if (pauseInterVague != null && pauseInterVague.getStatus() == Timeline.Status.PAUSED) {
+                pauseInterVague.play();
+            }
         }
     }
 
-    public boolean isPaused(){
+    public boolean isPaused() {
         return this.isPaused;
     }
 
     public void SpawnVagues() {
-        //On vérifie si le chrono n'existe pas ENCORE ou s'il est ARRÊTÉ pour éviter de relancer un deuxième chrono en
-        //même temps si le joueur clique plusieurs fois
         if (chronoVagues == null || chronoVagues.getStatus() != Timeline.Status.RUNNING) {
             System.out.println("La vague commence !");
 
-            //On crée une KeyFrame de 1,5 seconde
             KeyFrame actionSpawn = new KeyFrame(
                     Duration.millis(1500),
                     event -> gererApparitionEnnemi()    //À chaque fois que ces 1,5 seconde se terminent, JavaFX exécute la méthode "gererApparitionEnnemi()"
@@ -325,44 +374,54 @@ public class Controleur implements Initializable {
     }
 
     private void gererApparitionEnnemi() {
-            this.spawner.spawnUnGroupe();   //Appel la méthode qui initialise les ennemis par Groupe
+        this.spawner.spawnUnGroupe();
 
-        if (partie.getGestionnaireVagues().vagueTerminee()) {   //si  la vague est terminée
-                if (chronoVagues != null) {
-                    chronoVagues.stop();
-                }
+        //si  la vague est terminée on arrête son TimeLine
+        if (partie.getGestionnaireVagues().vagueTerminee()) {
+            if (chronoVagues != null) {
+                chronoVagues.stop();
+            }
 
-                if (partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {      //Si le nombre de vagues final n'est pas atteint
-                    //Timers pour l'affichage du décompte juste avant la vague
-                    this.pauseInterVague = new Timeline(
-                            new KeyFrame(Duration.seconds(26), event -> {
-                                nouvelleVague.setOpacity(1);
-                            }),
-                            new KeyFrame(Duration.seconds(27), event -> {
-                                nouvelleVague.setOpacity(0);
-                                trois.setOpacity(1);
-                            }),
-                            new KeyFrame(Duration.seconds(28), event -> {
-                                trois.setOpacity(0);
-                                deux.setOpacity(1);
-                            }),
-                            new KeyFrame(Duration.seconds(29), event -> {
-                                deux.setOpacity(0);
-                                un.setOpacity(1);
-                            }),
-                            //Au bout de 30 secondes
-                            new KeyFrame(Duration.seconds(30), event -> {
-                                un.setOpacity(0);
-                                partie.passerAVagueSuivante();      //change la vague de la classe Jeu
-                                SpawnVagues();          //rappel la méthode pour initialiser une TimeLine avec la taille du nombre de groupes de la vague suivante
-                            })
-                    );
-                    pauseInterVague.setCycleCount(1);       //programme le timer de pause entre vagues pour se lancer qu'une seule fois
-                    pauseInterVague.play();         //appelle le timer
-                } else {
-                    System.out.println("Victoire !");
-                    chronoVagues.stop();
+            if (partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {      //Si le nombre de vagues final n'est pas atteint
+                //Par défaut, s'il reste des monstres vivants, on lance la pause normale de 30 secondes
+                if (!partie.getListeEnnemis().isEmpty()) {
+                    declencherPauseInterVague(26, 27, 28, 29, 30);
                 }
             }
+        }
+    }
+
+    private void declencherPauseInterVague(double message, double three, double two, double one, double vague) {
+        //Timers pour l'affichage du décompte juste avant la vague
+        this.pauseInterVague = new Timeline(
+                new KeyFrame(Duration.seconds(message), event -> {
+                    nouvelleVague.setOpacity(1);
+                }),
+                new KeyFrame(Duration.seconds(three), event -> {
+                    nouvelleVague.setOpacity(0);
+                    trois.setOpacity(1);
+                }),
+                new KeyFrame(Duration.seconds(two), event -> {
+                    trois.setOpacity(0);
+                    deux.setOpacity(1);
+                }),
+                new KeyFrame(Duration.seconds(one), event -> {
+                    deux.setOpacity(0);
+                    un.setOpacity(1);
+                }),
+                new KeyFrame(Duration.seconds(vague), event -> {
+                    if (this.isPaused) {
+                        return;
+                    }
+                    un.setOpacity(0);
+
+                    this.modeRapideDeclenche = false;       //rechanche le boolean pour la prochaine vague
+                        partie.passerAVagueSuivante();      //change la vague de la classe Jeu
+                        SpawnVagues();      //rappel la méthode pour initialiser une TimeLine avec la taille du nombre de groupes de la vague suivante
+                })
+        );
+        pauseInterVague.setCycleCount(1);   //programme le timer de pause entre vagues pour se lancer qu'une seule fois
+        pauseInterVague.play();         //lance le timer
+
     }
 }

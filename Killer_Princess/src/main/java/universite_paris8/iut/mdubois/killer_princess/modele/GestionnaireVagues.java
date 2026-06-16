@@ -5,6 +5,7 @@ import java.util.ArrayList;
 public class GestionnaireVagues {
     private ArrayList<Vague> vagues;
     private int vagueActuelle=0;
+    private Carte carte;
 
     public GestionnaireVagues() {
         this.vagues = new ArrayList<>();
@@ -21,8 +22,8 @@ public class GestionnaireVagues {
         Vague v1 = new Vague(1);
 
         //Crée le nombre de Groupe de vagues qu'on veut
-        GroupeParVague g1 = new GroupeParVague();
-        GroupeParVague g2 = new GroupeParVague();
+        GroupeParVague g1 = new GroupeParVague(11);
+        GroupeParVague g2 = new GroupeParVague(9);
 
         //Ajoute les ennemis et leur nombre à notre guise
         g1.ajouterEnnemi("GOBELIN",3);
@@ -37,8 +38,8 @@ public class GestionnaireVagues {
 
         //La même chose pour les autres vagues
         Vague v2 = new Vague(2);
-        GroupeParVague g3 = new GroupeParVague();
-        GroupeParVague g4 = new GroupeParVague();
+        GroupeParVague g3 = new GroupeParVague(9);
+        GroupeParVague g4 = new GroupeParVague(8);
         g3.ajouterEnnemi("GOBELIN", 3);
         g4.ajouterEnnemi("SHREK",2);
         v2.ajouterGroupe(g3);
@@ -46,9 +47,9 @@ public class GestionnaireVagues {
         this.vagues.add(v2);
 
         Vague v3 = new Vague(2);
-        GroupeParVague g5 = new GroupeParVague();
-        GroupeParVague g6 = new GroupeParVague();
-        GroupeParVague g7 = new GroupeParVague();
+        GroupeParVague g5 = new GroupeParVague(11);
+        GroupeParVague g6 = new GroupeParVague(8);
+        GroupeParVague g7 = new GroupeParVague(9);
         g5.ajouterEnnemi("GOBELIN",5);
         g6.ajouterEnnemi("CHEVALIER",2);
         g7.ajouterEnnemi("SHREK",1);
@@ -58,9 +59,9 @@ public class GestionnaireVagues {
         this.vagues.add(v3);
 
         Vague v4 = new Vague(3);
-        GroupeParVague g8 = new GroupeParVague();
-        GroupeParVague g9 = new GroupeParVague();
-        GroupeParVague g10 = new GroupeParVague();
+        GroupeParVague g8 = new GroupeParVague(8);
+        GroupeParVague g9 = new GroupeParVague(11);
+        GroupeParVague g10 = new GroupeParVague(9);
         g8.ajouterEnnemi("GOBELIN",10);
         g9.ajouterEnnemi("PRINCE",3);
         g1.ajouterEnnemi("INVINCIBLE", 1);

@@ -56,6 +56,10 @@ public class VueCarte {
         ajoutTuile(13,"/universite_paris8/iut/mdubois/killer_princess/Tile/herbe2.png");
         ajoutTuile(20, "/universite_paris8/iut/mdubois/killer_princess/Obstacle/arbreSeul.png");
         ajoutTuile(21, "/universite_paris8/iut/mdubois/killer_princess/Obstacle/buisson.png");
+        ajoutTuile(11, "/universite_paris8/iut/mdubois/killer_princess/Tile/herbe3.png");
+        ajoutTuile(9, "/universite_paris8/iut/mdubois/killer_princess/Tile/herbe3.png");
+        ajoutTuile(8, "/universite_paris8/iut/mdubois/killer_princess/Tile/herbe3.png");
+        ajoutTuile(7, "/universite_paris8/iut/mdubois/killer_princess/Tile/herbe3.png");
     }
 
     //remplace l'id par l'image dans Carte pour sont affichage

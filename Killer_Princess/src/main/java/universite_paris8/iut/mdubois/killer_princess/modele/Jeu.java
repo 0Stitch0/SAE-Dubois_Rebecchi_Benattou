@@ -18,15 +18,17 @@ public class Jeu {
     private Case porte;
     private final int x_Porte;
     private final int y_Porte;
+    private int modeJeu;
 
-    public Jeu () {
+    public Jeu (int modeJeu, Carte carte) {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
         this.vague = new SimpleIntegerProperty(1);
         this.listePieges = FXCollections.observableArrayList();
         this.listeEnnemis = FXCollections.observableArrayList();
-        this.carte = new Carte();
         this.gestionnaireVagues = new GestionnaireVagues();
+        this.carte = carte;
         this.ennemisTues = 0;
+        this.modeJeu = modeJeu;
         porte = carte.trouverTuile(100);
         this.x_Porte = porte.getColonne()*32;
         this.y_Porte = porte.getLigne()*32;
@@ -143,7 +145,6 @@ public class Jeu {
         }
     }
 
-
     public void declencherBouleDeFeu() {
         //S'il y a un ennemi en jeu et que le nombre d'ennemis tués est supérieur à 5
         if (!this.listeEnnemis.isEmpty() /*&& ennemisTues>=5*/) {
@@ -180,7 +181,7 @@ public class Jeu {
 
     //CONDITION DE PARTIE GAGNÉE/PERDUE
     public boolean estPartieGagnee() {
-        return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() /*&& this.listeEnnemis.isEmpty()*/;
+        return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() && this.listeEnnemis.isEmpty();
     }
 
     public boolean estPartiePerdue() {
@@ -214,6 +215,7 @@ public class Jeu {
     public void retirerEnnemi(Ennemi e) {
         listeEnnemis.remove(e);
     }
+
 
 
 
@@ -259,7 +261,6 @@ public class Jeu {
         return this.listeEnnemis;
     }
 
-
     public IntegerProperty getOr(){
         return this.or;
     }
@@ -282,5 +283,9 @@ public class Jeu {
 
     public void setOr(int valeur){
         this.or.set(valeur);
+    }
+
+    public int getModeJeu(){
+        return this.modeJeu;
     }
 }
