@@ -99,10 +99,17 @@ public class Jeu {
         if (getOr().get() < cout) {
             return false;
         }
-        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
+//        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
+//        if (nouveauPiege != null) {
+//            nouveauPiege.setX(col);
+//            nouveauPiege.setY(lig);
+//            ajouterPiege(nouveauPiege);
+//            depenserOr(cout);
+//            return true;
+//        }
+        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type, col * 32.0, lig * 32.0);
         if (nouveauPiege != null) {
-            nouveauPiege.setX(col);
-            nouveauPiege.setY(lig);
+            // plus besoin de setX/setY, c'est déjà dans le constructeur !
             ajouterPiege(nouveauPiege);
             depenserOr(cout);
             return true;

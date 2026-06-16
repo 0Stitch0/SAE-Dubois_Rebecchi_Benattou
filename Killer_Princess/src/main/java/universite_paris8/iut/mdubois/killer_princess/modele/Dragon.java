@@ -4,8 +4,8 @@ import java.util.ArrayList;
 
 public class Dragon extends Piege {
 
-    public Dragon(){
-        super( 120, 220, 10, 1000, "DRAGON");
+    public Dragon(Jeu partie){
+        super( 120, 220, partie, 10, 1000, "DRAGON", 0, 200);
     }
 
     public Ennemi EnnemisLePlusProche(ArrayList<Ennemi> ennemis) {

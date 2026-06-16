@@ -29,7 +29,7 @@ public class Controleur implements Initializable {
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
     private Timeline gameLoop;
-    private FabriqueInstance fabriqueInstance;
+    private FabriqueInstance fabriqueInstance, fabriquePiege;
     private Jeu partie;
     private AppelVagues spawner;
     private Timeline chronoVagues,  actionSpawn,  pauseInterVague;

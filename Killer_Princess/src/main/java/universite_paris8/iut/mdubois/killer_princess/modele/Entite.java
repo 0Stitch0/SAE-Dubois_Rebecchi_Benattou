@@ -19,7 +19,7 @@ public class Entite {
     private int temps = 0;
 
     //mettre pointdevie
-    public Entite(double x, double y, Jeu partie, int vie, int degats, String nom) {
+    public Entite(double x, double y, Jeu partie, int vie, int degats, String nom, int prime) {
         xProp= new SimpleDoubleProperty(x);//quand initial = point depart
         yProp=new SimpleDoubleProperty(y);
         this.partie=partie;

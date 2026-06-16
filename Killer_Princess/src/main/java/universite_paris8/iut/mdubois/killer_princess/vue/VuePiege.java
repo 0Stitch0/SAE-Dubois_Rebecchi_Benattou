@@ -63,21 +63,22 @@ public class VuePiege {
         ImageView imageSurMap = new ImageView(this.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
-        imageSurMap.setLayoutX(p.getX() * tailleTuile);
-        imageSurMap.setLayoutY(p.getY() * tailleTuile);
+        imageSurMap.setLayoutX(p.getX());  // déjà en pixels
+        imageSurMap.setLayoutY(p.getY());
 
         //Ajout d'attributs à l'image et au piège pour les associer
         imageSurMap.getProperties().put("modele", p);
         p.getProperties().put("node_image", imageSurMap);
 
-        gestionnaireClic.configurerClic(imageSurMap, (int) p.getY() * tailleTuile, (int) p.getX() * tailleTuile, type, p);
+        //gestionnaireClic.configurerClic(imageSurMap, (int) p.getY() * tailleTuile, (int) p.getX() * tailleTuile, type, p);
+        gestionnaireClic.configurerClic(imageSurMap, (int) p.getY(), (int) p.getX(), type, p);
 
         //Création de la barre de vie
         if (p instanceof Destructible) {
             Destructible piegeDestructible = (Destructible) p;
             ProgressBar barreDeVie = new ProgressBar();
-            barreDeVie.setPrefWidth(32);
-            barreDeVie.setPrefHeight(10);
+            barreDeVie.setLayoutX(p.getX());
+            barreDeVie.setLayoutY(p.getY() - 8);
             barreDeVie.setStyle("-fx-accent: #2ecc71;");
             barreDeVie.setLayoutX(p.getX() * tailleTuile);
             barreDeVie.setLayoutY((p.getY() * tailleTuile) - 8);

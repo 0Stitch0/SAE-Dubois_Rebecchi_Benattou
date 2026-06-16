@@ -5,8 +5,8 @@ import java.util.ArrayList;
 public abstract class Tour extends Destructible {
     int portee;
 
-    public Tour(double x, double y, int portee, int pdv, int cout, int degat, String libelle){
-        super(x, y, pdv, cout,degat,libelle);
+    public Tour(double x, double y, Jeu partie, int vie, int degat, String nom, int prime, int cout, int portee){
+        super( x, y, partie,  vie, degat, nom, prime, cout);
         this.portee = portee;
     }
 
@@ -19,17 +19,17 @@ public abstract class Tour extends Destructible {
         return false;
     }
 
+    public void amelioration(){
+        super.amelioration();
+        this.setPortee(this.portee+2);
+    }
+
     public void setPortee(int portee) {
         this.portee = portee;
     }
 
     public int getPortee() {
         return portee;
-    }
-
-    public void amelioration(){
-        super.amelioration();
-        this.setPortee(this.portee+2);
     }
 
     public boolean enPlace(){

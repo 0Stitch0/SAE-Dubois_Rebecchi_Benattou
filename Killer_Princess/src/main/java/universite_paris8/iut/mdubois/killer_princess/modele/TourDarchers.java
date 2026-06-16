@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class TourDarchers extends Tour {
 
-    public TourDarchers(){
-        super(100,200,10,75,20, 20, "TOUR_ARCHERS");
+    public TourDarchers(double x, double y, Jeu partie){
+        super(x, y,partie,10,75,"TOUR_ARCHERS", 20, 20, 4);
     }
 }

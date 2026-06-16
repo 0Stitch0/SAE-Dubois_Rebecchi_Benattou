@@ -17,27 +17,14 @@ public abstract class Piege extends Entite {
         return this.properties;
     }
 
-    public Piege(double x, double y,Jeu partie, int vie, int degat, String nom, int cout){
+    public Piege(double x, double y,Jeu partie, int vie, int degat, String nom, int prime, int cout){
         super(x, y, partie, vie, degat, nom, prime);
+        this.x = x;
+        this.y = y;
+        this.nom = nom;
         this.cout = cout;
         this.niveau = 1;
         this.nivMax = 3;
-    }
-
-    public int getCout(){
-        return this.cout;
-    }
-
-    public int prixVente(){
-        return this.cout / 2;
-    }
-
-    public int getDegat(){
-        return degat;
-    }
-
-    public void setDegat(int degat) {
-        this.degat = degat;
     }
 
     public universite_paris8.iut.mdubois.killer_princess.modele.Ennemi EnnemisLePlusProche(ArrayList<universite_paris8.iut.mdubois.killer_princess.modele.Ennemi> ennemis) {
@@ -88,6 +75,21 @@ public abstract class Piege extends Entite {
         return this.nivMax;
     }
 
+    public int getCout(){
+        return this.cout;
+    }
+
+    public int prixVente(){
+        return this.cout / 2;
+    }
+
+    public int getDegat(){
+        return degat;
+    }
+
+    public void setDegat(int degat) {
+        this.degat = degat;
+    }
     public String getNom(){
         return this.nom;
     }

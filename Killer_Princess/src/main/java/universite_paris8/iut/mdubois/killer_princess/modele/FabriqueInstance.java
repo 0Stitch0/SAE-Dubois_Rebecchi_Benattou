@@ -8,20 +8,20 @@ public class FabriqueInstance {
     }
 
     //crée le piège
-    public Piege creerInstancePiege(String type) {
+    public Piege creerInstancePiege(String type, double x, double y) {
         switch (type) {
             case "BARRICADE_BOIS":
-                return new BarricadeBois();
+                return new BarricadeBois(x, y, partie);
             case "TOUR_ARCHERS":
-                return new TourDarchers();
+                return new TourDarchers(x, y, partie);
             case "CANON":
-                return new Canon();
+                return new Canon(x, y, partie);
             case "DRAGON":
-                return new Dragon();
+                return new Dragon(partie);
             case "MAGMA":
-                return new Magma();
+                return new Magma(x, y, partie);
             case "TRAPPE":
-                return new Trappe();
+                return new Trappe(x, y, partie);
             default:
                 return null;
         }
@@ -44,8 +44,16 @@ public class FabriqueInstance {
         }
     }
 
+//    public int getCoutPour(String type) {
+//        Piege piegeTemporaire = this.creerInstancePiege(type);
+//        if (piegeTemporaire != null) {
+//            return piegeTemporaire.getCout();
+//        }
+//        return 0;
+//    }
+
     public int getCoutPour(String type) {
-        Piege piegeTemporaire = this.creerInstancePiege(type);
+        Piege piegeTemporaire = this.creerInstancePiege(type, 0, 0);
         if (piegeTemporaire != null) {
             return piegeTemporaire.getCout();
         }

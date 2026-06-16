@@ -100,7 +100,7 @@ public class Carte {
         if (lig >= 0 && lig < carte.length && col >= 0 && col < carte[0].length) {
             int idTuile = carte[lig][col];
             //UNIQUEMENT sur l'herbe
-            return idTuile == 12;
+            return idTuile >= 12 && idTuile < 20;
         }
         return false; // Hors de la carte = interdit
     }
