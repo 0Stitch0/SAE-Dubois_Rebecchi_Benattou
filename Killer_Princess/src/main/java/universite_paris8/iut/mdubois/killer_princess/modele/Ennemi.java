@@ -10,11 +10,12 @@ import static java.lang.reflect.Array.set;
 public abstract class Ennemi extends EnMouvement{
 
     private Jeu partie;
-    private boolean esquive;
     private Carte carte;
+    private IntegerProperty vie;
     private int deplX = -1; //va vers la droite sinon -1 pour aller vers la gauche
     private int deplY = 0; //pour aller en haut ou en bas
-    private IntegerProperty vie;
+    private boolean esquive;
+    private int prime;
     //bfs
     private Bfs bfs;
     private Case source;
@@ -26,8 +27,9 @@ public abstract class Ennemi extends EnMouvement{
     private DoubleProperty cibleYProp;
     private DoubleBinding distanceBinding;
 
-    public Ennemi(double x, double y, Jeu partie, int vie, int degats, String nom, int prime, double vitesse){
-        super(x, y, partie, vie, degats, nom, prime, vitesse);
+    public Ennemi(double x, double y, Jeu partie, int vie, int degats, String nom, double vitesse, int prime){
+        super(x, y, partie, vie, degats, nom, vitesse);
+        this.prime =prime;
         this.partie= partie;
         carte = partie.getCarte();
         esquive= false;

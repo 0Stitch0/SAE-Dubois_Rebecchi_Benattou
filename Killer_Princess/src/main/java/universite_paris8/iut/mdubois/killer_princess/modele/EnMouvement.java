@@ -25,8 +25,8 @@ public abstract class EnMouvement extends Entite {
         return this.properties;
     }
 
-    public EnMouvement(double x, double y, Jeu partie, int vie, int degats, String nom, int prime, double vitesse){
-        super(x, y, partie, vie, degats, nom, prime);
+    public EnMouvement(double x, double y, Jeu partie, int vie, int degats, String nom, double vitesse){
+        super(x, y, partie, vie, degats, nom);
         this.vitesse= vitesse;
     }
 

@@ -5,7 +5,7 @@ import javafx.collections.ObservableMap;
 
 import java.util.ArrayList;
 
-public abstract class Piege {
+public abstract class Piege extends Entite {
     private int cout;
     private int degat;
     private double x, y;
@@ -17,14 +17,11 @@ public abstract class Piege {
         return this.properties;
     }
 
-    public Piege(double x, double y, int cout, int degat, String libelle){
-        this.y=y;
-        this.x=x;
+    public Piege(double x, double y,Jeu partie, int vie, int degat, String nom, int cout){
+        super(x, y, partie, vie, degat, nom, prime);
         this.cout = cout;
-        this.degat = degat;
         this.niveau = 1;
         this.nivMax = 3;
-        this.nom = libelle;
     }
 
     public int getCout(){
