@@ -8,11 +8,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import org.controlsfx.control.ToggleSwitch;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
@@ -26,6 +28,7 @@ public class Controleur implements Initializable {
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
     private Ennemi ennemis;
+    private int temps;
     private Timeline gameLoop;
     private int gold = 200;
     private int enemiesKilled = 0;
@@ -79,20 +82,22 @@ public class Controleur implements Initializable {
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
         spawner = new AppelVagues(partie);
-        this.vuePiege = new VuePiege();
-        this.fabriquePiege = new FabriqueInstance(partie);
-        this.creationEnnemi = new FabriqueInstance(partie);
+        vuePiege = new VuePiege();
+        fabriquePiege = new FabriqueInstance(partie);
+        creationEnnemi = new FabriqueInstance(partie);
         actionSpawn = new Timeline();
         pauseInterVague = new Timeline();
         blur = new BoxBlur();
        this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
 
         gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
+        inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
+
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
 
         panneauTuile.setPickOnBounds(true);
-        panneauTuile.setMinSize(960, 672); // 30 colonnes x 21 lignes en 32px
+        panneauTuile.setMinSize(960, 740); // 30 colonnes x 21 lignes en 32px
 
         if (paneEntitee != null) {
             paneEntitee.setPickOnBounds(false);

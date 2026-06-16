@@ -7,7 +7,7 @@ public class FabriqueInstance {
         this.partie = partie;
     }
 
-    //Crée le piège
+    //crée le piège
     public Piege creerInstancePiege(String type) {
         switch (type) {
             case "BARRICADE_BOIS":
@@ -67,7 +67,6 @@ public class FabriqueInstance {
 
     public int getCoutPour(String type) {
         Piege piegeTemporaire = this.creerInstancePiege(type);
-
         if (piegeTemporaire != null) {
             return piegeTemporaire.getCout();
         }
