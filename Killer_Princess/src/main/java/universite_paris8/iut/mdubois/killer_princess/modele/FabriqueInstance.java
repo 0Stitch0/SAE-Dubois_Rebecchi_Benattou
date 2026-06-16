@@ -27,22 +27,25 @@ public class FabriqueInstance {
         }
     }
 
+    // Pour le mode Survie, vérifie une valeur entre 2
+    public boolean estEntre(int chiffre, int limiteBas, int limitHaut){
+        return chiffre > limiteBas && chiffre <= limitHaut;
+    }
+
+
     // Pour le mode Survie car choisit aléatoire appelé par le controleur
     public String retournerStringEnnemi (int chiffre){
-        switch (chiffre) {
-            case 1:
-                return "GOBELIN";
-            case 2:
-                return "CHEVALIER";
-            case 3:
-                return "SHREK";
-            case 4:
-                return "PRINCE";
-            case 5:
-                return "INVINCIBLE";
-            default:
-                return null;
-        }
+        if (estEntre(chiffre, 1, 5))
+            return "INVINCIBLE";
+        if(estEntre(chiffre, 5, 15))
+            return "PRINCE";
+        if(estEntre(chiffre, 15, 35))
+            return "SHREK";
+        if(estEntre(chiffre, 35, 65))
+            return "CHEVALIER";
+        if (estEntre(chiffre, 65, 100))
+            return "GOBELIN";
+    return null;
     }
 
     public Ennemi creerInstanceEnnemi(String type, int x, int y) {

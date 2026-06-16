@@ -1,6 +1,5 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
-import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.ListChangeListener;
@@ -9,13 +8,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import org.controlsfx.control.ToggleSwitch;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
@@ -238,7 +235,6 @@ public class Controleur implements Initializable {
 
     private void initAnimation() {
         gameLoop = new Timeline();
-        temps = 0;
         gameLoop.setCycleCount(Timeline.INDEFINITE);
 
         KeyFrame kf = new KeyFrame(
@@ -247,7 +243,6 @@ public class Controleur implements Initializable {
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
                     partie.mettreAJour();
-                    temps++;
                 })
         );
         gameLoop.getKeyFrames().add(kf);
@@ -287,7 +282,7 @@ public class Controleur implements Initializable {
             if(!defaite){
                 int aleatoireEnnemi;
                 int aleatoirePositionY;
-                aleatoireEnnemi = (int) (Math.random() * 5) + 1;
+                aleatoireEnnemi = (int) (Math.random() * 100) + 1;
                 aleatoirePositionY = (int) (Math.random() * 19) + 1;
                 String ennemiNom = creationEnnemi.retournerStringEnnemi(aleatoireEnnemi);
                 // 31 est mieux que 32 car ennemie a moitié sur la map
@@ -324,7 +319,7 @@ public class Controleur implements Initializable {
             if (partie.getGestionnaireVagues().vagueTerminee()) {
                 if (chronoVagues != null) chronoVagues.stop();
 
-                if (partie.getVague().get() < 4) {
+                if (partie.getVague().get() < 4){
                     Timeline pauseInterVague = new Timeline(
                             new KeyFrame(Duration.seconds(26), event -> {
                                 nouvelleVague.setOpacity(1);
