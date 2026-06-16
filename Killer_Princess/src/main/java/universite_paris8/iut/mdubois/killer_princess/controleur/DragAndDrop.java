@@ -1,6 +1,5 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
-import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.Dragboard;
@@ -17,7 +16,6 @@ public class DragAndDrop {
     private FabriqueInstance fabriquePiege;
     private Pane pan;
     private Jeu partie;
-    private Button bulleAmelioration;
     private Controleur controleur;
     private GestionnaireClic gestionnaireClic;
 
@@ -26,20 +24,13 @@ public class DragAndDrop {
         this.fabriquePiege = fabriquePiege;
         this.pan = pan;
         this.partie = partie;
-        this.bulleAmelioration = new Button();      //bouton caché servant de base au menu d'amélioration
         this.controleur = c;
 
-        if (pan != null) {
-            pan.getChildren().add(this.bulleAmelioration);
-        }
         //Crée le gestionnaire de clic qui gère amélioration/vente des pièges
-        this.gestionnaireClic = new GestionnaireClic(partie, bulleAmelioration, controleur, pan);
+        this.gestionnaireClic = new GestionnaireClic(partie, controleur, pan);
 
         //Ferme le menu flottant si on clique ailleurs que sur un piège (sur la map)
         this.panneauTuile.setOnMouseClicked(e -> {
-            if (this.bulleAmelioration.isVisible()) {
-                this.bulleAmelioration.setVisible(false);
-            }
             if (this.gestionnaireClic.getMenuFlottant() != null) {
                 this.gestionnaireClic.getMenuFlottant().setVisible(false);
             }

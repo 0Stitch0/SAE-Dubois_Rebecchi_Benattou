@@ -12,107 +12,114 @@ import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
 public class GestionnaireClic {
     private Jeu partie;
     private VuePiege vuePiege;
-    private Button bulleAmelioration;
     private Controleur controleur;
     private Pane paneEntitee;
-    private HBox menuFlottant;
+    private HBox menuFlottant; //menu contextuel affiché au clic sur un piège (améliorer/vendre)
+    private static String decoGenerale = "-fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;";
 
-    public GestionnaireClic(Jeu partie, Button bulleAmelioration, Controleur c, Pane paneEntitee) {
+    public GestionnaireClic(Jeu partie, Controleur c, Pane paneEntitee) {
         this.partie = partie;
         this.vuePiege = new VuePiege();
-        this.bulleAmelioration = bulleAmelioration;
-        this.bulleAmelioration.setVisible(false);
         this.controleur = c;
         this.paneEntitee = paneEntitee;
 
-        // Initialisation de la HBox
+        //Initialisation du menu flottant qui contiendra les boutons améliorer/vendre
         this.menuFlottant = new HBox(5);
         this.menuFlottant.setStyle("-fx-padding: 2; -fx-background-radius: 5;");
         this.menuFlottant.setVisible(false);
-
-        this.paneEntitee.getChildren().add(menuFlottant);
+        this.paneEntitee.getChildren().add(menuFlottant);       //Ajout au pane pour qu'il soit toujours présent, juste caché
     }
 
+    //Attache un handler de clic sur l'ImageView d'un piège posé sur la map
+    //caseLigne et caseColonne sont en pixels pour positionner le menu flottant
     public void configurerClic(ImageView imageSurMap, int caseLigne, int caseColonne, String type, Piege p) {
         imageSurMap.setOnMouseClicked(clickEvent -> {
             if (controleur.isPaused()) {
-                clickEvent.consume();
+                clickEvent.consume();   //bloque le clic si le jeu est en pause
             }
             else {
+                //Vérifie si le menu est déjà ouvert sur CE piège précis en regardant la position (x) du piège et de la bulle
                 boolean bulleEstSurCePiege = this.menuFlottant.isVisible() && this.menuFlottant.getLayoutX() == (caseColonne - 60);
 
                 if (!bulleEstSurCePiege) {
-                    partie.selectionnerPiege(p);
+                    partie.selectionnerPiege(p); //selectionne ce piège dans la classe Jeu
 
-                    //Positionnement
+                    //Positionne le menu juste au-dessus du piège cliqué
                     this.menuFlottant.setLayoutX(caseColonne - 60);
                     this.menuFlottant.setLayoutY(caseLigne - 35);
-                    this.menuFlottant.getChildren().clear();
+                    this.menuFlottant.getChildren().clear();    //vide les anciens boutons
 
+                    //Crée les 2 différents boutons
                     Button btnAmeliorer = creerBoutonAmeliorer(imageSurMap, type, p);
                     Button btnVendre = creerBoutonVendre(p);
 
-                    //Assemblage
                     this.menuFlottant.getChildren().addAll(btnAmeliorer, btnVendre);
                     this.menuFlottant.setVisible(true);
-                    this.menuFlottant.toFront();
+                    this.menuFlottant.toFront(); //s'assure que le menu passe devant les ennemis/pièges
                 } else {
+                    //Deuxième clic sur le même piège = ferme le menu
                     this.menuFlottant.setVisible(false);
                 }
-                clickEvent.consume();
+                clickEvent.consume(); //empêche le clic de remonter au panneauTuile et fermer le menu
             }
         });
     }
 
+    //Crée le bouton d'amélioration avec 3 états possibles selon la situation
     private Button creerBoutonAmeliorer(ImageView imageSurMap, String type, Piege p) {
         Button btn = new Button();
-
         String texte;
-        String deco;
+        String couleur;
 
         if (p.getNiveau() >= p.getNivMax()) {
+            //Piège déjà au niveau maximum : bouton désactivé visuellement
             texte = "Niveau Max !";
-            deco = "-fx-background-color: green; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;";
+            couleur = "-fx-background-color: green;";
         }
         else if (p.getCoutAmelioration() > this.partie.getOr().get()) {
+            //Or insuffisant : bouton désactivé visuellement
             texte = "Plus d'or !";
-            deco = "-fx-background-color: darkgrey; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;";
+            couleur = "-fx-background-color: darkgrey;";
         }
         else {
-            texte = p.getCoutAmelioration() + " pieces";
-            deco = "-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;";
+            //Amélioration possible : bouton actif avec le coût affiché
+            texte = "Update : " + p.getCoutAmelioration();
+            couleur = "-fx-background-color: #2980b9;";
 
             btn.setOnAction(e -> {
                 if (controleur.isPaused()) {
-                    e.consume();
+                    e.consume();            //bloque le clic si le jeu est en pause
                 }
                 else {
                     partie.selectionnerPiege(p);
-                    partie.AmeliorerPiege();
+                    partie.AmeliorerPiege();        //améliore le piège dans le modèle
 
+                    //Met à jour l'image du piège selon son nouveau niveau
                     Image nouvelleImage = vuePiege.getImagePour(type + p.getNiveau());
                     if (nouvelleImage != null) {
-                        imageSurMap.setImage(nouvelleImage);
+                        imageSurMap.setImage(nouvelleImage);        //change l'image actuelle par son amélioration
                     }
                     this.menuFlottant.setVisible(false);
                 }
             });
         }
+        //applique le visuel au bouton
         btn.setText(texte);
-        btn.setStyle(deco);
+        btn.setStyle(couleur + decoGenerale);
         btn.setVisible(true);
-
         return btn;
     }
 
+    //Crée le bouton de vente du piège
+    //La suppression visuelle est gérée par le ListChangeListener dans Controleur
     private Button creerBoutonVendre(Piege p) {
-        Button btn = new Button("Vendre: " + p.prixVente());
-        btn.setStyle("-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4;");
+        Button btn = new Button("Sell : " + p.prixVente());
+        btn.setStyle("-fx-background-color: #c0392b;" + decoGenerale);
 
         btn.setOnAction(e -> {
-            e.consume(); // Bloque la propagation pour éviter le bug du double-clic
+            e.consume();    //évite le bug du double-clic
             if (!controleur.isPaused()) {
-                this.partie.VendrePiege();
+                this.partie.VendrePiege();      //retire le piège du modèle et déclenche le ListChangeListener
                 this.menuFlottant.setVisible(false);
             }
         });
