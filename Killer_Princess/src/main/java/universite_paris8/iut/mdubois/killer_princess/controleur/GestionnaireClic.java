@@ -17,9 +17,9 @@ public class GestionnaireClic {
     private Pane paneEntitee;
     private HBox menuFlottant;
 
-    public GestionnaireClic(Jeu partie, VuePiege gestionnaireImages, Button bulleAmelioration, Controleur c, Pane paneEntitee) {
+    public GestionnaireClic(Jeu partie, Button bulleAmelioration, Controleur c, Pane paneEntitee) {
         this.partie = partie;
-        this.vuePiege = gestionnaireImages;
+        this.vuePiege = new VuePiege();
         this.bulleAmelioration = bulleAmelioration;
         this.bulleAmelioration.setVisible(false);
         this.controleur = c;

@@ -2,6 +2,8 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 
 import java.util.ArrayList;
 
+import static universite_paris8.iut.mdubois.killer_princess.modele.Carte.tailleTuile;
+
 public class AppelVagues {
     private Jeu partie;
     private GestionnaireVagues gestionnaireVagues;
@@ -43,8 +45,8 @@ public class AppelVagues {
             }
 
             // Conversion en pixels
-            int pixelX = caseDepartX * 32;
-            int pixelY = caseDepartY * 32;
+            int pixelX = caseDepartX * tailleTuile;
+            int pixelY = caseDepartY * tailleTuile;
 
             Ennemi nouveau = fabriqueEnnemis.creerInstanceEnnemi(type, pixelX, pixelY);
             partie.ajouterEnnemi(nouveau);

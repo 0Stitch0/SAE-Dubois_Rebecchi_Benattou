@@ -7,6 +7,8 @@ import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
 
+import static universite_paris8.iut.mdubois.killer_princess.modele.Carte.tailleTuile;
+
 public class Jeu {
     private IntegerProperty or;
     private ObservableList<Piege> listePieges;
@@ -32,8 +34,8 @@ public class Jeu {
         this.ennemisTues = 0;
         this.modeJeu = modeJeu;
         porte = carte.trouverTuile(100);
-        this.x_Porte = porte.getColonne()*32;
-        this.y_Porte = porte.getLigne()*32;
+        this.x_Porte = porte.getColonne()*tailleTuile;
+        this.y_Porte = porte.getLigne()*tailleTuile;
     }
 
     //Vérifie si la case actuelle est déjà occupée par un autre piège
@@ -60,7 +62,7 @@ public class Jeu {
     //fonction booléenne qui crée un piège à une certaine coordonnée si c'est possible
     public boolean tenterPlacerPiege(String type, int col, int lig, FabriqueInstance fabriquePiege) {
         //Retourne faux si la case est occupée ou si la case n'est ni de l'herbe ni à l'intérieur du plateau
-        if (caseOccupee(lig, col) || !getCarte().peutPoserPiege(col * 32, lig * 32)) {
+        if (caseOccupee(lig, col) || !getCarte().peutPoserPiege(col *tailleTuile, lig * tailleTuile)) {
             return false;
         }
 
@@ -155,8 +157,8 @@ public class Jeu {
 
             //parcours la liste d'ennemis et trouve leur case
             for (Ennemi e : this.listeEnnemis) {
-                int col = (int) (e.getX() / Carte.tailleTuile);
-                int lig = (int) (e.getY() / Carte.tailleTuile);
+                int col = (int) (e.getX() / tailleTuile);
+                int lig = (int) (e.getY() / tailleTuile);
                 Case caseEnnemi = this.carte.getCaseAlgo(col, lig);
 
                 if (caseEnnemi != null) {
