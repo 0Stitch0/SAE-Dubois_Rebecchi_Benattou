@@ -75,7 +75,12 @@ public abstract class Ennemi extends Entite {
 //      deplX= -1;
 //      deplY= 0;
 //      super.deplacmentAutoEntit(deplX, deplY);
-        mouvementBFS();
+        if(this instanceof Invincible){
+            mouvementDijkstra();
+        }
+        else{
+            mouvementBFS();
+        }
     }
 
     private void mouvementBFS() {
@@ -87,6 +92,10 @@ public abstract class Ennemi extends Entite {
         }
        // attaque(); trouver ou le mettre pour qu'il attaque les defences
         deplacer();
+    }
+
+    private void mouvementDijkstra(){
+
     }
 
     private boolean cheminTermine() {
