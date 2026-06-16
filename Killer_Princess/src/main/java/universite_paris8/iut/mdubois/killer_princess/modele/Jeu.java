@@ -62,7 +62,7 @@ public class Jeu {
     //fonction booléenne qui crée un piège à une certaine coordonnée si c'est possible
     public boolean tenterPlacerPiege(String type, int col, int lig, FabriqueInstance fabriquePiege) {
         //Retourne faux si la case est occupée ou si la case n'est ni de l'herbe ni à l'intérieur du plateau
-        if (caseOccupee(lig, col) || !getCarte().peutPoserPiege(col *tailleTuile, lig * tailleTuile)) {
+        if (caseOccupee(lig, col) || !getCarte().peutPoserPiege(col *tailleTuile, lig * tailleTuile, type)) {
             return false;
         }
 

@@ -79,9 +79,10 @@ public class DragAndDrop {
             if (event.getGestureSource() != panneauTuile && event.getDragboard().hasString()) {
                 double x = event.getX();
                 double y = event.getY();
+                String type = event.getDragboard().getString();
 
                 //Vérifie que la case est de l'herbe (posable) et pas un obstacle
-                if (partie.getCarte().peutPoserPiege(x, y)) {
+                if (partie.getCarte().peutPoserPiege(x, y, type)) {
                     event.acceptTransferModes(TransferMode.COPY);       //accepte le dépot de l'image
                 } else {
                     event.acceptTransferModes(TransferMode.NONE);       //refuse le dépot de l'image

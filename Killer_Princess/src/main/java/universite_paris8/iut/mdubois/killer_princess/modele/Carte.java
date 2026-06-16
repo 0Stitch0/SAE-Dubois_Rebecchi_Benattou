@@ -357,7 +357,7 @@ public class Carte {
     }
 
 
-    public boolean peutPoserPiege(double pixelX, double pixelY) {
+    /*public boolean peutPoserPiege(double pixelX, double pixelY) {
         //Convertit les pixels en index de case (ligne/colonne)
         int col = (int) (pixelX / tailleTuile);
         int lig = (int) (pixelY / tailleTuile);
@@ -370,6 +370,25 @@ public class Carte {
             return idTuile == 12 || idTuile == 13;
         }
         return false; // Hors de la carte = interdit
+    }*/
+
+    public boolean peutPoserPiege(double pixelX, double pixelY, String typePiege) {
+        //Convertit les pixels en index de case (ligne/colonne)
+        int col = (int) (pixelX / tailleTuile);
+        int lig = (int) (pixelY / tailleTuile);
+
+        if (lig >= 0 && lig < carte.length && col >= 0 && col < carte[0].length) {
+
+            int idTuile = carte[lig][col];
+
+            if (modeJeu == 2 && (typePiege.equals("TOUR_ARCHERS") || typePiege.equals("CANON"))) {
+                return idTuile == 20; //map2 : tours uniquement sur les 20
+            }
+
+            //map1 ou autres pièges : uniquement sur herbe
+            return idTuile == 12 || idTuile == 13;
+        }
+        return false;       // Hors de la carte = interdit
     }
 }
 
