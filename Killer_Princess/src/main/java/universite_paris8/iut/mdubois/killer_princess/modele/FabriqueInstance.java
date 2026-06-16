@@ -7,7 +7,7 @@ public class FabriqueInstance {
         this.partie = partie;
     }
 
-    //Crée le piège
+    //crée le piège
     public Piege creerInstancePiege(String type) {
         switch (type) {
             case "BARRICADE_BOIS":
@@ -23,6 +23,27 @@ public class FabriqueInstance {
             default:
                 return null;
         }
+    }
+
+    // Pour le mode Survie, vérifie une valeur entre 2
+    public boolean estEntre(int chiffre, int limiteBas, int limitHaut){
+        return chiffre > limiteBas && chiffre <= limitHaut;
+    }
+
+
+    // Pour le mode Survie car choisit aléatoire appelé par le controleur
+    public String retournerStringEnnemi (int chiffre){
+        if (estEntre(chiffre, 1, 5))
+            return "INVINCIBLE";
+        if(estEntre(chiffre, 5, 15))
+            return "PRINCE";
+        if(estEntre(chiffre, 15, 35))
+            return "SHREK";
+        if(estEntre(chiffre, 35, 65))
+            return "CHEVALIER";
+        if (estEntre(chiffre, 65, 100))
+            return "GOBELIN";
+    return null;
     }
 
     public Ennemi creerInstanceEnnemi(String type, int x, int y) {
@@ -44,7 +65,6 @@ public class FabriqueInstance {
 
     public int getCoutPour(String type) {
         Piege piegeTemporaire = this.creerInstancePiege(type);
-
         if (piegeTemporaire != null) {
             return piegeTemporaire.getCout();
         }

@@ -113,20 +113,20 @@ public class VueEnnemis {
         // Taille différentes des images selon les perso
         switch (monstre.getNom()) {
             case "CHEVALIER":
-                barreDeVie.setTranslateX(20);
-                barreDeVie.setTranslateY(20);
+                barreDeVie.setTranslateX(0);
+                barreDeVie.setTranslateY(0);
                 break;
             case "GOBELIN":
-                barreDeVie.setTranslateX(25);
-                barreDeVie.setTranslateY(30);
+                barreDeVie.setTranslateX(0);
+                barreDeVie.setTranslateY(10);
                 break;
             case "SHREK":
-                barreDeVie.setTranslateX(12);
-                barreDeVie.setTranslateY(7);
+                barreDeVie.setTranslateX(0);
+                barreDeVie.setTranslateY(0);
                 break;
             case "PRINCE":
-                barreDeVie.setTranslateX(22);
-                barreDeVie.setTranslateY(32);
+                barreDeVie.setTranslateX(0);
+                barreDeVie.setTranslateY(0);
                 break;
             case "INVINCIBLE":
                 barreDeVie.setTranslateX(0);
@@ -147,23 +147,23 @@ public class VueEnnemis {
         ImageView imageViewsEn = new ImageView();
         imagesEnnemies.put(monstre, imageViewsEn);
 
-        // Taille différentes des images selon les perso
+        // Ajustement de la barre selon l'ennemie
         switch (monstre.getNom()) {
             case "CHEVALIER":
-                imageViewsEn.setFitWidth(72);
-                imageViewsEn.setFitHeight(74);
+                imageViewsEn.setFitWidth(32);
+                imageViewsEn.setFitHeight(34);
                 break;
             case "GOBELIN":
-                imageViewsEn.setFitWidth(82);
-                imageViewsEn.setFitHeight(84);
+                imageViewsEn.setFitWidth(32);
+                imageViewsEn.setFitHeight(34);
                 break;
-            case "SHREK":
-                imageViewsEn.setFitWidth(52);
-                imageViewsEn.setFitHeight(54);
+            case "SHREK"://revoir taille si possible
+                imageViewsEn.setFitWidth(32);
+                imageViewsEn.setFitHeight(34);
                 break;
             case "PRINCE":
-                imageViewsEn.setFitWidth(80);
-                imageViewsEn.setFitHeight(90);
+                imageViewsEn.setFitWidth(32);
+                imageViewsEn.setFitHeight(34);
                 break;
             case "INVINCIBLE":
                 imageViewsEn.setFitWidth(32);
@@ -189,7 +189,7 @@ public class VueEnnemis {
         conteneurMonstre.layoutYProperty().bind(monstre.getYProp());
 
         // Car image ennemie trop bas
-        conteneurMonstre.setTranslateY(-32);
+        conteneurMonstre.setTranslateY(-15);
 
         this.paneEntitee.getChildren().add(conteneurMonstre);
     }

@@ -7,7 +7,7 @@ import javafx.collections.ObservableMap;
 import java.util.ArrayList;
 import static java.lang.reflect.Array.set;
 
-public class Ennemi extends Entite {
+public abstract class Ennemi extends Entite {
 
     private Jeu partie;
     private boolean esquive;
@@ -40,7 +40,7 @@ public class Ennemi extends Entite {
         esquive= false;
         this.carte= partie.getCarte();
         this.vie= new SimpleIntegerProperty(vie);
-        initBFS(x, y);//methode pour a leger le constructeur
+        initBFS(x, y); //methode pour a leger le constructeur
         initBindings();
     }
 
@@ -66,7 +66,6 @@ public class Ennemi extends Entite {
 
         DoubleBinding dxBind= cibleXProp.subtract(getXProp());
         DoubleBinding dyBind= cibleYProp.subtract(getYProp());
-
         distanceBinding= Bindings.createDoubleBinding( ()->Math.hypot(dxBind.get(), dyBind.get()),
                 dxBind, dyBind
         );
@@ -86,6 +85,7 @@ public class Ennemi extends Entite {
             passerCaseSuivante();
             return;
         }
+       // attaque(); trouver ou le mettre pour qu'il attaque les defences
         deplacer();
     }
 
@@ -100,7 +100,7 @@ public class Ennemi extends Entite {
     }
 
     private boolean estArriveSurCase() {
-        return distanceBinding.get()<1.0;
+        return distanceBinding.get()<0.5;
     }
 
     private void passerCaseSuivante() {
@@ -161,4 +161,6 @@ public class Ennemi extends Entite {
             System.out.println("valeur invalide");
         }
     }
+
+  // abstract public attaqueSpeen();
 }

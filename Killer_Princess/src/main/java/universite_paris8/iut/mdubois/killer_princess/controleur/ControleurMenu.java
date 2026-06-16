@@ -22,13 +22,14 @@ public class ControleurMenu implements Initializable {
     @FXML private Pane menu;
     @FXML private Pane settingsMenu;
     @FXML private ImageView start;
-    @FXML private ImageView how;
+    @FXML private ImageView survieMode;
     @FXML private ImageView settings;
     @FXML private ImageView quit;
     @FXML private ImageView returnOption;
     @FXML private ToggleSwitch switchSon;
     @FXML private Slider sliderMusique;
     @FXML private Slider sliderBruitage;
+    public static boolean survie = false;
 
 
     public void initialize(URL url, ResourceBundle resourceBundle){
@@ -49,7 +50,7 @@ public class ControleurMenu implements Initializable {
 
         // Hover sur les cartes  + bruitage
         Style.styleMenuBouton(start);
-        Style.styleMenuBouton(how);
+        Style.styleMenuBouton(survieMode);
         Style.styleMenuBouton(settings);
         Style.styleMenuBouton(quit);
         Style.styleMenuBouton(returnOption);
@@ -83,13 +84,23 @@ public class ControleurMenu implements Initializable {
         // toujours inversion bizarre switchSon
         if(switchSon.isSelected()){
             Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/BrumeDeLoup.wav"));
-
         }
     }
 
     @FXML
-    public void howToPlay(){
+    public void survieMode() throws IOException {
         Son.bruitageSelection();
+        survie = true;
+        FXMLLoader vueFx = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/view.fxml"));
+        Pane rootJeu = vueFx.load();
+        Stage stage = (Stage) root.getScene().getWindow();
+        stage.setScene(new Scene(rootJeu));
+        stage.show();
+
+        // toujours inversion bizarre switchSon
+        if(switchSon.isSelected()){
+            Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/BrumeDeLoup.wav"));
+        }
     }
 
     @FXML
