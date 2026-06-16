@@ -149,20 +149,20 @@ public class Jeu {
 
     public Ennemi trouverEnnemiLePlusProche(){
         Ennemi plusProche = null;
-        //S'il y a un ennemi en jeu et que le nombre d'ennemis tués est supérieur à 5
-        if (!this.listeEnnemis.isEmpty() /*&& ennemisTues>=5*/) {
-            double distanceMin = Double.MAX_VALUE;
+        //S'il y a un ennemi en jeu
+        if (!this.listeEnnemis.isEmpty()) {
+            double distanceMin = Double.MAX_VALUE;      //initialisation de la distance min à beaucoup
 
-            //Calcul de distance de chaque ennemi par Théorème de Pythagore (a^2 + b^2 = c^2)
+            //parcours la liste d'ennemis et trouve leur case
             for (Ennemi e : this.listeEnnemis) {
                 int col = (int) (e.getX() / Carte.tailleTuile);
                 int lig = (int) (e.getY() / Carte.tailleTuile);
                 Case caseEnnemi = this.carte.getCaseAlgo(col, lig);
 
                 if (caseEnnemi != null) {
-                    // BFS depuis la porte vers l'ennemi
+                    //BFS depuis la porte vers l'ennemi
                     Bfs bfs = new Bfs(this.carte, porte);
-                    ArrayList<Case> chemin = bfs.cheminVersSource(caseEnnemi);
+                    ArrayList<Case> chemin = bfs.cheminVersSource(caseEnnemi);      //calcule du nombre de cases minimal pour le chemin
 
                     if (chemin != null && chemin.size() < distanceMin) {
                         distanceMin = chemin.size();
