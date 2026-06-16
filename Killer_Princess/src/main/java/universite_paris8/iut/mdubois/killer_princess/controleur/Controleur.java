@@ -64,6 +64,7 @@ public class Controleur implements Initializable {
     @FXML private TilePane panneauTuile;
     @FXML private Label goldDisplay;
     @FXML private Label waveDisplay;
+    @FXML private Label chrono;
     @FXML private ImageView BARRICADE_BOIS;
     @FXML private ImageView TRAPPE;
     @FXML private ImageView MAGMA;
@@ -151,6 +152,10 @@ public class Controleur implements Initializable {
                 }
             }
         });
+
+        // Bind Chrono
+        //chrono.textProperty().bind(gameLoop.get);
+        
 
         // mode normal avec des vagues
         if (!ControleurMenu.survie){
@@ -248,6 +253,7 @@ public class Controleur implements Initializable {
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
                     partie.mettreAJour();
+                    temps+=1;
                 })
         );
         gameLoop.getKeyFrames().add(kf);

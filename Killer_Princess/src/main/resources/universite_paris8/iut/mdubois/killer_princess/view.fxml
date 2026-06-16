@@ -14,17 +14,23 @@
 
 <BorderPane fx:id="root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.Controleur">
     <top>
-        <HBox fx:id="top" alignment="CENTER" mouseTransparent="false" prefHeight="50.0" spacing="225.0" style="-fx-background-color: grey;" BorderPane.alignment="CENTER">
+        <HBox fx:id="top" alignment="CENTER" mouseTransparent="false" prefHeight="50.0" spacing="150.0" style="-fx-background-color: grey;" BorderPane.alignment="CENTER">
             <children>
                 <ImageView fx:id="iconPause" fitHeight="31.0" fitWidth="35.0" onMouseClicked="#basculerPause">
                     <Image url="@Menu/Pause.png" />
                 </ImageView>
-                <Label fx:id="goldDisplay" text="Pièces : 200" textFill="WHITE">
+                <Label fx:id="goldDisplay" text="Pièces : 200" textFill="white">
                     <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                 </Label>
-                <Label fx:id="waveDisplay" text="Vague : 1 / 5" textFill="WHITE">
+                <Label fx:id="waveDisplay" text="Vague : 1 / 5" textFill="white">
                     <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                 </Label>
+                <HBox>
+                    <Label text="Chrono : " textFill="white">
+                        <font> <Font name="Kokonor Regular" size="18.0" /> </font>
+                    </Label>
+                    <Label fx:id="chrono" text="0" textFill="white"  alignment="CENTER" prefHeight="46.0" prefWidth="8.0"/>
+                </HBox>
                 <ImageView fx:id="iconMenu" fitHeight="37.0" fitWidth="37.0" onMouseClicked="#menuJeu">
                     <Image url="@Menu/iconMenu.png" />
                 </ImageView>
@@ -52,18 +58,18 @@
             </Pane>
 
             <!-- Vague -->
-            <StackPane StackPane.alignment="CENTER" mouseTransparent="true">
-                <ImageView fx:id="nouvelleVague" fitWidth="600" fitHeight="600" preserveRatio="true" opacity="0">
-                    <Image url="@Vague/nouvelleVague.png"></Image>
+            <StackPane mouseTransparent="true" StackPane.alignment="CENTER">
+                <ImageView fx:id="nouvelleVague" fitHeight="600" fitWidth="600" opacity="0" preserveRatio="true">
+                    <Image url="@Vague/nouvelleVague.png" />
                 </ImageView>
                 <ImageView fx:id="trois" opacity="0">
-                    <Image url="@Vague/3.png"></Image>
+                    <Image url="@Vague/3.png" />
                 </ImageView>
                 <ImageView fx:id="deux" opacity="0">
-                    <Image url="@Vague/2.png"></Image>
+                    <Image url="@Vague/2.png" />
                 </ImageView>
                 <ImageView fx:id="un" opacity="0">
-                    <Image url="@Vague/1.png"></Image>
+                    <Image url="@Vague/1.png" />
                 </ImageView>
             </StackPane>
 
