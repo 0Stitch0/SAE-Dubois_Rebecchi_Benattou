@@ -9,9 +9,10 @@ import universite_paris8.iut.mdubois.killer_princess.modele.Destructible;
 import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
 import java.util.HashMap;
 
+import static universite_paris8.iut.mdubois.killer_princess.modele.Carte.tailleTuile;
+
 public class VuePiege {
     private HashMap<String, Image> imagesPieges;
-    private int tailleTuile = 32;
 
     public VuePiege() {
         this.imagesPieges = new HashMap<>();
@@ -45,7 +46,7 @@ public class VuePiege {
     }
 
     public void afficherPiegeSurMap(Piege p, String type, Pane pan, GestionnaireClic gestionnaireClic) {
-        //création de l'image du piège en fonction de son type
+        //création de l'image du piège en fonction de son type et lui attribue la postion du piège
         ImageView imageSurMap = new ImageView(this.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
@@ -82,16 +83,16 @@ public class VuePiege {
                     piegeDestructible.getPdvProperty().lessThan((double) piegeDestructible.getVie())
             );
 
-            //Stockage de la barre de vie dans le piège
+            //Stockage de la barre de vie dans le bagage du piège
             p.getProperties().put("node_barre", barreDeVie);
 
-            //ajout de ma barre de vie au pan
+            //ajout de sa barre de vie au pan
             if (pan != null) {
                 pan.getChildren().add(barreDeVie);
             }
         }
 
-        //ajout du piège au pan
+        //ajout de l'image du piège au pan
         if (pan != null) {
             pan.getChildren().add(imageSurMap);
         }
@@ -99,7 +100,7 @@ public class VuePiege {
 
     public void supprimerPiegeDeLaMap(Piege p, Pane pan) {
         if (p != null && pan != null) {
-            //rangement de ma barre de vie ET de son image dans son "bagage" personnel
+            //récupération de la barre de vie du piège ET de son image de son "bagage" personnel
             ImageView imageSurMap = (ImageView) p.getProperties().get("node_image");
             ProgressBar barreDeVie = (ProgressBar) p.getProperties().get("node_barre");
 
@@ -107,7 +108,7 @@ public class VuePiege {
             if (imageSurMap != null) {
                 pan.getChildren().remove(imageSurMap);
             }
-            //surrpime l'image du piège si il en possède une
+            //surrpime l'image de la barre de vie du piège si il en possède une
             if (barreDeVie != null) {
                 pan.getChildren().remove(barreDeVie);
             }
