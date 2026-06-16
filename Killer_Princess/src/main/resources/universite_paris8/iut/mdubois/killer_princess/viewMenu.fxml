@@ -14,6 +14,7 @@
 <?import javafx.scene.control.Slider?>
 
 <!-- Menu -->
+<?import javafx.scene.layout.HBox?>
 <Pane fx:id="root" prefHeight="840.0" prefWidth="965.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.ControleurMenu">
     <Pane fx:id="menu" prefHeight="844.0" prefWidth="969.0" mouseTransparent="false">
         <Pane prefHeight="400.0" prefWidth="449.0">
@@ -41,6 +42,34 @@
                 <Image url="@Menu/Quit.png" />
             </ImageView>
         </VBox>
+    </Pane>
+
+    <Pane fx:id="choixMapMenu" prefHeight="844.0" prefWidth="969.0" opacity="0.0" mouseTransparent="true">
+        <children>
+
+            <ImageView fitHeight="844.0" fitWidth="969.0" pickOnBounds="true">
+                <image>
+                    <Image url="@Menu/Fond.png" />
+                </image>
+            </ImageView>
+
+            <VBox alignment="CENTER" spacing="40.0" prefHeight="844.0" prefWidth="969.0">
+                <children>
+                    <ImageView fx:id="miniatureMap1" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" onMouseClicked="#clicMap1">
+                        <image>
+                            <Image url="@Menu/BackToMenu.png" />
+                        </image>
+                    </ImageView>
+
+                    <ImageView fx:id="miniatureMap2" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" onMouseClicked="#clicMap2">
+                        <image>
+                            <Image url="@Menu/BackToMenu.png" />
+                        </image>
+                    </ImageView>
+                </children>
+            </VBox>
+
+        </children>
     </Pane>
 
     <!-- Menu Settings -->

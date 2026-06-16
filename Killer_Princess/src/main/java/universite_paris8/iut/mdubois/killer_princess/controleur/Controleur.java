@@ -21,6 +21,8 @@ import universite_paris8.iut.mdubois.killer_princess.vue.*;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import static universite_paris8.iut.mdubois.killer_princess.controleur.ControleurMenu.mapSelectionnee;
+
 public class Controleur implements Initializable {
     private Carte carte;
     private VueCarte vueCarte;
@@ -37,7 +39,6 @@ public class Controleur implements Initializable {
     private Timeline pauseInterVague;
     private boolean defaite = false;
     private DragAndDrop gnd;
-    private int numeroMapActuelle = 1;
     private boolean modeRapideDeclenche = false;
     @FXML
     BorderPane root;
@@ -106,8 +107,8 @@ public class Controleur implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        this.carte = new Carte(numeroMapActuelle);
-        this.partie = new Jeu(numeroMapActuelle, carte);
+        this.carte = new Carte(mapSelectionnee);
+        this.partie = new Jeu(mapSelectionnee, carte);
         this.vueCarte = new VueCarte(panneauTuile, carte);
         this.vueEnnemis = new VueEnnemis(paneEntitee);
         this.spawner = new AppelVagues(partie);
@@ -116,7 +117,7 @@ public class Controleur implements Initializable {
         this.actionSpawn = new Timeline();
         this.pauseInterVague = new Timeline();
         this.blur = new BoxBlur();
-        //this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
+        this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
 
         this.gnd = new DragAndDrop(panneauTuile, fabriqueInstance, paneEntitee, partie, this);
         this.gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
@@ -207,10 +208,6 @@ public class Controleur implements Initializable {
 
         initAnimation();
         this.gameLoop.play();
-    }
-
-    public void setNumeroMap(int numeroMap) {
-        this.numeroMapActuelle = numeroMap;
     }
 
     @FXML

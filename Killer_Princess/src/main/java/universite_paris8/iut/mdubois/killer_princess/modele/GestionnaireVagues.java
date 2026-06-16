@@ -61,10 +61,10 @@ public class GestionnaireVagues {
         Vague v4 = new Vague(3);
         GroupeParVague g8 = new GroupeParVague(8);
         GroupeParVague g9 = new GroupeParVague(11);
-        GroupeParVague g10 = new GroupeParVague(9);
+        GroupeParVague g10 = new GroupeParVague(7);
         g8.ajouterEnnemi("GOBELIN",10);
         g9.ajouterEnnemi("PRINCE",3);
-        g1.ajouterEnnemi("INVINCIBLE", 1);
+        g10.ajouterEnnemi("INVINCIBLE", 1);
         v4.ajouterGroupe(g8);
         v4.ajouterGroupe(g9);
         v4.ajouterGroupe(g10);

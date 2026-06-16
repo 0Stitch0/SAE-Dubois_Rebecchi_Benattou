@@ -28,7 +28,7 @@ public class AppelVagues {
 
         for (String type : groupeMetier.getTypesEnnemis()) {
             int caseDepartX, caseDepartY;
-            int v=0;
+
             if(partie.getModeJeu() == 1) {
                 int minLigne = 1;
                 int maxLigne = 19;
