@@ -47,7 +47,6 @@ public abstract class Piege {
         universite_paris8.iut.mdubois.killer_princess.modele.Ennemi eProche = ennemis.get(0);
 
         for (int i=1; i<ennemis.size(); i++) {
-
             if(ennemis.get(i).getY()<eProche.getY()){
                 eProche = ennemis.get(i);
             }

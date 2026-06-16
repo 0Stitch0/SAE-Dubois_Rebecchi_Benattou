@@ -3,6 +3,6 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 public class Gobelin extends Ennemi {
 
     public Gobelin(Jeu partie, int x, int y) {
-        super(x,  y,3, partie,15, 4, "GOBELIN", 15);
+        super(x,  y, partie,15, 4, "GOBELIN", 15, 2);
     }
 }

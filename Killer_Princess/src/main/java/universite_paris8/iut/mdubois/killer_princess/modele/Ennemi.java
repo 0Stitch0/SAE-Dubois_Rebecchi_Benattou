@@ -7,22 +7,14 @@ import javafx.collections.ObservableMap;
 import java.util.ArrayList;
 import static java.lang.reflect.Array.set;
 
-public abstract class Ennemi extends Entite {
+public abstract class Ennemi extends EnMouvement{
 
     private Jeu partie;
     private boolean esquive;
-    private BooleanProperty attaque;
-    private Piege piegeCible;
-    private int directionEsquive, dureeEsquive;
     private Carte carte;
     private int deplX = -1; //va vers la droite sinon -1 pour aller vers la gauche
     private int deplY = 0; //pour aller en haut ou en bas
-    private int temps;
     private IntegerProperty vie;
-    private final ObservableMap<Object, Object> properties = FXCollections.observableHashMap();
-    public final ObservableMap<Object, Object> getProperties() {
-        return this.properties;
-    }
     //bfs
     private Bfs bfs;
     private Case source;
@@ -34,8 +26,9 @@ public abstract class Ennemi extends Entite {
     private DoubleProperty cibleYProp;
     private DoubleBinding distanceBinding;
 
-    public Ennemi(double x, double y, double vitesse, Jeu partie, int vie, int degats, String nom, int prime) {
-        super(x, y, vitesse, partie.getCarte(), partie, 50, degats, nom, prime);
+    public Ennemi(double x, double y, Jeu partie, int vie, int degats, String nom, int prime, double vitesse){
+        super(x, y, partie, vie, degats, nom, prime, vitesse);
+        carte = partie.getCarte();
         this.partie= partie;
         esquive= false;
         this.carte= partie.getCarte();
@@ -44,7 +37,7 @@ public abstract class Ennemi extends Entite {
         initBindings();
     }
 
-    private void initBFS(double x, double y) {
+    private void initBFS(double x, double y){
         int colonne= (int)(x/carte.getTailleTuile());
         int ligne= (int)(y/carte.getTailleTuile());
 
@@ -60,25 +53,27 @@ public abstract class Ennemi extends Entite {
         }
     }
 
-    private void initBindings() {
+    private void initBindings(){
         cibleXProp= new SimpleDoubleProperty();
         cibleYProp= new SimpleDoubleProperty();
 
         DoubleBinding dxBind= cibleXProp.subtract(getXProp());
         DoubleBinding dyBind= cibleYProp.subtract(getYProp());
-        distanceBinding= Bindings.createDoubleBinding( ()->Math.hypot(dxBind.get(), dyBind.get()),
+        distanceBinding= Bindings.createDoubleBinding(
+                ()->Math.hypot(dxBind.get(), dyBind.get()),
                 dxBind, dyBind
         );
     }
 
-    public void mouvementAutoVersObjctif() {
+    public void mouvementAutoVersObjctif(){
+        //fair e un if si incincible pas attaque
 //      deplX= -1;
 //      deplY= 0;
 //      super.deplacmentAutoEntit(deplX, deplY);
         mouvementBFS();
     }
 
-    private void mouvementBFS() {
+    private void mouvementBFS(){
         if(cheminTermine())return;
         mettreAJourCible();
         if(estArriveSurCase()){
@@ -89,27 +84,27 @@ public abstract class Ennemi extends Entite {
         deplacer();
     }
 
-    private boolean cheminTermine() {
+    private boolean cheminTermine(){
         return chemin==null || chemin.isEmpty() || positionActuelle <= 0;//return true ou false pour savoir si peuvent avancer
     }
 
-    private void mettreAJourCible() {
+    private void mettreAJourCible(){
         Case prochaine= chemin.get(positionActuelle-1);
         cibleXProp.set(prochaine.getColonne()*carte.getTailleTuile());
         cibleYProp.set(prochaine.getLigne()*carte.getTailleTuile());
     }
 
-    private boolean estArriveSurCase() {
+    private boolean estArriveSurCase(){
         return distanceBinding.get()<0.5;
     }
 
-    private void passerCaseSuivante() {
+    private void passerCaseSuivante(){
         getXProp().set(cibleXProp.get());
         getYProp().set(cibleYProp.get());
         positionActuelle--;
     }
 
-    private void deplacer() {
+    private void deplacer(){
         double distance= distanceBinding.get();
         double deplacement= Math.min(getVitesse(), distance);
         double nextX= calculerNextX(distance, deplacement);
@@ -118,23 +113,31 @@ public abstract class Ennemi extends Entite {
         deplacerY(nextY);
     }
 
-    private double calculerNextX(double distance, double deplacement) {
+    private double calculerNextX(double distance, double deplacement){
         return getX()+(cibleXProp.get()-getX())/distance*deplacement;
     }
 
-    private double calculerNextY(double distance, double deplacement) {
+    private double calculerNextY(double distance, double deplacement){
         return getY()+(cibleYProp.get()-getY())/distance*deplacement;
     }
 
     private void deplacerX(double nextX) {
-        if (!carte.estObstacle(nextX, getY(),32,32)) {
+        if (!carte.estObstacle(nextX, getY(),32,32)){
             getXProp().set(nextX);
         }
     }
 
-    private void deplacerY(double nextY) {
-        if (!carte.estObstacle(getX(), nextY,32,32)) {
+    private void deplacerY(double nextY){
+        if(!carte.estObstacle(getX(), nextY,32,32)){
             getYProp().set(nextY);
+        }
+    }
+
+    public void enleverPdv(int degats){
+        if(degats>0){
+            this.vie.set(this.vie.get()-degats);
+        }else{
+            System.out.println("valeur invalide");
         }
     }
 
@@ -154,13 +157,6 @@ public abstract class Ennemi extends Entite {
         return this.vie.get()<=0;
     }
 
-    public void enleverPdv(int degats){
-        if(degats>0){
-            this.vie.set(this.vie.get()-degats);
-        }else{
-            System.out.println("valeur invalide");
-        }
-    }
 
-  // abstract public attaqueSpeen();
+    // abstract public attaqueSpeen(); //methode obligatoire pour ennemie car elel sont diff pour chaque Ennemi
 }

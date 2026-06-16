@@ -16,7 +16,6 @@ public class VueEnnemis {
     private HashMap<String, Image> ennemieRun;
     private HashMap<String, Image> ennemieAttaque;
     @FXML private Pane paneEntitee;
-    //private ImageView imageViewsEn;
     private HashMap<Ennemi, ImageView> imagesEnnemies = new HashMap<>();
 
     public VueEnnemis(Pane paneEnnemie){
@@ -24,12 +23,7 @@ public class VueEnnemis {
         ennemieAttaque = new HashMap<>();
 
         this.paneEntitee = paneEnnemie;
-//        this.imageViewsEn = new ImageView();
-//        imageViewsEn.setFitHeight(35);
-//        imageViewsEn.setFitWidth(32);
-//        paneEnnemie.getChildren().add(imageViewsEn);
         initializeEnnemis();
-        //affichageEn(40);
     }
 
     //sencé recup le chemin
@@ -72,7 +66,6 @@ public class VueEnnemis {
         ennemieAttaque("GOBELIN","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Gobelin_Attack.gif");
         ennemieAttaque("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Shrek_Attack.gif");
         ennemieAttaque("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Prince_Attack.gif");
-        ennemieRun("INVINCIBLE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Invincible_Run.gif");
     }
 
     // Change le gifs de l'ennemie en attaque
