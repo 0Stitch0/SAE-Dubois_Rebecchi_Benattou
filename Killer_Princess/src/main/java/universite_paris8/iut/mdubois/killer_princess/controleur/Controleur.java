@@ -23,59 +23,30 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Controleur implements Initializable {
-    private Carte carte;
     private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
-    private Ennemi ennemis;
-    private int temps;
     private Timeline gameLoop;
-    private int gold = 200;
-    private int enemiesKilled = 0;
-    private int currentWave = 1;
-    private boolean isPaused = false;
-    private ArrayList<Entite> listEntite;
-    private FabriqueInstance fabriquePiege;
+    private FabriqueInstance fabriqueInstance;
     private Jeu partie;
     private AppelVagues spawner;
-    private Timeline chronoVagues;
-    private Timeline actionSpawn;
-    private Timeline pauseInterVague;
-    private boolean partieTerminee;
-    private  DragAndDrop gnd;
+    private Timeline chronoVagues,  actionSpawn,  pauseInterVague;
+    private DragAndDrop gnd;
+    private int temps, numeroMapActuelle = 1;
+    private boolean isPaused = false;
+    private boolean defaite = false;
+    private boolean modeRapideDeclenche = false;
     @FXML BorderPane root;
-    @FXML private Pane paneEntitee;
-    @FXML private ImageView iconMenu;
-    @FXML private Pane menuJeu;
-    @FXML private ImageView returnMenu;
-    @FXML private ImageView settings;
-    @FXML private ImageView backToMenu;
-    @FXML private ImageView restartGame;
-    @FXML private Pane settingsMenu;
-    @FXML private Slider sliderMusique;
-    @FXML private ToggleSwitch switchSon;
-    @FXML private StackPane inventaire;
+    @FXML private Pane paneEntitee, menuJeu;
+    @FXML private StackPane inventaire, ecranFinPartie;
     @FXML private HBox top;
-    @FXML private ImageView iconPause;
-    @FXML private VBox cartePiege1;
-    @FXML private VBox cartePiege2;
-    @FXML private VBox cartePiege3;
-    @FXML private VBox cartePiege4;
-    @FXML private VBox cartePiege5;
-    @FXML private VBox cartePiege6;
+    @FXML private VBox cartePiege1, cartePiege2, cartePiege3, cartePiege4, cartePiege5, cartePiege6;
     @FXML private TilePane panneauTuile;
-    @FXML private Label goldDisplay;
-    @FXML private Label waveDisplay;
-    @FXML private ImageView BARRICADE_BOIS;
-    @FXML private ImageView TRAPPE;
-    @FXML private ImageView MAGMA;
-    @FXML private ImageView TOUR_ARCHERS;
-    @FXML private ImageView CANON;
+    @FXML private Label goldDisplay, waveDisplay;
+    @FXML private ImageView BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON;//image pour piege
     @FXML private BoxBlur blur;
-    @FXML private ImageView nouvelleVague;
-    @FXML private ImageView trois;
-    @FXML private ImageView deux;
-    @FXML private ImageView un;
+    @FXML private ImageView iconPause, iconMenu, restartGame, backToMenu, returnMenu, nouvelleVague, trois, deux, un, victoire, perte;
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
