@@ -29,7 +29,6 @@ public class Controleur implements Initializable {
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
     private Ennemi ennemis;
-    private int temps;
     private Timeline gameLoop;
     private int gold = 200;
     private int enemiesKilled = 0;
@@ -51,12 +50,8 @@ public class Controleur implements Initializable {
     @FXML private ImageView iconMenu;
     @FXML private Pane menuJeu;
     @FXML private ImageView returnMenu;
-    @FXML private ImageView settings;
     @FXML private ImageView backToMenu;
     @FXML private ImageView restartGame;
-    @FXML private Pane settingsMenu;
-    @FXML private Slider sliderMusique;
-    @FXML private ToggleSwitch switchSon;
     @FXML private StackPane inventaire;
     @FXML private HBox top;
     @FXML private ImageView iconPause;
