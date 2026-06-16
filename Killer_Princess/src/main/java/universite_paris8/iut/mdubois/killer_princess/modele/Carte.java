@@ -22,7 +22,7 @@ public class Carte {
         listeAdj= new HashMap<>();
         obstacles= FXCollections.observableArrayList();
 
-        creeHitbox();
+        //creeHitbox();
         construitGraphe();
     }
 
@@ -55,21 +55,21 @@ public class Carte {
     //tile entre 30 et 39 compris = piege (30= trappe, 31=magma, ...)
 
     //hitbox des tile entre >=20 et <=29, des "boites" pour les collisions
-    public void creeHitbox(){
-        for(int i=0; i<carte.length; i++){
-            for(int j=0; j< carte[i].length; j++){
-                int x= j*tailleTuile;//j=colonne donc colonne=x
-                int y= i*tailleTuile;//i=ligne donc ligne=y
-                hitBoxRect= new Rectangle2D(x, y, tailleTuile, tailleTuile);
-                if(carte[i][j]>19 && carte[i][j]<30){
-                    listHitBox.add(hitBoxRect);
-                }
-                else if(carte[i][j]>9 && carte[i][j]<20){
-                    listPiegeHitBox.add(hitBoxRect);
-                }
-            }
-        }
-    }
+//    public void creeHitbox(){
+//        for(int i=0; i<carte.length; i++){
+//            for(int j=0; j< carte[i].length; j++){
+//                int x= j*tailleTuile;//j=colonne donc colonne=x
+//                int y= i*tailleTuile;//i=ligne donc ligne=y
+//                hitBoxRect= new Rectangle2D(x, y, tailleTuile, tailleTuile);
+//                if(carte[i][j]>19 && carte[i][j]<30){
+//                    listHitBox.add(hitBoxRect);
+//                }
+//                else if(carte[i][j]>9 && carte[i][j]<20){
+//                    listPiegeHitBox.add(hitBoxRect);
+//                }
+//            }
+//        }
+//    }
 //dit quel tuiles est un obstacle pour la colision
     public boolean estObstacle(double entiteX, double entiteY, int largeur, int hauteur) {
         // Les coins de la hiybox de l'entite

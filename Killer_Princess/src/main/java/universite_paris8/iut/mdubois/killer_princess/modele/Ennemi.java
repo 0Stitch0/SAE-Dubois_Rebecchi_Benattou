@@ -28,15 +28,15 @@ public abstract class Ennemi extends EnMouvement{
 
     public Ennemi(double x, double y, Jeu partie, int vie, int degats, String nom, int prime, double vitesse){
         super(x, y, partie, vie, degats, nom, prime, vitesse);
-        carte = partie.getCarte();
         this.partie= partie;
+        carte = partie.getCarte();
         esquive= false;
-        this.carte= partie.getCarte();
         this.vie= new SimpleIntegerProperty(vie);
         initBFS(x, y); //methode pour a leger le constructeur
         initBindings();
     }
 
+    //initialise les
     private void initBFS(double x, double y){
         int colonne= (int)(x/carte.getTailleTuile());
         int ligne= (int)(y/carte.getTailleTuile());
@@ -158,5 +158,5 @@ public abstract class Ennemi extends EnMouvement{
     }
 
 
-    // abstract public attaqueSpeen(); //methode obligatoire pour ennemie car elel sont diff pour chaque Ennemi
+    // abstract public attaqueSpeen(); //methode obligatoire pour ennemie car elle sont diff pour chaque Ennemi
 }

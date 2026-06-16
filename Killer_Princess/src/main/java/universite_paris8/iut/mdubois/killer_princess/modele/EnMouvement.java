@@ -100,6 +100,11 @@ public abstract class EnMouvement extends Entite {
         }
     }
 
+    public double getVitesse(){
+        return vitesse;
+    }
+
+
     public abstract void mouvementAutoVersObjctif();
 
 }

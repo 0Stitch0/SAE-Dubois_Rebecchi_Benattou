@@ -14,7 +14,6 @@ public class Entite {
     private String nom;
     private Piege piegeCible;
     private int vie, degats, prime;
-    private double vitesse; // a voir si certain vont plus vite ex rat plus rapide que soldat ??
     private int hautEntit = 32;
     private int largEntit = 32;
     private int temps = 0;
@@ -126,7 +125,4 @@ public class Entite {
         return degats;
     }
 
-    public double getVitesse(){
-        return vitesse;
-    }
 }
