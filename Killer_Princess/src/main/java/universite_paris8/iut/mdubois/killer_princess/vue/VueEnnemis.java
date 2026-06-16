@@ -89,28 +89,15 @@ public class VueEnnemis {
         image.setImage(gif);
     }
 
-    //
-
-    //affiche les images via leurs id
-    /*public void affichageEn(int id){
-        Image nouvIm = imageEn.get(id);
-        if(nouvIm != null){
-            imageViewsEn.setImage(nouvIm);
-        }
-    }*/
-
-//    public ImageView getImageViewsEn(){
-//        return imageViewsEn;
-//    }
-
     public void creerVuePourEnnemi(Ennemi monstre) {
         VBox conteneurMonstre = new VBox(2);
 
+        //Initialise la barre de vie
         ProgressBar barreDeVie = new ProgressBar();
         barreDeVie.setPrefWidth(32);
         barreDeVie.setPrefHeight(10);
 
-        // Taille différentes des images selon les perso
+       // Ajustement de la barre selon l'ennemie
         switch (monstre.getNom()) {
             case "CHEVALIER":
                 barreDeVie.setTranslateX(0);
@@ -138,6 +125,7 @@ public class VueEnnemis {
                 break;
         }
 
+        //réduit la barre de vie en fonction des pdv de l'ennemi avec un bind
         barreDeVie.progressProperty().bind(
                 monstre.pdvProperty().divide((double) monstre.getVie())
         );
@@ -145,9 +133,9 @@ public class VueEnnemis {
         barreDeVie.setStyle("-fx-accent: red;");
 
         ImageView imageViewsEn = new ImageView();
-        imagesEnnemies.put(monstre, imageViewsEn);
+        imagesEnnemies.put(monstre, imageViewsEn);      //ajoute l'image et sa barre de vie au bagage de l'ennemi
 
-        // Ajustement de la barre selon l'ennemie
+        // Taille différentes des images selon les perso
         switch (monstre.getNom()) {
             case "CHEVALIER":
                 imageViewsEn.setFitWidth(32);
@@ -176,7 +164,7 @@ public class VueEnnemis {
         }
 
         conteneurMonstre.getChildren().addAll(barreDeVie, imageViewsEn);
-        monstre.getProperties().put("node_barre", conteneurMonstre);
+        monstre.getProperties().put("conteneur_monstre", conteneurMonstre);
         System.out.println(monstre.getNom());
 
         // Changer selon run ou attaque
@@ -185,6 +173,7 @@ public class VueEnnemis {
             imageViewsEn.setImage(texture);
         }
 
+        //fait avancer l'image de l'ennemi et sa barre en fonction de sa position dans le jeu
         conteneurMonstre.layoutXProperty().bind(monstre.getXProp());
         conteneurMonstre.layoutYProperty().bind(monstre.getYProp());
 
@@ -196,12 +185,11 @@ public class VueEnnemis {
 
     public void supprimerEnnemiDeLaMap(Ennemi e, Pane pan) {
         if (e != null && pan != null) {
-            VBox v = (VBox) e.getProperties().get("node_barre");
+            VBox v = (VBox) e.getProperties().get("conteneur_monstre");    //récupère l'image du monstre et sa barre de vie
 
             if (v != null) {
-                pan.getChildren().remove(v);
+                pan.getChildren().remove(v);        //les retire de l'affichage du jeu
             }
-            System.out.println("Ennemi nettoyé de la carte.");
         }
     }
 }
