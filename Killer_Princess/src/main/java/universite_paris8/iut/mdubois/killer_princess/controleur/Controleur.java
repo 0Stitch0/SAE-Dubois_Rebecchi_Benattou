@@ -162,7 +162,6 @@ public class Controleur implements Initializable {
             switchPause();
     }
 
-
     @FXML
     public void backToMenu() throws Exception{
         Son.bruitageSelection();
@@ -205,31 +204,37 @@ public class Controleur implements Initializable {
         gameLoop.setCycleCount(Timeline.INDEFINITE);
 
         KeyFrame kf = new KeyFrame(
-                // on définit le FPS (nbre de frame par seconde)
+                /// on définit le FPS (nbre de frame par seconde)
              Duration.seconds(0.017),
-                // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
-                (ev -> {//pas de if pour mouvement lisse pas sacadé
+                /// c'est un eventHandler d'ou le lambda on définit ce qui se passe à chaque frame
+                (ev -> {///pas de if pour mouvement lisse pas sacadé
                     partie.mettreAJour();
                     temps++;
-                    for (Piege p : new ArrayList<>(partie.getListePieges())) {
-                        if (p instanceof Canon canon) {
-                            Ennemi cible = canon.getCibleActuelle();
-                            if (cible != null) {
-                                vueProjectil.lancerBoulet(canon, cible, paneEntitee);
-                            }
-                        }
-                    } for (Piege p : new ArrayList<>(partie.getListePieges())) {
-                        if (p instanceof TourDarchers tourArcher) {
-                            Ennemi cible = tourArcher.getCibleActuelle();
-                            if (cible != null) {
-                                vueProjectil.lancerFleche(tourArcher, cible, paneEntitee);
-                            }
-                        }
-                    }
-
+                    mettreAJourProjectils();
                 })
         );
         gameLoop.getKeyFrames().add(kf);
+    }
+
+    /**
+     * ça permet d'avoir les boulet ou fleche d'afficher quand
+     * canon et la tour d'achers son mise et attaque
+     */
+    private void mettreAJourProjectils() {
+        for (Piege p : new ArrayList<>(partie.getListePieges())) {
+            if (p instanceof Canon canon) {
+                Ennemi cible = canon.getCibleActuelle();
+                if (cible != null) {
+                    vueProjectil.lancerBoulet(canon, cible, paneEntitee);
+                }
+            }
+            if (p instanceof TourDarchers tourArcher) {
+                Ennemi cible = tourArcher.getCibleActuelle();
+                if (cible != null) {
+                    vueProjectil.lancerFleche(tourArcher, cible, paneEntitee);
+                }
+            }
+        }
     }
 
     @FXML
@@ -277,9 +282,9 @@ public class Controleur implements Initializable {
     private void gererApparitionEnnemi() {
         if(!partie.estPartieGagnee()){
             this.spawner.spawnUnGroupe(); // plus besoin de récupérer la liste
-            if (partie.getGestionnaireVagues().vagueTerminee()) {
-                if (chronoVagues != null) chronoVagues.stop();
-                if (partie.getVague().get() < 4) {
+            if partie.getGestionnaireVagues().vagueTerminee()){
+                if(chronoVagues != null) chronoVagues.stop();
+                if(partie.getVague().get() < 4){
                     Timeline pauseInterVague = new Timeline(
                             new KeyFrame(Duration.seconds(26), event -> {
                                 nouvelleVague.setOpacity(1);
