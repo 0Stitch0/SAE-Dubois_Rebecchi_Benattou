@@ -7,6 +7,7 @@ import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
+import javafx.scene.image.Image;
 import universite_paris8.iut.mdubois.killer_princess.modele.FabriqueInstance;
 import universite_paris8.iut.mdubois.killer_princess.modele.Jeu;
 import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
@@ -61,7 +62,7 @@ public class DragAndDrop {
                 if (partie.getOr().get() >= fabriquePiege.getCoutPour(libelleObjet)) {
                     Dragboard db = boutonClique.startDragAndDrop(TransferMode.ANY);
 
-                    javafx.scene.image.Image imageFantome = new javafx.scene.image.Image(boutonClique.getImage().getUrl(), 64, 64, true, true);
+                    Image imageFantome = new Image(boutonClique.getImage().getUrl(), 64, 64, true, true);
                     db.setDragView(imageFantome);
                     db.setDragViewOffsetX(32);
                     db.setDragViewOffsetY(32);

@@ -98,11 +98,13 @@ public class VuePiege {
 
             if (pan != null) {
                 pan.getChildren().add(barreDeVie);
+                barreDeVie.toBack();
             }
         }
 
         if (pan != null) {
             pan.getChildren().add(imageSurMap);
+            imageSurMap.toBack();//pour avoir les images des piege en dessous des ennemsi utile dasn visuel trappe
         }
     }
 

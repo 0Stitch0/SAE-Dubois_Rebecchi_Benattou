@@ -41,14 +41,8 @@
             <ImageView fitHeight="165.0" fitWidth="120.0" preserveRatio="true" translateX="-425.0" translateY="50.0">
                 <Image url="@Chateau/Chateau_Dragon.png" />
             </ImageView>
-                <!-- ajout image ennemie-->
             <Pane fx:id="paneEntitee" mouseTransparent="false">
 <!--                <Button onAction="#basculerPause" text="PAUSE" />-->
-                <!--<ImageView fx:id="ennemie" fitWidth="64" fitHeight="64" layoutX="650" layoutY="350">
-                    <image>
-                        <Image url="@Ennemie/chevalierTest.png"/>
-                    </image>
-                </ImageView>-->
             </Pane>
 
             <!-- Vague -->

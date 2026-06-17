@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class BarricadeBois extends Destructible {
     private static final int degatInflig = 2;
-    private static final int INTERVALLE = 60; // 1 attaque par seconde (60 ticks)
+    private static final int INTERVALLE = 60; // 1 attaque par seconde
     private int cooldown = 0;
 
     public BarricadeBois(double x, double y, Jeu partie) {
