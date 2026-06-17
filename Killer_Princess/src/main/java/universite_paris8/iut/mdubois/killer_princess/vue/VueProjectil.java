@@ -1,0 +1,94 @@
+package universite_paris8.iut.mdubois.killer_princess.vue;
+
+import javafx.animation.TranslateTransition;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
+import javafx.util.Duration;
+import universite_paris8.iut.mdubois.killer_princess.modele.*;
+
+import java.net.URL;
+import java.util.HashMap;
+
+public class VueProjectil{
+
+    private HashMap<String, Image> imagesProjectils;
+
+    public VueProjectil(){
+        imagesProjectils = new HashMap<>();
+        initialiserImages();
+    }
+
+    /** permet de s'assurer que l'image est bien trouvée via le print qui nous indique si elle n'est pas trouvée
+    * prend en parametre le chemin pour recuperer l'image puis nous l'affiche ou nous met dans le terminal le print
+     * */
+    public Image creerImage(String chemin){
+        URL urlIm = getClass().getResource(chemin);
+        if(urlIm == null){
+            System.out.println("Image non trouvée: " + chemin);
+            return null;
+        }
+        return new Image(urlIm.toString());
+    }
+
+    /**
+     * Viens ajouter le chemin et une id d'image pour pouvoir garder une seule vue pour Canon et Tour d'Archer
+     */
+    public void ajouterImageBoulet(String nom, String chemin){
+        Image image = creerImage(chemin);
+        if(image != null){
+            imagesProjectils.put(nom, image);
+        }
+    }
+
+    /**
+     * donne un id au image pour faciliter leurs utilisation
+     */
+    private void initialiserImages(){
+        ajouterImageBoulet("boulet", "/universite_paris8/iut/mdubois/killer_princess/Piege/CanonBalle.png");
+        ajouterImageBoulet("fleche", "/universite_paris8/iut/mdubois/killer_princess/Piege/Fleche.png");
+    }
+
+    // Méthode générique privée
+    private void lancerProjectil(String nomProject, double departX, double departY, Ennemi cible, Pane pan) {
+        ImageView projectil = creerImageBoulet(nomProject);
+        if (projectil == null) return;
+
+        projectil.setLayoutX(departX + 10);
+        projectil.setLayoutY(departY + 16);
+        pan.getChildren().add(projectil);
+
+        TranslateTransition transition = construireTransition(projectil, departX, departY, cible, pan);
+        transition.play();
+    }
+
+    // Méthodes publiques qui appellent la générique
+    public void lancerBoulet(Canon canon, Ennemi cible, Pane pan) {
+        lancerProjectil("boulet", canon.getX(), canon.getY(), cible, pan);
+    }
+
+    public void lancerFleche(TourDarchers tour, Ennemi cible, Pane pan) {
+        lancerProjectil("fleche", tour.getX(), tour.getY(), cible, pan);
+    }
+
+    // Crée l'ImageView du boulet avec sa taille
+    private ImageView creerImageBoulet(String nom){
+        Image image = imagesProjectils.get(nom);
+        if(image == null) {
+            return null;
+        }
+        ImageView boulet = new ImageView(image);
+        boulet.setFitWidth(12);
+        boulet.setFitHeight(12);
+        return boulet;
+    }
+
+    // Construit et configure l'animation du boulet vers la cible
+    private TranslateTransition construireTransition(ImageView projectil, double departX, double departY, Ennemi cible, Pane pan) {
+        TranslateTransition transition = new TranslateTransition(Duration.millis(300), projectil);
+        transition.setByX((cible.getX() + 10) - (departX + 16));
+        transition.setByY((cible.getY() + 16) - (departY + 16));
+        transition.setOnFinished(e -> pan.getChildren().remove(projectil));
+        return transition;
+    }
+}

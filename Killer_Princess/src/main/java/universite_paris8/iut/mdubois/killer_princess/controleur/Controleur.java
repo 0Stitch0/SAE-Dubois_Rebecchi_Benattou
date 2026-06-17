@@ -8,13 +8,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import org.controlsfx.control.ToggleSwitch;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
@@ -28,6 +26,7 @@ public class Controleur implements Initializable {
     private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
+    private VueProjectil vueCanonProjet;
     private Timeline gameLoop;
     private FabriqueInstance fabriqueInstance, fabriquePiege;
     private Jeu partie;
@@ -58,6 +57,7 @@ public class Controleur implements Initializable {
         vueEnnemis = new VueEnnemis(paneEntitee);
         spawner = new AppelVagues(partie);
         vuePiege = new VuePiege();
+        vueCanonProjet = new VueProjectil();
         fabriquePiege = new FabriqueInstance(partie);
         actionSpawn = new Timeline();
         pauseInterVague = new Timeline();
@@ -211,6 +211,14 @@ public class Controleur implements Initializable {
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
                     partie.mettreAJour();
                     temps++;
+                    for (Piege p : new ArrayList<>(partie.getListePieges())) {
+                        if (p instanceof Canon canon) {
+                            Ennemi cible = canon.getCibleActuelle();
+                            if (cible != null) {
+                                vueCanonProjet.lancerBoulet(canon, cible, paneEntitee);
+                            }
+                        }
+                    }
                 })
         );
         gameLoop.getKeyFrames().add(kf);
