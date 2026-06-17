@@ -282,7 +282,7 @@ public class Controleur implements Initializable {
     private void gererApparitionEnnemi() {
         if(!partie.estPartieGagnee()){
             this.spawner.spawnUnGroupe(); // plus besoin de récupérer la liste
-            if partie.getGestionnaireVagues().vagueTerminee()){
+            if (partie.getGestionnaireVagues().vagueTerminee()){
                 if(chronoVagues != null) chronoVagues.stop();
                 if(partie.getVague().get() < 4){
                     Timeline pauseInterVague = new Timeline(
