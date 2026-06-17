@@ -11,7 +11,7 @@ public class FabriqueInstance {
     public Piege creerInstancePiege(String type, double x, double y) {
         switch (type) {
             case "BARRICADE_BOIS":
-                return new BarricadeBois(x, y, partie;
+                return new BarricadeBois(x, y, partie);
             case "TOUR_ARCHERS":
                 return new TourDarchers(x, y, partie);
             case "CANON":

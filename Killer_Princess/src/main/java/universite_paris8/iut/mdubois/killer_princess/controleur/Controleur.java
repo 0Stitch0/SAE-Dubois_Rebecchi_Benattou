@@ -79,7 +79,7 @@ public class Controleur implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         this.carte = new Carte(mapSelectionnee);
-        this.partie = new Jeu(mapSelectionnee, carte);
+        this.partie = new Jeu(mapSelectionnee);
         this.vueCarte = new VueCarte(panneauTuile, carte);
         this.vueEnnemis = new VueEnnemis(paneEntitee);
         this.spawner = new AppelVagues(partie);
@@ -88,7 +88,7 @@ public class Controleur implements Initializable {
         this.actionSpawn = new Timeline();
         this.pauseInterVague = new Timeline();
         this.blur = new BoxBlur();
-        //this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
+        this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
 
         this.gnd = new DragAndDrop(panneauTuile, fabriqueInstance, paneEntitee, partie, this);
         this.gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
@@ -152,7 +152,7 @@ public class Controleur implements Initializable {
         // mode normal avec des vagues
         if (!ControleurMenu.survie){
             this.spawner = new AppelVagues(partie);
-            if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
+            if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<partie.getGestionnaireVagues().getNbTotalVagues()) {
                 SpawnVagues();
             }
         }
@@ -422,6 +422,7 @@ public class Controleur implements Initializable {
 
             //S'il reste des vagues et qu'il y a des ennemis en vie -> Pause de 30s
             if (partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues() && !partie.getListeEnnemis().isEmpty()) {
+                if (pauseInterVague != null) pauseInterVague.stop(); // évite les conflits
                 declencherPauseInterVague(26, 27, 28, 29, 30);
             }
         }
@@ -458,13 +459,18 @@ public class Controleur implements Initializable {
         }
     }
 
-    private void skipTimerVagues(){
-        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {     //On vérifie si la vague a finie de spawner ET qu'il n'y a plus aucun ennemi
+    private void skipTimerVagues() {
+        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {
             if (!modeRapideDeclenche && partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
                 System.out.println("Tous les ennemis sont morts ! Passage en mode rapide.");
+                modeRapideDeclenche = true;
 
-                modeRapideDeclenche = true; // On verrouille pour ne passer ici qu'UNE seule fois
-                declencherPauseInterVague(1, 2, 3, 3.5, 4); //Décompte de 3s
+                // Stoppe la pause longue si elle tourne
+                if (pauseInterVague != null) {
+                    pauseInterVague.stop();
+                }
+
+                declencherPauseInterVague(1, 2, 3, 3.5, 4);
             }
         }
     }

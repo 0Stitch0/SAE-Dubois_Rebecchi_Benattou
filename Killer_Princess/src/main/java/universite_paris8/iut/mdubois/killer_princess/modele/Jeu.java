@@ -7,6 +7,8 @@ import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
 
+import static universite_paris8.iut.mdubois.killer_princess.modele.Carte.tailleTuile;
+
 public class Jeu {
     private IntegerProperty or;
     private ObservableList<Piege> listePieges;
@@ -28,7 +30,7 @@ public class Jeu {
         this.listePieges = FXCollections.observableArrayList();
         this.listeEnnemis = FXCollections.observableArrayList();
         this.gestionnaireVagues = new GestionnaireVagues();
-        this.carte = new Carte();
+        this.carte = new Carte(modeJeu);
         this.ennemisTues = 0;
         this.modeJeu = modeJeu;
         porte = carte.trouverTuile(100);
@@ -176,7 +178,7 @@ public class Jeu {
         Ennemi plusProche = trouverEnnemiLePlusProche();
 
         //Si on a trouvé l'ennemi le plus proche
-        if (plusProche != null && ennemisTues>=15) {
+        if (plusProche != null /*&& ennemisTues>=15*/) {
             //On le "tue" en le retirant directement de la liste d'ennemis
             this.listeEnnemis.remove(plusProche);
             ajouterOr(plusProche.getPrime());       //on gagne l'argent de sa prime
