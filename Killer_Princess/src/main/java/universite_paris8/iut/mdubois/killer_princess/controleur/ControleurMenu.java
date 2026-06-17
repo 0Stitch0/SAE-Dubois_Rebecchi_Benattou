@@ -8,7 +8,9 @@ import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.Slider;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.controlsfx.control.ToggleSwitch;
 import universite_paris8.iut.mdubois.killer_princess.modele.Son;
@@ -20,15 +22,21 @@ import java.util.ResourceBundle;
 public class ControleurMenu implements Initializable {
     @FXML private Pane root;
     @FXML private Pane menu;
+    @FXML private Pane choixMapMenu;
     @FXML private Pane settingsMenu;
     @FXML private ImageView start;
-    @FXML private ImageView how;
+    @FXML private ImageView survieMode;
     @FXML private ImageView settings;
     @FXML private ImageView quit;
     @FXML private ImageView returnOption;
     @FXML private ToggleSwitch switchSon;
     @FXML private Slider sliderMusique;
     @FXML private Slider sliderBruitage;
+
+    @FXML private ImageView miniatureMap1;
+    @FXML private ImageView miniatureMap2;
+    public static boolean survie = false;
+    public static int mapSelectionnee = 1;
 
 
     public void initialize(URL url, ResourceBundle resourceBundle){
@@ -49,10 +57,12 @@ public class ControleurMenu implements Initializable {
 
         // Hover sur les cartes  + bruitage
         Style.styleMenuBouton(start);
-        Style.styleMenuBouton(how);
+        Style.styleMenuBouton(survieMode);
         Style.styleMenuBouton(settings);
         Style.styleMenuBouton(quit);
         Style.styleMenuBouton(returnOption);
+        Style.styleMenuBouton(miniatureMap1);
+        Style.styleMenuBouton(miniatureMap2);
 
 
         // Mettre On ou Off le son
@@ -72,8 +82,47 @@ public class ControleurMenu implements Initializable {
     }
 
     @FXML
-    public void startGame() throws IOException{
+    public void startGame() {
         Son.bruitageSelection();
+
+        //On masque le menu principal
+        menu.setOpacity(0);
+        menu.setMouseTransparent(true);
+
+        //On affiche le panneau de sélection déjà créé par la Vue FXML
+        choixMapMenu.setOpacity(1);
+        choixMapMenu.setMouseTransparent(false);
+    }
+
+    @FXML
+    public void clicMap1() throws IOException {
+        mapSelectionnee = 1; // Mise à jour du Modèle
+        lancerLeJeu();       // Changement de Vue
+    }
+
+    @FXML
+    public void clicMap2() throws IOException {
+        mapSelectionnee = 2; // Mise à jour du Modèle
+        lancerLeJeu();       // Changement de Vue
+    }
+
+    private void lancerLeJeu() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/view.fxml"));
+        Pane rootJeu = loader.load();
+        Stage stage = (Stage) root.getScene().getWindow();
+        stage.setScene(new Scene(rootJeu));
+        stage.show();
+
+        // toujours inversion bizarre switchSon
+        if (switchSon.isSelected()) {
+            Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/BrumeDeLoup.wav"));
+        }
+    }
+
+    @FXML
+    public void survieMode() throws IOException {
+        Son.bruitageSelection();
+        survie = true;
         FXMLLoader vueFx = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/view.fxml"));
         Pane rootJeu = vueFx.load();
         Stage stage = (Stage) root.getScene().getWindow();
@@ -83,13 +132,7 @@ public class ControleurMenu implements Initializable {
         // toujours inversion bizarre switchSon
         if(switchSon.isSelected()){
             Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/BrumeDeLoup.wav"));
-
         }
-    }
-
-    @FXML
-    public void howToPlay(){
-        Son.bruitageSelection();
     }
 
     @FXML
@@ -112,5 +155,4 @@ public class ControleurMenu implements Initializable {
         Son.bruitageSelection();
         Platform.exit();
     }
-
 }

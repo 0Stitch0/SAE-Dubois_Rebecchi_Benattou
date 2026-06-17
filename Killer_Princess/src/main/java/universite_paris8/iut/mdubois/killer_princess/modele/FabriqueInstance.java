@@ -16,8 +16,6 @@ public class FabriqueInstance {
                 return new TourDarchers(x, y, partie);
             case "CANON":
                 return new Canon(x, y, partie);
-            case "DRAGON":
-                return new Dragon(partie);
             case "MAGMA":
                 return new Magma(x, y, partie);
             case "TRAPPE":
@@ -28,6 +26,27 @@ public class FabriqueInstance {
             default:
                 return null;
         }
+    }
+
+    // Pour le mode Survie, vérifie une valeur entre 2
+    public boolean estEntre(int chiffre, int limiteBas, int limitHaut){
+        return chiffre > limiteBas && chiffre <= limitHaut;
+    }
+
+
+    // Pour le mode Survie car choisit aléatoire appelé par le controleur
+    public String retournerStringEnnemi (int chiffre){
+        if (estEntre(chiffre, 1, 5))
+            return "INVINCIBLE";
+        if(estEntre(chiffre, 5, 15))
+            return "PRINCE";
+        if(estEntre(chiffre, 15, 35))
+            return "SHREK";
+        if(estEntre(chiffre, 35, 65))
+            return "CHEVALIER";
+        if (estEntre(chiffre, 65, 100))
+            return "GOBELIN";
+        return null;
     }
 
     public Ennemi creerInstanceEnnemi(String type, int x, int y) {
@@ -46,14 +65,6 @@ public class FabriqueInstance {
                 return null;
         }
     }
-
-//    public int getCoutPour(String type) {
-//        Piege piegeTemporaire = this.creerInstancePiege(type);
-//        if (piegeTemporaire != null) {
-//            return piegeTemporaire.getCout();
-//        }
-//        return 0;
-//    }
 
     public int getCoutPour(String type) {
         Piege piegeTemporaire = this.creerInstancePiege(type, 0, 0);

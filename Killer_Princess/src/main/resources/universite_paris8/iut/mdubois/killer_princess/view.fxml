@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
+<?import javafx.scene.control.Button?>
 <BorderPane fx:id="root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universite_paris8.iut.mdubois.killer_princess.controleur.Controleur">
     <top>
         <HBox fx:id="top" alignment="CENTER" mouseTransparent="false" prefHeight="50.0" spacing="225.0" style="-fx-background-color: grey;" BorderPane.alignment="CENTER">
@@ -22,7 +23,7 @@
                 <Label fx:id="goldDisplay" text="Pièces : 200" textFill="WHITE">
                     <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                 </Label>
-                <Label fx:id="waveDisplay" text="Vague : 1 / 5" textFill="WHITE">
+                <Label fx:id="waveDisplay" text="Vague : 1 / 6" textFill="WHITE">
                     <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                 </Label>
                 <ImageView fx:id="iconMenu" fitHeight="37.0" fitWidth="37.0" onMouseClicked="#menuJeu">
@@ -31,15 +32,14 @@
             </children>
         </HBox>
     </top>
-
     <center>
         <StackPane>
             <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
-            <ImageView fitHeight="165.0" fitWidth="100.0" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
-                <Image url="@Chateau/Princesse_Chateau.png" />
+            <ImageView fx:id="imagePrincesse" fitHeight="165.0" fitWidth="100.0" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
+                <Image url="@Chateau/Princesse_Chateau.png"/>
             </ImageView>
-            <ImageView fitHeight="165.0" fitWidth="120.0" preserveRatio="true" translateX="-425.0" translateY="50.0">
-                <Image url="@Chateau/Chateau_Dragon.png" />
+            <ImageView fx:id="imageDragon" fitHeight="165.0" fitWidth="120.0" preserveRatio="true" translateX="-425.0" translateY="50.0">
+                <Image url="@Chateau/Chateau_Dragon.png"/>
             </ImageView>
             <Pane fx:id="paneEntitee" mouseTransparent="false">
 <!--                <Button onAction="#basculerPause" text="PAUSE" />-->
@@ -254,7 +254,7 @@
                   <!-- Fire -->
                   <VBox prefHeight="200.0" prefWidth="100.0">
                       <children>
-                          <ImageView fitHeight="106.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
+                          <ImageView fitHeight="106.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#Dragon">
                               <VBox.margin>
                                   <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
                               </VBox.margin>
@@ -274,4 +274,17 @@
           </HBox>
       </StackPane>
    </bottom>
+    <StackPane fx:id="ecranFinPartie" opacity="0.0" mouseTransparent="true" prefHeight="672.0" prefWidth="960.0" style="-fx-font-size: 40px; -fx-font-weight: bold;">
+        <children>
+            <!-- <Label fx:id="texteFin" style="-fx-font-size: 50px; -fx-text-fill: white; -fx-font-weight: bold;" translateX="350" translateY="80"/> -->
+            <StackPane StackPane.alignment="TOP_CENTER" mouseTransparent="true">
+                <ImageView fx:id="victoire" opacity="0" translateX="250" translateY="25">
+                    <Image url="@Vague/Victory.png"></Image>
+                </ImageView>
+                <ImageView fx:id="perte" opacity="0" translateX="250" translateY="25">
+                    <Image url="@Vague/Game_Over.png"></Image>
+                </ImageView>
+            </StackPane>
+        </children>
+    </StackPane>
 </BorderPane>

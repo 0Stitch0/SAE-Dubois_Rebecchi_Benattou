@@ -17,11 +17,11 @@ import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.ResourceBundle;
 
-public class Controleur implements Initializable {
+import static universite_paris8.iut.mdubois.killer_princess.controleur.ControleurMenu.mapSelectionnee;
 
+public class Controleur implements Initializable {
     private Carte carte;
     private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
@@ -37,6 +37,7 @@ public class Controleur implements Initializable {
     private boolean isPaused = false;
     private boolean defaite = false;
     private boolean modeRapideDeclenche = false;
+    private java.util.ArrayList<Ennemi> fileAttenteSpawn = new java.util.ArrayList<>();
     @FXML BorderPane root;
     @FXML private Pane paneEntitee, menuJeu;
     @FXML private StackPane inventaire, ecranFinPartie;
@@ -51,19 +52,18 @@ public class Controleur implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        partie = new Jeu();
-        carte = new Carte();
+        partie = new Jeu(mapSelectionnee);
+        carte = new Carte(mapSelectionnee);
         vueCarte = new VueCarte(panneauTuile, carte);
         vueEnnemis = new VueEnnemis(paneEntitee);
         spawner = new AppelVagues(partie);
         vuePiege = new VuePiege();
-        vueProjectil = new VueProjectil();
         fabriquePiege = new FabriqueInstance(partie);
         actionSpawn = new Timeline();
         pauseInterVague = new Timeline();
         blur = new BoxBlur();
-        gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
         inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
+        gnd = new DragAndDrop(panneauTuile, fabriquePiege, paneEntitee, partie, this);
 
         gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);
         gnd.configurerCibleDrag();
@@ -123,10 +123,32 @@ public class Controleur implements Initializable {
                 }
             }
         });
-        this.spawner = new AppelVagues(partie);
-        if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<4) {
-            boutonTestSpawnClique();
+
+        // mode normal avec des vagues
+        if (!ControleurMenu.survie){
+            this.spawner = new AppelVagues(partie);
+            if(partie.getGestionnaireVagues().getVagueActuelle().getNum()<partie.getGestionnaireVagues().getNbTotalVagues()) {
+                SpawnVagues();
+            }
         }
+        // survie mode
+        else{
+            vagueInfini();
+        }
+
+        //changement des images du chateau pour la map2
+        if (mapSelectionnee == 2) {
+            imagePrincesse.setTranslateX(400);
+            imagePrincesse.setTranslateY(-45);
+            imagePrincesse.setFitWidth(66.66);
+            imagePrincesse.setFitHeight(110);
+            imageDragon.setTranslateX(-50);
+            imageDragon.setTranslateY(-25);
+            imageDragon.setFitWidth(48);
+            imageDragon.setFitHeight(66);
+        }
+
+
         // Hover sur les cartes
         Style.styleCarteHover(cartePiege1);
         Style.styleCarteHover(cartePiege2);
@@ -134,6 +156,7 @@ public class Controleur implements Initializable {
         Style.styleCarteHover(cartePiege4);
         Style.styleCarteHover(cartePiege5);
         Style.styleCarteHover(cartePiege6);
+
         // Hover menu Bouton
         Style.styleMenuBouton(iconMenu);
         Style.styleMenuBouton(iconPause);
@@ -142,7 +165,14 @@ public class Controleur implements Initializable {
         Style.styleMenuBouton(returnMenu);
 
         initAnimation();
-        gameLoop.play();
+        this.gameLoop.play();
+    }
+
+    @FXML
+    public void Dragon() {
+        if (!isPaused) {
+            partie.declencherBouleDeFeu();
+        }
     }
 
     // Menu du Jeu
@@ -161,6 +191,7 @@ public class Controleur implements Initializable {
         if(!isPaused)
             switchPause();
     }
+
 
     @FXML
     public void backToMenu() throws Exception{
@@ -205,17 +236,42 @@ public class Controleur implements Initializable {
 
         KeyFrame kf = new KeyFrame(
                 /// on définit le FPS (nbre de frame par seconde)
-             Duration.seconds(0.017),
+                Duration.seconds(0.017),
                 /// c'est un eventHandler d'ou le lambda on définit ce qui se passe à chaque frame
                 (ev -> {///pas de if pour mouvement lisse pas sacadé
-                    partie.mettreAJour();
-                    temps++;
-                    mettreAJourProjectils();
+                    if (this.isPaused) {
+                        return;
+                    }
+                    if (!partie.estPartiePerdue() && !partie.estPartieGagnee()) {
+                        partie.mettreAJour();
+                        temps++;
+                        mettreAJourProjectils();
+
+                        if(!ControleurMenu.survie) {
+                            skipTimerVagues();
+                        }
+                    } else {
+                        ecranFinPartie.setOpacity(1.0);
+                        ecranFinPartie.setMouseTransparent(false);
+
+                        if (partie.estPartiePerdue()) {
+                            perte.setOpacity(1);
+                            affichageFinPartie(perte);
+                        } else {
+                            victoire.setOpacity(1);
+                            affichageFinPartie(victoire);
+                        }
+                        finPartie();
+                    }
                 })
         );
         gameLoop.getKeyFrames().add(kf);
     }
 
+    public void affichageFinPartie(ImageView i) {
+        menuJeu();
+        menuJeu.getChildren().add(i);
+    }
     /**
      * ça permet d'avoir les boulet ou fleche d'afficher quand
      * canon et la tour d'achers son mise et attaque
@@ -242,20 +298,31 @@ public class Controleur implements Initializable {
         Son.bruitageSelection();
         switchPause();
     }
+    public void finPartie() {
+        gameLoop.stop();
+        chronoVagues.stop();
+        actionSpawn.stop();
+        pauseInterVague.stop();
+    }
 
     public void switchPause(){
         this.isPaused = !this.isPaused;
         if(this.isPaused){
             gameLoop.pause();
-            chronoVagues.pause();
-            actionSpawn.pause();
-            pauseInterVague.pause();
-        }
-        else{
+            if (chronoVagues != null) chronoVagues.pause();
+            if (actionSpawn != null) actionSpawn.pause();
+            if (pauseInterVague != null) pauseInterVague.pause();
+        } else {                //sinon (booléen faux) on remet en marche toutes les TimeLine initialisée dans le Controleur
             gameLoop.play();
-            chronoVagues.play();
-            actionSpawn.play();
-            pauseInterVague.play();
+            if (chronoVagues != null && chronoVagues.getStatus() == Timeline.Status.PAUSED) {
+                chronoVagues.play();
+            }
+            if (actionSpawn != null && actionSpawn.getStatus() == Timeline.Status.PAUSED) {
+                actionSpawn.play();
+            }
+            if (pauseInterVague != null && pauseInterVague.getStatus() == Timeline.Status.PAUSED) {
+                pauseInterVague.play();
+            }
         }
     }
 
@@ -264,55 +331,142 @@ public class Controleur implements Initializable {
         return this.isPaused;
     }
 
-    public void boutonTestSpawnClique() {
-        if (chronoVagues != null && chronoVagues.getStatus() == Timeline.Status.RUNNING) {
-            return;
-        }
-        System.out.println("La vague commence !");
-        KeyFrame actionSpawn = new KeyFrame(
-                Duration.millis(1500),
-                event -> gererApparitionEnnemi()
-        );
-        chronoVagues = new Timeline(actionSpawn);
-        int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
-        chronoVagues.setCycleCount(nbGroupesDansLaVague);
+    // Mode survie Vague infini
+    public void vagueInfini(){
+        System.out.println("La vague infini commence");
+        chronoVagues = new Timeline(new KeyFrame(Duration.seconds(2), e -> {
+            if(!defaite){
+                int aleatoireEnnemi;
+                int aleatoirePositionY;
+                aleatoireEnnemi = (int) (Math.random() * 100) + 1;
+                aleatoirePositionY = (int) (Math.random() * 19) + 1;
+                String ennemiNom = fabriqueInstance.retournerStringEnnemi(aleatoireEnnemi);
+                // 31 est mieux que 32 car ennemie a moitié sur la map
+                Ennemi ennemi = fabriqueInstance.creerInstanceEnnemi(ennemiNom, 29 * 31, aleatoirePositionY * 31);
+                partie.ajouterEnnemi(ennemi);
+            }
+        }));
+        chronoVagues.setCycleCount(Timeline.INDEFINITE);
         chronoVagues.play();
     }
 
+    //Lance le chronomètre de spawn de la vague actuelle
+    public void SpawnVagues() {
+        if (chronoVagues == null || chronoVagues.getStatus() != Timeline.Status.RUNNING) {
+            System.out.println("La vague commence !");
+
+            Duration cadence;
+            int cycles;
+
+            if (ControleurMenu.mapSelectionnee == 1) {
+                //Map 1 : spawn par GROUPES toutes les 3 secondes
+                cadence = Duration.seconds(3);
+                cycles = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes(); //nombre de groupes dans la vague actuelle
+            } else {
+                //Map 2 : spawn ennemi par ennemi toutes les secondes
+                cadence = Duration.seconds(1);
+                cycles = Timeline.INDEFINITE;       //INDEFINITE car c'est la fileAttenteSpawn qui gère l'arrêt
+            }
+
+            //À chaque tic de la cadence, on appelle gererApparitionEnnemi
+            KeyFrame actionSpawn = new KeyFrame(cadence, event -> gererApparitionEnnemi());
+
+            //Initialisation de chronovagues
+            chronoVagues = new Timeline(actionSpawn);
+            chronoVagues.setCycleCount(cycles);
+            chronoVagues.play();
+        }
+    }
+
     private void gererApparitionEnnemi() {
-        if(!partie.estPartieGagnee()){
-            this.spawner.spawnUnGroupe(); // plus besoin de récupérer la liste
-            if (partie.getGestionnaireVagues().vagueTerminee()){
-                if(chronoVagues != null) chronoVagues.stop();
-                if(partie.getVague().get() < 4){
-                    Timeline pauseInterVague = new Timeline(
-                            new KeyFrame(Duration.seconds(26), event -> {
-                                nouvelleVague.setOpacity(1);
-                            }),
-                            new KeyFrame(Duration.seconds(27), event -> {
-                                nouvelleVague.setOpacity(0);
-                                trois.setOpacity(1);
-                            }),
-                            new KeyFrame(Duration.seconds(28), event -> {
-                                trois.setOpacity(0);
-                                deux.setOpacity(1);
-                            }),
-                            new KeyFrame(Duration.seconds(29), event -> {
-                                deux.setOpacity(0);
-                                un.setOpacity(1);
-                            }),
-                            new KeyFrame(Duration.seconds(30), event -> {
-                                un.setOpacity(0);
-                                partie.passerAVagueSuivante();
-                                boutonTestSpawnClique();
-                            })
-                    );
-                    pauseInterVague.setCycleCount(1);
-                    pauseInterVague.play();
-                } else{
-                    System.out.println("Victoire !");
-                    chronoVagues.stop();
+        boolean vagueTermineeEtFileVide;
+
+        if (ControleurMenu.mapSelectionnee == 1) {      //MAP 1 : Spawn du groupe entier d'un coup
+            this.spawner.spawnUnGroupe();
+            vagueTermineeEtFileVide = partie.getGestionnaireVagues().vagueTerminee();
+        }
+        else {                  //MAP 2 : Spawn un ennemi à la fois
+            //Si la file contient déjà des ennemis, on en sort un seul pour ce tic
+            if (!fileAttenteSpawn.isEmpty()) {
+                partie.ajouterEnnemi(fileAttenteSpawn.remove(0));
+            }
+            //Si la file est vide mais qu'il reste des groupes, on la remplit
+            else if (!partie.getGestionnaireVagues().vagueTerminee()) {
+                int ennemisAvant = partie.getListeEnnemis().size();
+                this.spawner.spawnUnGroupe();
+
+                //On transfère le groupe de la liste du jeu vers notre file d'attente
+                while (partie.getListeEnnemis().size() > ennemisAvant) {
+                    Ennemi ennemi = partie.getListeEnnemis().remove(partie.getListeEnnemis().size() - 1);
+                    fileAttenteSpawn.add(0, ennemi);
                 }
+
+                //On fait spawn le tout premier de la file immédiatement pour ne pas sauter ce tick
+                if (!fileAttenteSpawn.isEmpty()) {
+                    partie.ajouterEnnemi(fileAttenteSpawn.remove(0));
+                }
+            }
+            //On met à jour l'état de fin de vague pour la Map 2 (vague terminée ET file d'attente vide)
+            vagueTermineeEtFileVide = partie.getGestionnaireVagues().vagueTerminee() && fileAttenteSpawn.isEmpty();
+        }
+
+        //Gestion unique de fin de vague pour les 2 maps (Pour les deux maps)
+        if (vagueTermineeEtFileVide) {
+            if (chronoVagues != null) {
+                chronoVagues.stop();
+            }
+
+            //S'il reste des vagues et qu'il y a des ennemis en vie -> Pause de 30s
+            if (partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues() && !partie.getListeEnnemis().isEmpty()) {
+                if (pauseInterVague != null) pauseInterVague.stop(); // évite les conflits
+                declencherPauseInterVague(26, 27, 28, 29, 30);
+            }
+        }
+    }
+    private void declencherPauseInterVague(double message, double three, double two, double one, double vague) {
+        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
+            //Timers pour l'affichage du décompte juste avant la vague
+            this.pauseInterVague = new Timeline(
+                    new KeyFrame(Duration.seconds(message), event -> {
+                        nouvelleVague.setOpacity(1);
+                    }),
+                    new KeyFrame(Duration.seconds(three), event -> {
+                        nouvelleVague.setOpacity(0);
+                        trois.setOpacity(1);
+                    }),
+                    new KeyFrame(Duration.seconds(two), event -> {
+                        trois.setOpacity(0);
+                        deux.setOpacity(1);
+                    }),
+                    new KeyFrame(Duration.seconds(one), event -> {
+                        deux.setOpacity(0);
+                        un.setOpacity(1);
+                    }),
+                    new KeyFrame(Duration.seconds(vague), event -> {
+                        un.setOpacity(0);
+                        this.modeRapideDeclenche = false;       //rechanche le boolean pour la prochaine vague
+
+                        partie.passerAVagueSuivante();      //change la vague de la classe Jeu
+                        SpawnVagues();      //rappel la méthode pour initialiser une TimeLine avec la taille du nombre de groupes de la vague suivante
+                    })
+            );
+            pauseInterVague.setCycleCount(1);   //programme le timer de pause entre vagues pour se lancer qu'une seule fois
+            pauseInterVague.play();         //lance le timer
+        }
+    }
+
+    private void skipTimerVagues() {
+        if (partie.getGestionnaireVagues().vagueTerminee() && partie.getListeEnnemis().isEmpty()) {
+            if (!modeRapideDeclenche && partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
+                System.out.println("Tous les ennemis sont morts ! Passage en mode rapide.");
+                modeRapideDeclenche = true;
+
+                // Stoppe la pause longue si elle tourne
+                if (pauseInterVague != null) {
+                    pauseInterVague.stop();
+                }
+
+                declencherPauseInterVague(1, 2, 3, 3.5, 4);
             }
         }
     }
