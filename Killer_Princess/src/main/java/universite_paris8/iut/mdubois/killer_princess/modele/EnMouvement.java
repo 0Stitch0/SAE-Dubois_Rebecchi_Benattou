@@ -38,7 +38,7 @@ public abstract class EnMouvement extends Entite {
     //bindings
     private DoubleProperty cibleXProp;
     private DoubleProperty cibleYProp;
-    private DoubleBinding distanceBinding;
+    private DoubleBinding distanceBind;
 
     public EnMouvement(double x, double y, Jeu partie, int vie, int degats, String nom, double vitesse, int prime){
         super(x, y, partie, vie, degats, nom, prime);
@@ -47,7 +47,7 @@ public abstract class EnMouvement extends Entite {
         initBindings();
     }
 
-    //initialise les
+    //initialise les variables utile a BFS
     private void initBFS(double x, double y){
         int colonne= (int)(x/partie.getCarte().getTailleTuile());
         int ligne= (int)(y/partie.getCarte().getTailleTuile());
@@ -64,18 +64,20 @@ public abstract class EnMouvement extends Entite {
         }
     }
 
+    //initialisation des bind pour le deplacment
     private void initBindings(){
         cibleXProp= new SimpleDoubleProperty();
         cibleYProp= new SimpleDoubleProperty();
 
         DoubleBinding dxBind= cibleXProp.subtract(getXProp());
         DoubleBinding dyBind= cibleYProp.subtract(getYProp());
-        distanceBinding= Bindings.createDoubleBinding(
+        distanceBind = Bindings.createDoubleBinding(
                 ()->Math.hypot(dxBind.get(), dyBind.get()),
                 dxBind, dyBind
         );
     }
 
+    //appel toute les methodes utile au depalcement avec le BFS
     public void mouvementBFS(){
         if(cheminTermine())return;
         mettreAJourCible();
@@ -87,19 +89,21 @@ public abstract class EnMouvement extends Entite {
         deplacer();
     }
 
-
+    //chemin trouver depuis la case d'apparaition jusqu'a la case cible
     private boolean cheminTermine(){
         return chemin==null || chemin.isEmpty() || positionActuelle <= 0;//return true ou false pour savoir si peuvent avancer
     }
 
+    //donne les coordonées de la prochaine position pour le deplacement de l'ennemi
     private void mettreAJourCible(){
         Case prochaine= chemin.get(positionActuelle-1);
         cibleXProp.set(prochaine.getColonne()*partie.getCarte().getTailleTuile());
         cibleYProp.set(prochaine.getLigne()*partie.getCarte().getTailleTuile());
     }
 
+    //
     private boolean estArriveSurCase(){
-        return distanceBinding.get()<0.5;
+        return distanceBind.get()<0.5;
     }
 
     private void passerCaseSuivante(){
@@ -109,7 +113,7 @@ public abstract class EnMouvement extends Entite {
     }
 
     private void deplacer(){
-        double distance= distanceBinding.get();
+        double distance= distanceBind.get();
         double deplacement= Math.min(getVitesse(), distance);
         double nextX= calculerNextX(distance, deplacement);
         double nextY= calculerNextY(distance, deplacement);
@@ -137,85 +141,9 @@ public abstract class EnMouvement extends Entite {
         }
     }
 
-
-
     public double getVitesse(){
         return vitesse;
     }
 
     public abstract void mouvementAutoVersObjctif();
-
 }
-/*
-
-public void deplacement(double deplaX, double deplaY){
-        double nextPosiX=getX()+vitesse*deplaX;
-        double nextPosiY=getY()+vitesse*deplaY;
-        System.out.println("tentative deplacement : " + nextPosiX + ", " + nextPosiY);
-        //en X
-        if( nextPosiX < minCarteX){
-            nextPosiX=minCarteX;
-        }
-        else if(nextPosiX+largEntit > maxCarteX){
-            nextPosiX= maxCarteX-largEntit;
-        }
-        //en Y
-        if(nextPosiY < minCarteY){
-            nextPosiY=minCarteY;
-        }
-        else if( nextPosiY+hautEntit>maxCarteY){
-            nextPosiY=maxCarteY+hautEntit;
-        }
-        colisionDetect(nextPosiX, nextPosiY);
-    }
-
-    public void deplacmentAutoEntit(int deplX, int deplY) {
-        if (esquive) {
-            deplY = directionEsquive;
-            double cheminDroit = getX() + (deplX * getVitesse());
-            if (!partie.getCarte().estObstacle(cheminDroit, getY(), 30, 40)) {
-                esquive = false;
-                deplY = 0;
-            }
-            // secu si reste bloque y a un timer
-            dureeEsquive--;
-            if (dureeEsquive <= 0) {
-                esquive = false;
-                deplY = 0;
-            }
-        }
-        else {
-            gererCollision();
-        }
-        if (attaque.get()){
-            attaque();
-        }
-        deplacement(deplX, deplY);
-    }
-
-    public void declencherEsquive(){
-        if (!esquive) {
-            esquive= true;
-            dureeEsquive= 18;
-            directionEsquive= (Math.random()<0.5)?1: -1;
-        }
-    }
-
-    private void gererCollision(){
-        double nextX= getX()+(deplX*getVitesse());
-        double nextY= getY()+(deplY*getVitesse());
-        int col= (int) (nextX/32);
-        int lig= (int) (nextY/32);
-
-        if (partie.getCarte().estObstacle(nextX, nextY, 32, 32)) {
-            declencherEsquive();
-        }
-        for(Piege piege: partie.getListePieges()){
-            if(piege.getX()==col && piege.getY()==lig){
-                piegeCible= piege;
-                attaque.set(true);
-            }
-        }
-    }
-
- */

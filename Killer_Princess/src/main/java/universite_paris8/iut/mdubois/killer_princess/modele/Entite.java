@@ -29,24 +29,6 @@ public class Entite {
         this.attaque = new SimpleBooleanProperty(false);
     }
 
-    public void colisionDetect(double nextPosiX, double nextPosiY){
-        boolean collisionY = false;
-        boolean collisionX = false;
-        // collision obstacle : tester X et Y séparément
-        if(partie.getCarte().estObstacle(nextPosiX, getY(), largEntit, hautEntit)){
-            collisionX = true;
-        }
-        if(partie.getCarte().estObstacle(getX(), nextPosiY, largEntit, hautEntit)){
-            collisionY = true;
-        }
-        if(!collisionX){
-            xProp.set(nextPosiX);
-        }
-        if(!collisionY){
-            yProp.set(nextPosiY);
-        }
-    }
-
     // Attaque de l'ennemie (spécifiquement à barricade)
     public void attaque() {
          int deplX= 0;
@@ -125,3 +107,23 @@ public class Entite {
     }
 
 }
+
+/*
+    public void colisionDetect(double nextPosiX, double nextPosiY){
+        boolean collisionY = false;
+        boolean collisionX = false;
+        // collision obstacle : tester X et Y séparément
+        if(partie.getCarte().estObstacle(nextPosiX, getY(), largEntit, hautEntit)){
+            collisionX = true;
+        }
+        if(partie.getCarte().estObstacle(getX(), nextPosiY, largEntit, hautEntit)){
+            collisionY = true;
+        }
+        if(!collisionX){
+            xProp.set(nextPosiX);
+        }
+        if(!collisionY){
+            yProp.set(nextPosiY);
+        }
+    }
+ */
