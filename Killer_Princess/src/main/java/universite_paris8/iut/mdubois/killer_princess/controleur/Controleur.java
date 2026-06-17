@@ -2,6 +2,8 @@ package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,7 +18,6 @@ import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
-
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
@@ -29,6 +30,9 @@ public class Controleur implements Initializable {
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
     private VueProjectil vueProjectil;
+    private Ennemi ennemis;
+    private int temps;
+    private IntegerProperty chronometre = new SimpleIntegerProperty();
     private Timeline gameLoop;
     private FabriqueInstance fabriqueInstance, fabriquePiege;
     private Jeu partie;
@@ -62,6 +66,7 @@ public class Controleur implements Initializable {
         vuePiege = new VuePiege();
         vueProjectil = new VueProjectil();
         fabriquePiege = new FabriqueInstance(partie);
+        //creationEnnemi = new FabriqueInstance(partie);
         actionSpawn = new Timeline();
         pauseInterVague = new Timeline();
         blur = new BoxBlur();
@@ -152,22 +157,20 @@ public class Controleur implements Initializable {
         }
 
         // Hover sur les cartes
-        Style.styleCarteHover(cartePiege1);
-        Style.styleCarteHover(cartePiege2);
-        Style.styleCarteHover(cartePiege3);
-        Style.styleCarteHover(cartePiege4);
-        Style.styleCarteHover(cartePiege5);
-        Style.styleCarteHover(cartePiege6);
+        VBox[] cartePiege = {cartePiege1, cartePiege2, cartePiege3, cartePiege4, cartePiege5, cartePiege6};
+        for (VBox carte : cartePiege)
+            Style.styleCarteHover(carte);
 
         // Hover menu Bouton
-        Style.styleMenuBouton(iconMenu);
-        Style.styleMenuBouton(iconPause);
-        Style.styleMenuBouton(backToMenu);
-        Style.styleMenuBouton(restartGame);
-        Style.styleMenuBouton(returnMenu);
+        ImageView[] menuBouton = {iconMenu, iconPause, backToMenu, restartGame, returnMenu};
+        for (ImageView bouton : menuBouton){
+            Style.styleMenuBouton(bouton);
+        }
 
         initAnimation();
-        this.gameLoop.play();
+        gameLoop.play();
+
+        chrono.textProperty().bind(chronometre.asString());
     }
 
     @FXML
@@ -204,7 +207,7 @@ public class Controleur implements Initializable {
         stage.setScene(new Scene(rootJeu));
         stage.show();
 
-        // toujours inversion bizarre switchSon
+        //toujours inversion bizarre switchSon
 //        if(Menu.switchSon.isSelected()){
 //            Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/NoceEscape.wav"));
 //        }

@@ -6,8 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import universite_paris8.iut.mdubois.killer_princess.modele.Ennemi;
-import universite_paris8.iut.mdubois.killer_princess.modele.Piege;
+import universite_paris8.iut.mdubois.killer_princess.modele.*;
 
 import java.net.URL;
 import java.util.HashMap;
@@ -90,32 +89,10 @@ public class VueEnnemis {
         barreDeVie.setPrefWidth(32);
         barreDeVie.setPrefHeight(10);
 
-       // Ajustement de la barre selon l'ennemie
-        switch (monstre.getNom()) {
-            case "CHEVALIER":
-                barreDeVie.setTranslateX(0);
-                barreDeVie.setTranslateY(0);
-                break;
-            case "GOBELIN":
-                barreDeVie.setTranslateX(0);
-                barreDeVie.setTranslateY(10);
-                break;
-            case "SHREK":
-                barreDeVie.setTranslateX(0);
-                barreDeVie.setTranslateY(0);
-                break;
-            case "PRINCE":
-                barreDeVie.setTranslateX(0);
-                barreDeVie.setTranslateY(0);
-                break;
-            case "INVINCIBLE":
-                barreDeVie.setTranslateX(0);
-                barreDeVie.setTranslateY(0);
-                break;
-            default:
-                barreDeVie.setTranslateX(15);
-                barreDeVie.setTranslateY(15);
-                break;
+        // Ajustement de la barre de vie en y pour le petit gobelin
+        if (monstre.getNom() == "GOBELIN"){
+            barreDeVie.setTranslateX(0);
+            barreDeVie.setTranslateY(10);
         }
 
         //réduit la barre de vie en fonction des pdv de l'ennemi avec un bind
@@ -127,34 +104,6 @@ public class VueEnnemis {
 
         ImageView imageViewsEn = new ImageView();
         imagesEnnemies.put(monstre, imageViewsEn);      //ajoute l'image et sa barre de vie au bagage de l'ennemi
-
-        // Taille différentes des images selon les perso
-        switch (monstre.getNom()) {
-            case "CHEVALIER":
-                imageViewsEn.setFitWidth(32);
-                imageViewsEn.setFitHeight(34);
-                break;
-            case "GOBELIN":
-                imageViewsEn.setFitWidth(32);
-                imageViewsEn.setFitHeight(34);
-                break;
-            case "SHREK"://revoir taille si possible
-                imageViewsEn.setFitWidth(32);
-                imageViewsEn.setFitHeight(34);
-                break;
-            case "PRINCE":
-                imageViewsEn.setFitWidth(32);
-                imageViewsEn.setFitHeight(34);
-                break;
-            case "INVINCIBLE":
-                imageViewsEn.setFitWidth(32);
-                imageViewsEn.setFitHeight(34);
-                break;
-            default:
-                imageViewsEn.setFitWidth(62);
-                imageViewsEn.setFitHeight(64);
-                break;
-        }
 
         conteneurMonstre.getChildren().addAll(barreDeVie, imageViewsEn);
         monstre.getProperties().put("conteneur_monstre", conteneurMonstre);
