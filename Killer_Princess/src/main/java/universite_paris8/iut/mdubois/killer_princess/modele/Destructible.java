@@ -28,6 +28,10 @@ public abstract class Destructible extends Piege {
         return vie;
     }
 
+    public int getDegat() {
+        return super.getDegats();
+    }
+
     public IntegerProperty getPdvProperty() {
         return this.pdv;
     }

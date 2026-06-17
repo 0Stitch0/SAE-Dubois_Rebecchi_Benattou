@@ -13,18 +13,7 @@ import java.util.ArrayList;
 public abstract class EnMouvement extends Entite {
 
     private double vitesse;
-    private final int minCarteX=0;
-    private final int maxCarteX=1000;
-    private final int minCarteY=0;
-    private final int maxCarteY=1000;
-    private int hautEntit= 32;
-    private int largEntit= 32;
-    private int deplX =-1; //va vers la droite sinon -1 pour aller vers la gauche
-    private int deplY =0; //pour aller en haut ou en bas
-    private boolean esquive;
-    private int directionEsquive, dureeEsquive, temps=0;
-    private BooleanProperty attaque;
-    private Piege piegeCible;
+    private int temps=0;
     private final ObservableMap<Object, Object> properties = FXCollections.observableHashMap();
     public final ObservableMap<Object, Object> getProperties(){
         return this.properties;
@@ -87,7 +76,7 @@ public abstract class EnMouvement extends Entite {
             passerCaseSuivante();
             return;
         }
-       // attaque(); trouver ou le mettre pour qu'il attaque les defences
+        if (attaquerPiegeEnFace()) return;
         deplacer();
     }
 
@@ -143,29 +132,51 @@ public abstract class EnMouvement extends Entite {
         }
     }
 
-    // Attaque de l'ennemie (spécifiquement à barricade)
-    public void attaque(){
-        int deplX= 0;
-        int deplY= 0;
+    // Cherche un piège destructible devant et l'attaque
+    private boolean attaquerPiegeEnFace() {
+        Destructible piegeDevant = trouverPiegeDevant();
+        if (piegeDevant == null) return false;
 
-        if (piegeCible instanceof BarricadeBois) {
-            BarricadeBois barricade = (BarricadeBois)piegeCible;
-            if (temps == 60){
-                System.out.println("Attaque du chevalier");
-                barricade.pdvPerdus(5);
-                enleviePointDeVie(barricade.getDegat());
-                System.out.println("Barricade blesse ennemie");
-                temps = 0;
-            }
-            else
-                temps += 1;
-            if (barricade.getVie() <= 0) {
-                partie.getListePieges().remove(barricade);
-                System.out.println("Barricade détruite");
-                attaque.set(true);
+        effectuerAttaque(piegeDevant);
+        return true;
+    }
+
+    // Cherche un Destructible sur la case juste devant l'ennemi
+    private Destructible trouverPiegeDevant() {
+        double devantX = this.getX() + 32;
+        double devantY = this.getY();
+
+        for (Piege p : partie.getListePieges()) {
+            if (!(p instanceof Destructible)) continue;
+            if (Math.abs(p.getX() - devantX) < 50 && Math.abs(p.getY() - devantY) < 32) {
+                return (Destructible) p;
             }
         }
+        return null;
+    }
 
+
+    // Attaque le piège toutes les 60 frames
+    private void effectuerAttaque(Destructible piege) {
+        attaqueProperty().set(true);
+        if (temps < 60) {
+            temps++;        // ← temps de Entite, plus celui de EnMouvement
+            return;
+        }
+        piege.pdvPerdus(getDegats());
+        enleviePointDeVie(piege.getDegat());
+        temps = 0;
+
+        supprimerSiDetruit(piege);
+    }
+
+    // Supprime le piège si détruit et reprend le chemin
+    private void supprimerSiDetruit(Destructible piege) {
+        if (piege.getPdvProperty().get() <= 0) {
+            partie.getListePieges().remove(piege);
+            temps = 0;
+            System.out.println(piege.getNom() + " détruit !");
+        }
     }
 
     public double getVitesse(){
