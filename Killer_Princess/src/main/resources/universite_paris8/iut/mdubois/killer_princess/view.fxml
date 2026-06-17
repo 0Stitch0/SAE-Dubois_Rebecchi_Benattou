@@ -23,7 +23,7 @@
                 <Label fx:id="goldDisplay" text="Pièces : 200" textFill="WHITE">
                     <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                 </Label>
-                <Label fx:id="waveDisplay" text="Vague : 1 / 5" textFill="WHITE">
+                <Label fx:id="waveDisplay" text="Vague : 1 / 6" textFill="WHITE">
                     <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                 </Label>
                 <ImageView fx:id="iconMenu" fitHeight="37.0" fitWidth="37.0" onMouseClicked="#menuJeu">

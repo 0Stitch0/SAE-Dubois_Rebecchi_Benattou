@@ -362,8 +362,8 @@ public class Controleur implements Initializable {
             int cycles;
 
             if (ControleurMenu.mapSelectionnee == 1) {
-                //Map 1 : spawn par GROUPES toutes les 1.5 secondes
-                cadence = Duration.millis(1500);
+                //Map 1 : spawn par GROUPES toutes les 3 secondes
+                cadence = Duration.seconds(3);
                 cycles = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes(); //nombre de groupes dans la vague actuelle
             } else {
                 //Map 2 : spawn ennemi par ennemi toutes les secondes
