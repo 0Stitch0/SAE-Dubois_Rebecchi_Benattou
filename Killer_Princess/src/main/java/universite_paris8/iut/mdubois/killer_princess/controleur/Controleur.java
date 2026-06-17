@@ -2,6 +2,8 @@ package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -29,6 +31,7 @@ public class Controleur implements Initializable {
     private VuePiege vuePiege;
     private Ennemi ennemis;
     private int temps;
+    private IntegerProperty chronometre = new SimpleIntegerProperty();
     private Timeline gameLoop;
     private int gold = 200;
     private int enemiesKilled = 0;
@@ -183,6 +186,8 @@ public class Controleur implements Initializable {
 
         initAnimation();
         gameLoop.play();
+
+        chrono.textProperty().bind(chronometre.asString());
     }
 
     // Menu du Jeu
@@ -250,7 +255,8 @@ public class Controleur implements Initializable {
                 // c'est un eventHandler d'ou le lambda   on définit ce qui se passe à chaque frame
                 (ev -> {//pas de if pour mouvement lisse pas sacadé
                     partie.mettreAJour();
-                    temps+=1;
+                    temps++;
+                    chronometre.set((int)(temps*0.017));
                 })
         );
         gameLoop.getKeyFrames().add(kf);

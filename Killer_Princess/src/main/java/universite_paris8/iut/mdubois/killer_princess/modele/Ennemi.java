@@ -1,9 +1,15 @@
 package universite_paris8.iut.mdubois.killer_princess.modele;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.DoubleBinding;
 import javafx.beans.property.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableMap;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.util.Duration;
+
 import java.util.ArrayList;
 import static java.lang.reflect.Array.set;
 
@@ -97,6 +103,7 @@ public abstract class Ennemi extends Entite {
     private void mouvementDijkstra(){
 
     }
+
 
     private boolean cheminTermine() {
         return chemin==null || chemin.isEmpty() || positionActuelle <= 0;//return true ou false pour savoir si peuvent avancer

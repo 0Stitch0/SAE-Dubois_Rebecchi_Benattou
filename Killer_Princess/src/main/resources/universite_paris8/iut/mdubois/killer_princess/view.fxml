@@ -29,7 +29,7 @@
                     <Label text="Chrono : " textFill="white">
                         <font> <Font name="Kokonor Regular" size="18.0" /> </font>
                     </Label>
-                    <Label fx:id="chrono" text="0" textFill="white"  alignment="CENTER" prefHeight="46.0" prefWidth="8.0"/>
+                    <Label fx:id="chrono" text="0" textFill="white"  alignment="CENTER" prefHeight="46.0" prefWidth="30.0"/>
                 </HBox>
                 <ImageView fx:id="iconMenu" fitHeight="37.0" fitWidth="37.0" onMouseClicked="#menuJeu">
                     <Image url="@Menu/iconMenu.png" />
