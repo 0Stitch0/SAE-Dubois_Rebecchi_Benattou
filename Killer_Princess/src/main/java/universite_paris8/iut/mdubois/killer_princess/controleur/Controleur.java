@@ -16,7 +16,9 @@ import javafx.util.Duration;
 import universite_paris8.iut.mdubois.killer_princess.modele.*;
 import universite_paris8.iut.mdubois.killer_princess.vue.*;
 
+
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import static universite_paris8.iut.mdubois.killer_princess.controleur.ControleurMenu.mapSelectionnee;
@@ -48,7 +50,7 @@ public class Controleur implements Initializable {
     @FXML private ImageView BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON;//image pour piege
     @FXML private BoxBlur blur;
     @FXML private ImageView iconPause, iconMenu, restartGame, backToMenu, returnMenu, nouvelleVague, trois, deux, un, victoire, perte;
-
+    @FXML private ImageView imagePrincesse, imageDragon;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -58,6 +60,7 @@ public class Controleur implements Initializable {
         vueEnnemis = new VueEnnemis(paneEntitee);
         spawner = new AppelVagues(partie);
         vuePiege = new VuePiege();
+        vueProjectil = new VueProjectil();
         fabriquePiege = new FabriqueInstance(partie);
         actionSpawn = new Timeline();
         pauseInterVague = new Timeline();

@@ -22,11 +22,11 @@ public class VuePiege {
 
     //Associe les types à leur images (en fonction de leur niveau d'amélioration également)
     private void initialiserImages() {
-        imagesPieges.put("BARRICADE_BOIS", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/fer.png").toString()));
-        imagesPieges.put("TOUR_ARCHERS", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("CANON", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("MAGMA", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
-        imagesPieges.put("TRAPPE", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Tile/sable.png").toString()));
+        imagesPieges.put("BARRICADE_BOIS", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Piege/Barricade.png").toString()));
+        imagesPieges.put("TOUR_ARCHERS", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Piege/Tour_Archer.png").toString()));
+        imagesPieges.put("CANON", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Piege/Canon.png").toString()));
+        imagesPieges.put("MAGMA", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Piege/Magma.png").toString()));
+        imagesPieges.put("TRAPPE", new Image(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Piege/Trappe.png").toString()));
     }
 
     public Image getImagePour(String libelle) {
@@ -34,18 +34,19 @@ public class VuePiege {
     }
 
     public void afficherPiegeSurMap(Piege p, String type, Pane pan, GestionnaireClic gestionnaireClic) {
+
         //création de l'image du piège en fonction de son type et lui attribue la postion du piège
         ImageView imageSurMap = new ImageView(this.getImagePour(type));
         imageSurMap.setFitWidth(tailleTuile);
         imageSurMap.setFitHeight(tailleTuile);
-        imageSurMap.setLayoutX(p.getX() * tailleTuile);
-        imageSurMap.setLayoutY(p.getY() * tailleTuile);
+        imageSurMap.setLayoutX(p.getX());
+        imageSurMap.setLayoutY(p.getY());
 
         //Ajout d'attributs à l'image et au piège pour les associer
         imageSurMap.getProperties().put("modele", p);
         p.getProperties().put("node_image", imageSurMap);
 
-        gestionnaireClic.configurerClic(imageSurMap, (int) p.getY() * tailleTuile, (int) p.getX() * tailleTuile, type, p);
+        gestionnaireClic.configurerClic(imageSurMap, (int) p.getY(), (int) p.getX(), type, p);
 
         //Création de la barre de vie seulement pour les pièges destructibles (avec pdv)
         if (p instanceof Destructible) {
