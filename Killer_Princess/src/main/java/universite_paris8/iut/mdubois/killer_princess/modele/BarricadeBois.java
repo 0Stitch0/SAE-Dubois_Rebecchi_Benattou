@@ -7,7 +7,7 @@ public class BarricadeBois extends Destructible {
     private int vie;
 
     public BarricadeBois(double x , double y, Jeu  partie) {
-        super(x, y, partie, 20, DEGATS_PAR_SECONDE, "BARRICADE_BOIS", 10, 20);
+        super(x, y, partie, 20, 2, "BARRICADE_BOIS", 10, 20);
     }
 
     public void attaquerEnnemis(ArrayList<Ennemi> ennemisSurLaCase) {

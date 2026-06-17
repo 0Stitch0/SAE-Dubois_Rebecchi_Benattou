@@ -5,7 +5,6 @@ public class Magma extends Piege{
 
     public Magma(double x, double y,Jeu partie){
         super(x, y, partie, 20, 10, "MAGMA", 10, 20);
-        this.Pourcentagevitesse = 20;
     }
 
     public boolean enPlace(){
