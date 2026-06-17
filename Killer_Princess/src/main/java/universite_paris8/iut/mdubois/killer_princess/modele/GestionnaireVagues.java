@@ -104,10 +104,10 @@ public class GestionnaireVagues {
         GroupeParVague g16 = new GroupeParVague(8);
         GroupeParVague g17 = new GroupeParVague(7);
         GroupeParVague g18 = new GroupeParVague(6);
-        v5.ajouterGroupe(g15);
-        v5.ajouterGroupe(g16);
-        v5.ajouterGroupe(g17);
-        v5.ajouterGroupe(g18);
+        v6.ajouterGroupe(g15);
+        v6.ajouterGroupe(g16);
+        v6.ajouterGroupe(g17);
+        v6.ajouterGroupe(g18);
         this.vagues.add(v6);
     }
 
