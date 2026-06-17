@@ -49,20 +49,9 @@ public class VueProjectil{
         ajouterImageBoulet("fleche", "/universite_paris8/iut/mdubois/killer_princess/Piege/Fleche.png");
     }
 
-    // Méthode générique privée
-    private void lancerProjectil(String nomProject, double departX, double departY, Ennemi cible, Pane pan) {
-        ImageView projectil = creerImageBoulet(nomProject);
-        if (projectil == null) return;
-
-        projectil.setLayoutX(departX + 10);
-        projectil.setLayoutY(departY + 16);
-        pan.getChildren().add(projectil);
-
-        TranslateTransition transition = construireTransition(projectil, departX, departY, cible, pan);
-        transition.play();
-    }
-
-    // Méthodes publiques qui appellent la générique
+    /**
+     * 2 methodes pour eviter la repetition de code de lancerProjectil
+     */
     public void lancerBoulet(Canon canon, Ennemi cible, Pane pan) {
         lancerProjectil("boulet", canon.getX(), canon.getY(), cible, pan);
     }
@@ -71,8 +60,26 @@ public class VueProjectil{
         lancerProjectil("fleche", tour.getX(), tour.getY(), cible, pan);
     }
 
-    // Crée l'ImageView du boulet avec sa taille
-    private ImageView creerImageBoulet(String nom){
+    /**
+     * une methode pour le point de depart du projectile l'ajoute au pane
+     * pour le voir et appel la methode pourson deplacement
+     */
+    private void lancerProjectil(String nomProject, double departX, double departY, Ennemi cible, Pane pan) {
+        ImageView projectil = creerImageProjectil(nomProject);
+        if (projectil == null) return;
+
+        projectil.setLayoutX(departX + 10);
+        projectil.setLayoutY(departY + 16);
+        pan.getChildren().add(projectil);
+
+        TranslateTransition transition = faitDeplacementTourEnnemi(projectil, departX, departY, cible, pan);
+        transition.play();
+    }
+
+    /**
+     * cree l'image des projectiles avec leurs tailles
+     */
+    private ImageView creerImageProjectil(String nom){
         Image image = imagesProjectils.get(nom);
         if(image == null) {
             return null;
@@ -83,8 +90,11 @@ public class VueProjectil{
         return boulet;
     }
 
-    // Construit et configure l'animation du boulet vers la cible
-    private TranslateTransition construireTransition(ImageView projectil, double departX, double departY, Ennemi cible, Pane pan) {
+    /**
+     * fais le deplacement du projectile entre son point de depart qui et l'image du canon ou de la tour d'archer
+     * jusqu'a l'ennemmis le plus proche en ligne droite
+     */
+    private TranslateTransition faitDeplacementTourEnnemi(ImageView projectil, double departX, double departY, Ennemi cible, Pane pan) {
         TranslateTransition transition = new TranslateTransition(Duration.millis(300), projectil);
         transition.setByX((cible.getX() + 10) - (departX + 16));
         transition.setByY((cible.getY() + 16) - (departY + 16));
