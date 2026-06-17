@@ -27,21 +27,17 @@ public abstract class Ennemi extends EnMouvement{
     }
 
     public void mouvementAutoVersObjctif(){
-        //fair e un if si incincible pas attaque
+        //faire un if si incincible pour son deplacment et un if pas attaque ou juste il a un degat de fou et nique tout
         super.mouvementBFS();
     }
 
     public void enleverPdv(int degats){
-//        if(degats>0){
-//            this.vie.set(this.vie.get()-degats);
-//        }else{
-//            System.out.println("valeur invalide");
-//        }
-        if(degats > 0){
-            System.out.println("Avant : " + this.vie.get());
-            this.vie.set(this.vie.get() - degats);
-            System.out.println("Après : " + this.vie.get());
+        if(degats>0){
+            this.vie.set(this.vie.get()-degats);
+        }else{
+            System.out.println("valeur invalide");
         }
+
     }
 
     public void setPdv(int pdv){

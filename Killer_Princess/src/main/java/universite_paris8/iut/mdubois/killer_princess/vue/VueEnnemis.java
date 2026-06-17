@@ -184,17 +184,16 @@ public class VueEnnemis {
         conteneurMonstre.setTranslateY(-15);
 
         this.paneEntitee.getChildren().add(conteneurMonstre);
-        monstre.getProperties().put("node_barre", conteneurMonstre);//permet a l'image de l'ennemis de disparaitre
-
+        monstre.getProperties().put("barre", conteneurMonstre);//permet a l'image de l'ennemis de disparaitre
     }
 
     public void supprimerEnnemiDeLaMap(Ennemi e, Pane pan) {
         if (e != null && pan != null) {
-            VBox v = (VBox) e.getProperties().get("node_barre");
+            VBox v = (VBox) e.getProperties().get("barre");
 
             if (v != null) {
                 pan.getChildren().remove(v);
-                e.getProperties().remove("node_barre");
+                e.getProperties().remove("barre");
             }
             imagesEnnemies.remove(e);
             System.out.println("Ennemi nettoyé de la carte.");

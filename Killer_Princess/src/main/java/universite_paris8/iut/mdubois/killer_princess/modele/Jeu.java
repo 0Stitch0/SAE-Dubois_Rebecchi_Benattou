@@ -99,7 +99,7 @@ public class Jeu {
     }*/
 
     public void mettreAJour() {
-        // 1. Ennemis bougent
+        // mouvement ennemis
         for (int i = 0; i < listeEnnemis.size(); i++) {
             Ennemi e = listeEnnemis.get(i);
             if (e != null) {
@@ -107,7 +107,7 @@ public class Jeu {
             }
         }
 
-        // 2. Pièges attaquent uniquement les ennemis vivants
+        // piege attaque ennemi en vie
         ArrayList<Ennemi> ennemisVivants = new ArrayList<>();
         for (Ennemi e : listeEnnemis) {
             if (!e.estMort()) ennemisVivants.add(e);
@@ -116,7 +116,7 @@ public class Jeu {
             p.attaqueE(ennemisVivants);
         }
 
-        // 3. Suppression des ennemis morts
+        // retir ennemis mort
         for (int i = 0; i < listeEnnemis.size(); i++) {
             Ennemi e = listeEnnemis.get(i);
             if (e.estMort()) {
@@ -126,7 +126,7 @@ public class Jeu {
             }
         }
 
-        // 4. Suppression des pièges détruits
+        // retir piege detruit
         for (int i = 0; i < listePieges.size(); i++) {
             if (!listePieges.get(i).enPlace()) {
                 retirerPiege(listePieges.get(i));
