@@ -44,16 +44,15 @@ public class ControleurMenu implements Initializable {
             Son.volumeBruitage(newVal.floatValue());
         });
 
+        // Balance des sons
         sliderMusique.setValue(-30);
         sliderBruitage.setValue(-25);
         Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/NoceEscape.wav"));
 
         // Hover sur les cartes  + bruitage
-        Style.styleMenuBouton(start);
-        Style.styleMenuBouton(survieMode);
-        Style.styleMenuBouton(settings);
-        Style.styleMenuBouton(quit);
-        Style.styleMenuBouton(returnOption);
+        ImageView[] menuBouton = {start, survieMode, settings, quit, returnOption};
+        for (ImageView bouton : menuBouton)
+            Style.styleMenuBouton(bouton);
 
 
         // Mettre On ou Off le son
@@ -72,6 +71,7 @@ public class ControleurMenu implements Initializable {
 
     }
 
+    // Fonction Start
     @FXML
     public void startGame() throws IOException{
         Son.bruitageSelection();
@@ -87,6 +87,7 @@ public class ControleurMenu implements Initializable {
         }
     }
 
+    // Autre mode de jeu proposer : vague infini
     @FXML
     public void survieMode() throws IOException {
         Son.bruitageSelection();
@@ -103,6 +104,7 @@ public class ControleurMenu implements Initializable {
         }
     }
 
+    // Parametres
     @FXML
     public void settings(){
         Son.bruitageSelection();
@@ -118,6 +120,7 @@ public class ControleurMenu implements Initializable {
         menu.setMouseTransparent(false);
     }
 
+    // Arrêt du jeu
     @FXML
     public void quitJeu(){
         Son.bruitageSelection();

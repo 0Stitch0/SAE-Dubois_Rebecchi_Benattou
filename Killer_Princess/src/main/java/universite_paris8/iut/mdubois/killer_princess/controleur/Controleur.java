@@ -170,19 +170,15 @@ public class Controleur implements Initializable {
         }
 
         // Hover sur les cartes
-        Style.styleCarteHover(cartePiege1);
-        Style.styleCarteHover(cartePiege2);
-        Style.styleCarteHover(cartePiege3);
-        Style.styleCarteHover(cartePiege4);
-        Style.styleCarteHover(cartePiege5);
-        Style.styleCarteHover(cartePiege6);
+        VBox[] cartePiege = {cartePiege1, cartePiege2, cartePiege3, cartePiege4, cartePiege5, cartePiege6};
+        for (VBox carte : cartePiege)
+            Style.styleCarteHover(carte);
 
         // Hover menu Bouton
-        Style.styleMenuBouton(iconMenu);
-        Style.styleMenuBouton(iconPause);
-        Style.styleMenuBouton(backToMenu);
-        Style.styleMenuBouton(restartGame);
-        Style.styleMenuBouton(returnMenu);
+        ImageView[] menuBouton = {iconMenu, iconPause, backToMenu, restartGame, returnMenu};
+        for (ImageView bouton : menuBouton){
+            Style.styleMenuBouton(bouton);
+        }
 
         initAnimation();
         gameLoop.play();
@@ -326,6 +322,7 @@ public class Controleur implements Initializable {
         chronoVagues.play();
     }
 
+    // Fonction permettant de dérouler les différentes vagues + condition victoire
     private void gererApparitionEnnemi() {
         if(!partie.estPartieGagnee()){
             this.spawner.spawnUnGroupe(); // plus besoin de récupérer la liste

@@ -10,6 +10,7 @@ import java.net.URL;
 
 public class Style {
 
+    // Grossit légèrement les éléments d'une Vbox lors d'un hover
     public static void styleCarteHover(VBox cartePiege){
         //changement nom carte piège
 
@@ -23,6 +24,8 @@ public class Style {
             cartePiege.setScaleY(1);
         });
     }
+
+    // Grossit légèrement une image lors d'un hover
     public static void styleMenuBouton(ImageView imageMenu){
         URL son = Style.class.getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/Selection.wav");
         imageMenu.setOnMouseEntered(e-> {
