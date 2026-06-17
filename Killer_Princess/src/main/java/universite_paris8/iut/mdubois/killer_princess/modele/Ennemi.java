@@ -40,6 +40,10 @@ public abstract class Ennemi extends EnMouvement{
 
     }
 
+    public boolean estMort(){
+        return this.vie.get()<=0;
+    }
+
     public void setPdv(int pdv){
         this.vie.set(pdv);
     }
@@ -50,10 +54,6 @@ public abstract class Ennemi extends EnMouvement{
 
     public int getVie(){
         return vie.get();
-    }
-
-    public boolean estMort(){
-        return this.vie.get()<=0;
     }
 
     public abstract void attaqueP(ArrayList<Ennemi> ennemiSurCase);

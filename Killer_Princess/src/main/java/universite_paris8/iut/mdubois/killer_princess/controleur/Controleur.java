@@ -27,11 +27,10 @@ import static universite_paris8.iut.mdubois.killer_princess.controleur.Controleu
 public class Controleur implements Initializable {
     private Carte carte;
     private VueCarte vueCarte;
+    private Ennemi ennemis;
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
     private VueProjectil vueProjectil;
-    private Ennemi ennemis;
-    private int temps;
     private IntegerProperty chronometre = new SimpleIntegerProperty();
     private Timeline gameLoop;
     private FabriqueInstance fabriqueInstance, fabriquePiege;
@@ -50,7 +49,7 @@ public class Controleur implements Initializable {
     @FXML private HBox top;
     @FXML private VBox cartePiege1, cartePiege2, cartePiege3, cartePiege4, cartePiege5, cartePiege6;
     @FXML private TilePane panneauTuile;
-    @FXML private Label goldDisplay, waveDisplay;
+    @FXML private Label goldDisplay, waveDisplay, chrono;
     @FXML private ImageView BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON;//image pour piege
     @FXML private BoxBlur blur;
     @FXML private ImageView iconPause, iconMenu, restartGame, backToMenu, returnMenu, nouvelleVague, trois, deux, un, victoire, perte;
