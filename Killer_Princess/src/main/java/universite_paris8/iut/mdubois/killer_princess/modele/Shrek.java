@@ -9,7 +9,7 @@ public class Shrek extends Ennemi {
     }
 
     @Override
-    public void attaqueE(ArrayList<Ennemi> ennemiSurCase) {
+    public void attaqueP(ArrayList<Ennemi> ennemiSurCase) {
 
     }
 }

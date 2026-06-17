@@ -9,7 +9,7 @@ public class Invincible extends Ennemi {
     }
 
     @Override
-    public void attaqueE(ArrayList<Ennemi> ennemiSurCase) {
+    public void attaqueP(ArrayList<Ennemi> ennemiSurCase) {
 
     }
 }

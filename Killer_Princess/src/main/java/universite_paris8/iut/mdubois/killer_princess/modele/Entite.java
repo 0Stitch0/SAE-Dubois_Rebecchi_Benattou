@@ -4,7 +4,7 @@ import javafx.beans.property.*;
 
 import java.util.ArrayList;
 
-public abstract class Entite {
+public class Entite {
 
     Jeu partie;
     private DoubleProperty xProp; //x =  droite gauche en deplacement
@@ -83,7 +83,7 @@ public abstract class Entite {
         return degats;
     }
 
-    public abstract void attaqueE(ArrayList<Ennemi> ennemiSurCase);
+
 }
 
 /*

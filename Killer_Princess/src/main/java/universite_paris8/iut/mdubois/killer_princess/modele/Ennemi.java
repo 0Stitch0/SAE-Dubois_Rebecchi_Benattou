@@ -56,5 +56,5 @@ public abstract class Ennemi extends EnMouvement{
         return this.vie.get()<=0;
     }
 
-    // abstract public attaqueSpeen(); //methode obligatoire pour ennemie car elle sont diff pour chaque Ennemi
+    public abstract void attaqueP(ArrayList<Ennemi> ennemiSurCase);
 }

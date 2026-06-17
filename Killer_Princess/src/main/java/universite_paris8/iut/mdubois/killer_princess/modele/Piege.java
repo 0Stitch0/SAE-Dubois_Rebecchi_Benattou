@@ -27,7 +27,7 @@ public abstract class Piege extends Entite {
         this.nivMax = 3;
     }
 
-    public universite_paris8.iut.mdubois.killer_princess.modele.Ennemi EnnemisLePlusProche(ArrayList<Ennemi> ennemis) {
+    public Ennemi EnnemisLePlusProche(ArrayList<Ennemi> ennemis) {
         Ennemi eProche = ennemis.get(0);
 
         for (int i=1; i<ennemis.size(); i++) {
@@ -95,4 +95,9 @@ public abstract class Piege extends Entite {
     }
 
     public abstract boolean enPlace();
+
+    /**
+     * tous les pieges on une attaque qui se differencie
+     */
+    public abstract void attaqueE(ArrayList<Ennemi> ennemiSurCase);
 }

@@ -11,6 +11,7 @@ public class BarricadeBois extends Destructible {
         super(x, y, partie, 20, degatInflig, "BARRICADE_BOIS", 10, 20);
     }
 
+
     @Override
     public void attaqueE(ArrayList<Ennemi> ennemiSurCase) {
         double caseFaceX= this.getX()+25;

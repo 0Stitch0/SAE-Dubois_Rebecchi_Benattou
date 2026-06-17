@@ -26,8 +26,4 @@ public abstract class Tour extends Destructible {
     public boolean enPlace(){
         return true;
     }
-
-    public abstract Ennemi getCibleActuelle();
-
-    public abstract void attaqueE(ArrayList<Ennemi> ennemiSurCase);
 }
