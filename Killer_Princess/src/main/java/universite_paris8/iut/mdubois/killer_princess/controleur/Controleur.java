@@ -40,6 +40,7 @@ public class Controleur implements Initializable {
     private boolean defaite = false;
     private DragAndDrop gnd;
     private boolean modeRapideDeclenche = false;
+    private java.util.ArrayList<Ennemi> fileAttenteSpawn = new java.util.ArrayList<>();
     @FXML
     BorderPane root;
     @FXML
@@ -387,41 +388,78 @@ public class Controleur implements Initializable {
         chronoVagues.play();
     }
 
+    //Lance le chronomètre de spawn de la vague actuelle
     public void SpawnVagues() {
         if (chronoVagues == null || chronoVagues.getStatus() != Timeline.Status.RUNNING) {
             System.out.println("La vague commence !");
 
-            KeyFrame actionSpawn = new KeyFrame(
-                    Duration.millis(1500),
-                    event -> gererApparitionEnnemi()    //À chaque fois que ces 1,5 seconde se terminent, JavaFX exécute la méthode "gererApparitionEnnemi()"
-            );
-            chronoVagues = new Timeline(actionSpawn);       //On initialise la Timeline avec l'action qu'on vient de définir (gererApparitionEnnemi)
+            Duration cadence;
+            int cycles;
 
-            int nbGroupesDansLaVague = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes();
+            if (ControleurMenu.mapSelectionnee == 1) {
+                //Map 1 : spawn par GROUPES toutes les 1.5 secondes
+                cadence = Duration.millis(1500);
+                cycles = partie.getGestionnaireVagues().getVagueActuelle().getNombreDeGroupes(); //nombre de groupes dans la vague actuelle
+            } else {
+                //Map 2 : spawn ennemi par ennemi toutes les secondes
+                cadence = Duration.seconds(1);
+                cycles = Timeline.INDEFINITE;       //INDEFINITE car c'est la fileAttenteSpawn qui gère l'arrêt
+            }
 
-            chronoVagues.setCycleCount(nbGroupesDansLaVague);       //On dit au chrono de se répéter à chaque groupe de chaque vague, puis de s'arrêter tout seul.
-            chronoVagues.play();    //On lance le chronomètre
+            //À chaque tic de la cadence, on appelle gererApparitionEnnemi
+            KeyFrame actionSpawn = new KeyFrame(cadence, event -> gererApparitionEnnemi());
+
+            //Initialisation de chronovagues
+            chronoVagues = new Timeline(actionSpawn);
+            chronoVagues.setCycleCount(cycles);
+            chronoVagues.play();
         }
     }
 
     private void gererApparitionEnnemi() {
-        this.spawner.spawnUnGroupe();
+        boolean vagueTermineeEtFileVide;
 
-        //si  la vague est terminée on arrête son TimeLine
-        if (partie.getGestionnaireVagues().vagueTerminee()) {
+        if (ControleurMenu.mapSelectionnee == 1) {      //MAP 1 : Spawn du groupe entier d'un coup
+            this.spawner.spawnUnGroupe();
+            vagueTermineeEtFileVide = partie.getGestionnaireVagues().vagueTerminee();
+        }
+        else {                  //MAP 2 : Spawn un ennemi à la fois
+            //Si la file contient déjà des ennemis, on en sort un seul pour ce tic
+            if (!fileAttenteSpawn.isEmpty()) {
+                partie.ajouterEnnemi(fileAttenteSpawn.remove(0));
+            }
+            //Si la file est vide mais qu'il reste des groupes, on la remplit
+            else if (!partie.getGestionnaireVagues().vagueTerminee()) {
+                int ennemisAvant = partie.getListeEnnemis().size();
+                this.spawner.spawnUnGroupe();
+
+                //On transfère le groupe de la liste du jeu vers notre file d'attente
+                while (partie.getListeEnnemis().size() > ennemisAvant) {
+                    Ennemi ennemi = partie.getListeEnnemis().remove(partie.getListeEnnemis().size() - 1);
+                    fileAttenteSpawn.add(0, ennemi);
+                }
+
+                //On fait spawn le tout premier de la file immédiatement pour ne pas sauter ce tick
+                if (!fileAttenteSpawn.isEmpty()) {
+                    partie.ajouterEnnemi(fileAttenteSpawn.remove(0));
+                }
+            }
+            //On met à jour l'état de fin de vague pour la Map 2 (vague terminée ET file d'attente vide)
+            vagueTermineeEtFileVide = partie.getGestionnaireVagues().vagueTerminee() && fileAttenteSpawn.isEmpty();
+        }
+
+        //Gestion unique de fin de vague pour les 2 maps (Pour les deux maps)
+        if (vagueTermineeEtFileVide) {
             if (chronoVagues != null) {
                 chronoVagues.stop();
             }
 
-            if (partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {      //Si le nombre de vagues final n'est pas atteint
-                //Par défaut, s'il reste des monstres vivants, on lance la pause normale de 30 secondes
-                if (!partie.getListeEnnemis().isEmpty()) {
-                    declencherPauseInterVague(26, 27, 28, 29, 30);
-                }
+            //S'il reste des vagues et qu'il y a des ennemis en vie -> Pause de 30s
+            if (partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues() && !partie.getListeEnnemis().isEmpty()) {
+                declencherPauseInterVague(26, 27, 28, 29, 30);
             }
         }
     }
-
     private void declencherPauseInterVague(double message, double three, double two, double one, double vague) {
         if (partie.getGestionnaireVagues().vagueTerminee() && partie.getVague().get() < partie.getGestionnaireVagues().getNbTotalVagues()) {
             //Timers pour l'affichage du décompte juste avant la vague

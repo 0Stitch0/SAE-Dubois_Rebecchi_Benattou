@@ -1,7 +1,6 @@
 package universite_paris8.iut.mdubois.killer_princess.controleur;
 
 import javafx.scene.control.Button;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -11,7 +10,6 @@ import universite_paris8.iut.mdubois.killer_princess.vue.VuePiege;
 
 public class GestionnaireClic {
     private Jeu partie;
-    private VuePiege vuePiege;
     private Controleur controleur;
     private Pane paneEntitee;
     private HBox menuFlottant; //menu contextuel affiché au clic sur un piège (améliorer/vendre)
@@ -19,7 +17,6 @@ public class GestionnaireClic {
 
     public GestionnaireClic(Jeu partie, Controleur c, Pane paneEntitee) {
         this.partie = partie;
-        this.vuePiege = new VuePiege();
         this.controleur = c;
         this.paneEntitee = paneEntitee;
 
@@ -50,7 +47,7 @@ public class GestionnaireClic {
                     this.menuFlottant.getChildren().clear();    //vide les anciens boutons
 
                     //Crée les 2 différents boutons
-                    Button btnAmeliorer = creerBoutonAmeliorer(imageSurMap, type, p);
+                    Button btnAmeliorer = creerBoutonAmeliorer(p);
                     Button btnVendre = creerBoutonVendre(p);
 
                     this.menuFlottant.getChildren().addAll(btnAmeliorer, btnVendre);
@@ -66,7 +63,7 @@ public class GestionnaireClic {
     }
 
     //Crée le bouton d'amélioration avec 3 états possibles selon la situation
-    private Button creerBoutonAmeliorer(ImageView imageSurMap, String type, Piege p) {
+    private Button creerBoutonAmeliorer(Piege p) {
         Button btn = new Button();
         String texte;
         String couleur;
@@ -94,11 +91,6 @@ public class GestionnaireClic {
                     partie.selectionnerPiege(p);
                     partie.AmeliorerPiege();        //améliore le piège dans le modèle
 
-                    //Met à jour l'image du piège selon son nouveau niveau
-                    Image nouvelleImage = vuePiege.getImagePour(type + p.getNiveau());
-                    if (nouvelleImage != null) {
-                        imageSurMap.setImage(nouvelleImage);        //change l'image actuelle par son amélioration
-                    }
                     this.menuFlottant.setVisible(false);
                 }
             });

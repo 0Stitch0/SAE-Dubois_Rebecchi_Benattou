@@ -106,21 +106,6 @@ public class ControleurMenu implements Initializable {
         lancerLeJeu();       // Changement de Vue
     }
 
-    /*@FXML
-    public void startGame() throws IOException{
-        Son.bruitageSelection();
-        FXMLLoader vueFx = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/view.fxml"));
-        Pane rootJeu = vueFx.load();
-        Stage stage = (Stage) root.getScene().getWindow();
-        stage.setScene(new Scene(rootJeu));
-        stage.show();
-
-        // toujours inversion bizarre switchSon
-        if(switchSon.isSelected()){
-            Son.musiqueDeFond(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/Musique/BrumeDeLoup.wav"));
-        }
-    }*/
-
     private void lancerLeJeu() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/universite_paris8/iut/mdubois/killer_princess/view.fxml"));
         Pane rootJeu = loader.load();

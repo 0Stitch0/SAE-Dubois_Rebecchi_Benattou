@@ -16,7 +16,6 @@ public class VueEnnemis {
     private HashMap<String, Image> ennemieRun;
     private HashMap<String, Image> ennemieAttaque;
     @FXML private Pane paneEntitee;
-    //private ImageView imageViewsEn;
     private HashMap<Ennemi, ImageView> imagesEnnemies = new HashMap<>();
 
     public VueEnnemis(Pane paneEnnemie){
@@ -24,12 +23,7 @@ public class VueEnnemis {
         ennemieAttaque = new HashMap<>();
 
         this.paneEntitee = paneEnnemie;
-//        this.imageViewsEn = new ImageView();
-//        imageViewsEn.setFitHeight(35);
-//        imageViewsEn.setFitWidth(32);
-//        paneEnnemie.getChildren().add(imageViewsEn);
         initializeEnnemis();
-        //affichageEn(40);
     }
 
     //sencé recup le chemin
@@ -90,7 +84,7 @@ public class VueEnnemis {
     }
 
     public void creerVuePourEnnemi(Ennemi monstre) {
-        VBox conteneurMonstre = new VBox(2);
+        VBox conteneurMonstre = new VBox(2);        //Fixe l'écart vertical à 2 pixels
 
         //Initialise la barre de vie
         ProgressBar barreDeVie = new ProgressBar();
