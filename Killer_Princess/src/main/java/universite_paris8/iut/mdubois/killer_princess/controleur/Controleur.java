@@ -26,7 +26,7 @@ public class Controleur implements Initializable {
     private VueCarte vueCarte;
     private VueEnnemis vueEnnemis;
     private VuePiege vuePiege;
-    private VueProjectil vueCanonProjet;
+    private VueProjectil vueProjectil;
     private Timeline gameLoop;
     private FabriqueInstance fabriqueInstance, fabriquePiege;
     private Jeu partie;
@@ -57,7 +57,7 @@ public class Controleur implements Initializable {
         vueEnnemis = new VueEnnemis(paneEntitee);
         spawner = new AppelVagues(partie);
         vuePiege = new VuePiege();
-        vueCanonProjet = new VueProjectil();
+        vueProjectil = new VueProjectil();
         fabriquePiege = new FabriqueInstance(partie);
         actionSpawn = new Timeline();
         pauseInterVague = new Timeline();
@@ -215,10 +215,18 @@ public class Controleur implements Initializable {
                         if (p instanceof Canon canon) {
                             Ennemi cible = canon.getCibleActuelle();
                             if (cible != null) {
-                                vueCanonProjet.lancerBoulet(canon, cible, paneEntitee);
+                                vueProjectil.lancerBoulet(canon, cible, paneEntitee);
+                            }
+                        }
+                    } for (Piege p : new ArrayList<>(partie.getListePieges())) {
+                        if (p instanceof TourDarchers tourArcher) {
+                            Ennemi cible = tourArcher.getCibleActuelle();
+                            if (cible != null) {
+                                vueProjectil.lancerFleche(tourArcher, cible, paneEntitee);
                             }
                         }
                     }
+
                 })
         );
         gameLoop.getKeyFrames().add(kf);

@@ -3,7 +3,7 @@ package universite_paris8.iut.mdubois.killer_princess.modele;
 import java.util.ArrayList;
 
 public class Canon extends Tour {
-    private static final int DEGAT = 2;
+    private static final int DEGAT = 3;
     private static final int INTERVALLE = 60;
     private int cooldown = 0;
     private Ennemi cibleActuelle = null; // ennemi visé pour l'animation
@@ -41,28 +41,4 @@ public class Canon extends Tour {
         }
     }
 
-//    private static final int degatInflig = 2;
-//    private static final int intervalAttaque = 60; // 1 attaque par seconde
-//    private int cooldown = 0;
-//
-//    public Canon(double x, double y, Jeu partie){
-//        super(x, y, partie, 10, 20, "CANON", 75, 2, 3);
-//    }
-//
-//    @Override
-//    public void attaqueE(ArrayList<Ennemi> ennemiSurCase) {
-//        double caseFaceX= this.getX()+32;
-//        double caseFaceY= this.getY();
-//
-//        if(cooldown>0){
-//            cooldown--;
-//            return;
-//        }
-//        for(Ennemi ennemi : ennemiSurCase){
-//            if(Math.abs(ennemi.getX()-caseFaceX)<1 && Math.abs(ennemi.getY()-caseFaceY)<=0){
-//                ennemi.enleverPdv(degatInflig);
-//                cooldown= intervalAttaque;
-//            }
-//        }
-//    }
 }

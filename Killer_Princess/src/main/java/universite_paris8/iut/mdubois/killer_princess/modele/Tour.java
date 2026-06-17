@@ -10,20 +10,6 @@ public abstract class Tour extends Destructible {
         this.portee = portee;
     }
 
-    public boolean attaqueEnnemi(ArrayList<Ennemi> ennemis) {
-        Ennemi e = EnnemisLePlusProche(ennemis);
-
-        if(Math.abs(e.getY()-this.getY())<=this.portee){
-            return true;
-        }
-        return false;
-    }
-
-//    @Override
-//    public void attaqueE() {
-//
-//    }
-
     public void amelioration(){
         super.amelioration();
         this.setPortee(this.portee+2);
@@ -40,4 +26,8 @@ public abstract class Tour extends Destructible {
     public boolean enPlace(){
         return true;
     }
+
+    public abstract Ennemi getCibleActuelle();
+
+    public abstract void attaqueE(ArrayList<Ennemi> ennemiSurCase);
 }
