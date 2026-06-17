@@ -55,20 +55,23 @@
 
             <VBox alignment="CENTER" spacing="40.0" prefHeight="844.0" prefWidth="969.0">
                 <children>
-                    <ImageView fx:id="miniatureMap1" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" onMouseClicked="#clicMap1">
-                        <image>
-                            <Image url="@Menu/BackToMenu.png" />
-                        </image>
-                    </ImageView>
-
-                    <ImageView fx:id="miniatureMap2" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" onMouseClicked="#clicMap2">
-                        <image>
-                            <Image url="@Menu/BackToMenu.png" />
-                        </image>
-                    </ImageView>
+                    <Text text="Choice of the map" style="-fx-font-family: 'MedievalSharp'; -fx-font-size: 40; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" />
+                    <HBox alignment="CENTER" spacing="40.0">
+                        <children>
+                            <ImageView fx:id="miniatureMap1" fitWidth="400.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" onMouseClicked="#clicMap1">
+                                <image>
+                                    <Image url="@Map/map1.png" />
+                                </image>
+                            </ImageView>
+                            <ImageView fx:id="miniatureMap2" fitWidth="400.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" onMouseClicked="#clicMap2">
+                                <image>
+                                    <Image url="@Map/map2.png" />
+                                </image>
+                            </ImageView>
+                        </children>
+                    </HBox>
                 </children>
             </VBox>
-
         </children>
     </Pane>
 

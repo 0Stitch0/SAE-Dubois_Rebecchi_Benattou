@@ -121,7 +121,7 @@ public class Controleur implements Initializable {
         this.actionSpawn = new Timeline();
         this.pauseInterVague = new Timeline();
         this.blur = new BoxBlur();
-        this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
+        //this.inventaire.setTranslateY(-100); // Déplace l'inventaire de 20 pixels vers le haut
 
         this.gnd = new DragAndDrop(panneauTuile, fabriqueInstance, paneEntitee, partie, this);
         this.gnd.configurerSourceDrag(BARRICADE_BOIS, TRAPPE, MAGMA, TOUR_ARCHERS, CANON);

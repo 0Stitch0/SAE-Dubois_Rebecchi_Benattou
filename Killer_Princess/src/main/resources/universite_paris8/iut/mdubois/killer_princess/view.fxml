@@ -36,10 +36,10 @@
         <StackPane>
             <TilePane fx:id="panneauTuile" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
             <ImageView fx:id="imagePrincesse" fitHeight="165.0" fitWidth="100.0" preserveRatio="true" StackPane.alignment="CENTER_LEFT">
-                <Image url="@Chateau/Princesse_Chateau.png" />
+                <Image url="@Chateau/Princesse_Chateau.png"/>
             </ImageView>
             <ImageView fx:id="imageDragon" fitHeight="165.0" fitWidth="120.0" preserveRatio="true" translateX="-425.0" translateY="50.0">
-                <Image url="@Chateau/Chateau_Dragon.png" />
+                <Image url="@Chateau/Chateau_Dragon.png"/>
             </ImageView>
                 <!-- ajout image ennemie-->
             <Pane fx:id="paneEntitee" mouseTransparent="false">
