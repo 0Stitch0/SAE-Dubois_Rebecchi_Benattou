@@ -7,8 +7,6 @@ import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
 
-import static universite_paris8.iut.mdubois.killer_princess.modele.Carte.tailleTuile;
-
 public class Jeu {
     private IntegerProperty or;
     private ObservableList<Piege> listePieges;
@@ -24,13 +22,13 @@ public class Jeu {
     private final int y_Porte;
     private int modeJeu;
 
-    public Jeu (int modeJeu, Carte carte) {
+    public Jeu (int modeJeu) {
         this.or = new SimpleIntegerProperty(OR_INITIAL);
         this.vague = new SimpleIntegerProperty(1);
         this.listePieges = FXCollections.observableArrayList();
         this.listeEnnemis = FXCollections.observableArrayList();
         this.gestionnaireVagues = new GestionnaireVagues();
-        this.carte = carte;
+        this.carte = new Carte();
         this.ennemisTues = 0;
         this.modeJeu = modeJeu;
         porte = carte.trouverTuile(100);
@@ -73,10 +71,8 @@ public class Jeu {
         }
 
         //retourne vrai si le piège n'est pas null
-        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
+        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type, col * tailleTuile, lig * tailleTuile);
         if (nouveauPiege != null) {
-            nouveauPiege.setX(col);         //lui attribue ses coordonnées
-            nouveauPiege.setY(lig);
             ajouterPiege(nouveauPiege);     //l'ajoute à la liste de pièges
             depenserOr(cout);           //dépense son coût
             return true;

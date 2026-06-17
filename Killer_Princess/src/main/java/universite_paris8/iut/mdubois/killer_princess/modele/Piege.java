@@ -5,7 +5,7 @@ import javafx.collections.ObservableMap;
 
 import java.util.ArrayList;
 
-public abstract class Piege {
+public abstract class Piege extends Entite {
     private int cout;
     private int degat;
     private double x, y;
@@ -17,37 +17,20 @@ public abstract class Piege {
         return this.properties;
     }
 
-    public Piege(double x, double y, int cout, int degat, String libelle){
-        this.y=y;
-        this.x=x;
+    public Piege(double x, double y,Jeu partie, int vie, int degat, String nom, int prime, int cout){
+        super(x, y, partie, vie, degat, nom, prime);
+        this.x = x;
+        this.y = y;
+        this.nom = nom;
         this.cout = cout;
-        this.degat = degat;
         this.niveau = 1;
         this.nivMax = 3;
-        this.nom = libelle;
-    }
-
-    public int getCout(){
-        return this.cout;
-    }
-
-    public int prixVente(){
-        return this.cout / 2;
-    }
-
-    public int getDegat(){
-        return degat;
-    }
-
-    public void setDegat(int degat) {
-        this.degat = degat;
     }
 
     public universite_paris8.iut.mdubois.killer_princess.modele.Ennemi EnnemisLePlusProche(ArrayList<universite_paris8.iut.mdubois.killer_princess.modele.Ennemi> ennemis) {
         universite_paris8.iut.mdubois.killer_princess.modele.Ennemi eProche = ennemis.get(0);
 
         for (int i=1; i<ennemis.size(); i++) {
-
             if(ennemis.get(i).getY()<eProche.getY()){
                 eProche = ennemis.get(i);
             }
@@ -92,6 +75,21 @@ public abstract class Piege {
         return this.nivMax;
     }
 
+    public int getCout(){
+        return this.cout;
+    }
+
+    public int prixVente(){
+        return this.cout / 2;
+    }
+
+    public int getDegat(){
+        return degat;
+    }
+
+    public void setDegat(int degat) {
+        this.degat = degat;
+    }
     public String getNom(){
         return this.nom;
     }

@@ -66,7 +66,6 @@ public class VueEnnemis {
         ennemieAttaque("GOBELIN","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Gobelin_Attack.gif");
         ennemieAttaque("SHREK","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Shrek_Attack.gif");
         ennemieAttaque("PRINCE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Prince_Attack.gif");
-        ennemieRun("INVINCIBLE","/universite_paris8/iut/mdubois/killer_princess/Ennemie/Invincible_Run.gif");
     }
 
     // Change le gifs de l'ennemie en attaque

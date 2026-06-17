@@ -41,74 +41,40 @@ public class Controleur implements Initializable {
     private DragAndDrop gnd;
     private boolean modeRapideDeclenche = false;
     private java.util.ArrayList<Ennemi> fileAttenteSpawn = new java.util.ArrayList<>();
-    @FXML
-    BorderPane root;
-    @FXML
-    private Pane paneEntitee;
-    @FXML
-    private ImageView iconMenu;
-    @FXML
-    private Pane menuJeu;
-    @FXML
-    private ImageView returnMenu;
-    @FXML
-    private ImageView backToMenu;
-    @FXML
-    private ImageView restartGame;
-    @FXML
-    private StackPane inventaire;
-    @FXML
-    private HBox top;
-    @FXML
-    private ImageView iconPause;
-    @FXML
-    private VBox cartePiege1;
-    @FXML
-    private VBox cartePiege2;
-    @FXML
-    private VBox cartePiege3;
-    @FXML
-    private VBox cartePiege4;
-    @FXML
-    private VBox cartePiege5;
-    @FXML
-    private VBox cartePiege6;
-    @FXML
-    private TilePane panneauTuile;
-    @FXML
-    private Label goldDisplay;
-    @FXML
-    private Label waveDisplay;
-    @FXML
-    private ImageView BARRICADE_BOIS;
-    @FXML
-    private ImageView TRAPPE;
-    @FXML
-    private ImageView MAGMA;
-    @FXML
-    private ImageView TOUR_ARCHERS;
-    @FXML
-    private ImageView CANON;
-    @FXML
-    private BoxBlur blur;
-    @FXML
-    private ImageView nouvelleVague;
-    @FXML
-    private ImageView trois;
-    @FXML
-    private ImageView deux;
-    @FXML
-    private ImageView un;
-    @FXML
-    private StackPane ecranFinPartie;
-    @FXML
-    private ImageView victoire;
-    @FXML
-    private ImageView perte;
-    @FXML
-    private ImageView imagePrincesse;
-    @FXML
-    private ImageView imageDragon;
+    @FXML BorderPane root;
+    @FXML private Pane paneEntitee;
+    @FXML private ImageView iconMenu;
+    @FXML private Pane menuJeu;
+    @FXML private ImageView returnMenu;
+    @FXML private ImageView backToMenu;
+    @FXML private ImageView restartGame;
+    @FXML private StackPane inventaire;
+    @FXML private HBox top;
+    @FXML private ImageView iconPause;
+    @FXML private VBox cartePiege1;
+    @FXML private VBox cartePiege2;
+    @FXML private VBox cartePiege3;
+    @FXML private VBox cartePiege4;
+    @FXML private VBox cartePiege5;
+    @FXML private VBox cartePiege6;
+    @FXML private TilePane panneauTuile;
+    @FXML private Label goldDisplay;
+    @FXML private Label waveDisplay;
+    @FXML private ImageView BARRICADE_BOIS;
+    @FXML private ImageView TRAPPE;
+    @FXML private ImageView MAGMA;
+    @FXML private ImageView TOUR_ARCHERS;
+    @FXML private ImageView CANON;
+    @FXML private BoxBlur blur;
+    @FXML private ImageView nouvelleVague;
+    @FXML private ImageView trois;
+    @FXML private ImageView deux;
+    @FXML private ImageView un;
+    @FXML private StackPane ecranFinPartie;
+    @FXML private ImageView victoire;
+    @FXML private ImageView perte;
+    @FXML private ImageView imagePrincesse;
+    @FXML private ImageView imageDragon;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {

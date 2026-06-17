@@ -7,18 +7,9 @@ public abstract class Destructible extends Piege {
     private int vie;
     private IntegerProperty pdv;
 
-    public Destructible(double x, double y, int vie, int cout, int degat, String libelle) {
-        super(x, y, cout, degat, libelle);
-        this.vie = vie;
+    public Destructible(double x, double y, Jeu partie, int vie, int degat, String nom, int prime, int cout){
+        super(x, y, partie, vie, degat, nom, prime, cout);
         this.pdv = new SimpleIntegerProperty(vie);
-    }
-
-    public int getVie() {
-        return vie;
-    }
-
-    public boolean enPlace(){
-        return this.pdv.get() > 0;
     }
 
     public void pdvPerdus(int degats){
@@ -27,6 +18,14 @@ public abstract class Destructible extends Piege {
         } else {
             System.out.println("valeur invalide");
         }
+    }
+
+    public boolean enPlace(){
+        return this.pdv.get() > 0;
+    }
+
+    public int getVie() {
+        return vie;
     }
 
     public IntegerProperty getPdvProperty() {
