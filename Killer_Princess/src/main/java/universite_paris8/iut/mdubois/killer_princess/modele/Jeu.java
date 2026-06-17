@@ -29,7 +29,7 @@ public class Jeu {
         this.vague = new SimpleIntegerProperty(1);
         this.listePieges = FXCollections.observableArrayList();
         this.listeEnnemis = FXCollections.observableArrayList();
-        this.carte = new Carte();
+        this.carte = new Carte(modeJeu);
         this.gestionnaireVagues = new GestionnaireVagues();
         this.carte = new Carte(modeJeu);
         this.ennemisTues = 0;
@@ -40,56 +40,8 @@ public class Jeu {
 
     }
 
-        public ObservableList<Piege> getListePieges() {
-            return this.listePieges;
-        }
-
-        public ObservableList<Ennemi> getListeEnnemis() {
-            return this.listeEnnemis;
-        }
 
 
-    public IntegerProperty getOr(){
-        return this.or;
-    }
-
-    public IntegerProperty getVague(){
-        return this.vague;
-    }
-
-    public GestionnaireVagues getGestionnaireVagues() {
-        return this.gestionnaireVagues;
-    }
-
-    public Carte getCarte() {
-        return this.carte;
-    }
-
-    public void setOr(int valeur){
-        this.or.set(valeur);
-    }
-
-    //à la mort d'un ennemi
-    public void ajouterOr(int valeur){
-        if (valeur>0) {
-            this.or.set(this.or.get() + valeur);
-        } else {
-            System.out.println("valeur invalide");
-        }
-    }
-
-    public Piege getDernierPiegeAjoute() {
-        if (this.listePieges.isEmpty()) {
-            return null;
-        }
-        return this.listePieges.get(this.listePieges.size() - 1);
-    }
-
-    public void depenserOr(int valeur){
-        if(or.get() >= valeur) {
-            or.set(or.get()-valeur);
-        }
-    }
 //Vérifie si la case actuelle est déjà occupée par un autre piège
 
     public boolean caseOccupee(int ligne, int colonne){
@@ -130,50 +82,6 @@ public class Jeu {
             return true;
         }
         return false;
-    }
-
-    public Piege getPiegeEn(int ligne, int colonne){
-        int i=0;
-        while(listePieges.size()>i && getXCase(listePieges.get(i))!=ligne && getYCase(listePieges.get(i))!=colonne) {
-            i++;
-        }
-        if(i>=listePieges.size()){
-            return null;
-        }
-        return listePieges.get(i);
-    };
-
-    public void ajouterPiege(Piege p){
-        listePieges.add(p);
-    }
-
-    public void ajouterEnnemi(Ennemi e){
-        listeEnnemis.add(e);
-    }
-
-    public void retirerPiege(Piege p){
-        listePieges.remove(p);
-    }
-
-    /*public void retirerEnnemi(Ennemi e){
-        listeEnnemis.remove(e);
-    }*/
-
-
-    //public ArrayList<Piege> getListePieges(){return listePieges;}
-
-    //public ArrayList<Ennemi> getListeEnnemis(){return listeEnnemis;}
-
-    public int getXCase(Piege p) {
-        int tailleTuile = carte.getTailleTuile();
-        int col = (int) (p.getX() / tailleTuile);
-        return col;
-    }
-
-    public int getYCase(Piege p) {
-        int tailleTuile = carte.getTailleTuile();
-        int lig = (int) (p.getY() / tailleTuile);
-        return lig;
     }
 
     //méthode qui met à jour le jeu et les listes de pièges et ennemis
@@ -222,10 +130,6 @@ public class Jeu {
         this.gestionnaireVagues.vagueSuivante();
     }
 
-    public boolean estPartieGagnee() {
-        return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() /*&& this.listeEnnemis.isEmpty()*/;
-    }
-
     /*public boolean estPartiePerdue() {
         return this.listeEnnemis;
     }*/
@@ -235,16 +139,6 @@ public class Jeu {
         //ennemisTues++;
     }
 
-    public void selectionnerPiege(Piege p) {
-        this.piegeSelectionne = p;
-        if (p != null) {
-            System.out.println("Piège sélectionné" + " (Niveau " + p.getNiveau() + ")");
-        }
-    }
-
-    public void deselectionner() {
-        this.piegeSelectionne = null;
-    }
 
     public void affichage(){
         for(int i=0; i<listePieges.size(); i++){
@@ -317,10 +211,6 @@ public class Jeu {
         }
     }
 
-
-
-
-
     //CONDITION DE PARTIE GAGNÉE/PERDUE
     public boolean estPartieGagnee() {
         return this.gestionnaireVagues.vagueTerminee() && this.vague.get() >= this.gestionnaireVagues.getNbTotalVagues() && this.listeEnnemis.isEmpty();
@@ -383,13 +273,6 @@ public class Jeu {
     }
 
     //GETTERS ET SETTERS
-    public ObservableList<Piege> getListePieges() {
-        return this.listePieges;
-    }
-
-    public ObservableList<Ennemi> getListeEnnemis() {
-        return this.listeEnnemis;
-    }
 
     public IntegerProperty getOr(){
         return this.or;
@@ -397,19 +280,7 @@ public class Jeu {
 
     public IntegerProperty getVague(){
         return this.vague;
-    }
-
-    public GestionnaireVagues getGestionnaireVagues() {
-        return this.gestionnaireVagues;
-    }
-
-    public Carte getCarte() {
-        return this.carte;
-    }
-
-    public Piege getPiegeSelectionne() {
-        return this.piegeSelectionne;
-    }
+}
 
     public void setOr(int valeur){
         this.or.set(valeur);
@@ -446,19 +317,11 @@ public class Jeu {
         return listePieges.get(i);
     }
 
-    public Piege getDernierPiegeAjoute() {
-        if (this.listePieges.isEmpty()) {
-            return null;
-        }
-        return this.listePieges.get(this.listePieges.size() - 1);
+    public ObservableList<Piege> getListePieges() {
+        return this.listePieges;
     }
-
-    public IntegerProperty getOr(){
-        return this.or;
-    }
-
-    public IntegerProperty getVague(){
-        return this.vague;
+    public ObservableList<Ennemi> getListeEnnemis() {
+        return this.listeEnnemis;
     }
 
     public GestionnaireVagues getGestionnaireVagues() {
@@ -469,12 +332,10 @@ public class Jeu {
         return this.carte;
     }
 
-    public void setOr(int valeur){
-        this.or.set(valeur);
+    public Piege getDernierPiegeAjoute() {
+        if (this.listePieges.isEmpty()) {
+            return null;
+        }
+        return this.listePieges.get(this.listePieges.size() - 1);
     }
-
-    //public ArrayList<Piege> getListePieges(){return listePieges;}
-
-    //public ArrayList<Ennemi> getListeEnnemis(){return listeEnnemis;}
-
 }

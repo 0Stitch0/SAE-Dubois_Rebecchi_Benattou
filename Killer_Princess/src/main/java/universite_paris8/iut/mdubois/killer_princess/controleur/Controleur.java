@@ -148,7 +148,6 @@ public class Controleur implements Initializable {
             imageDragon.setFitHeight(66);
         }
 
-
         // Hover sur les cartes
         Style.styleCarteHover(cartePiege1);
         Style.styleCarteHover(cartePiege2);
