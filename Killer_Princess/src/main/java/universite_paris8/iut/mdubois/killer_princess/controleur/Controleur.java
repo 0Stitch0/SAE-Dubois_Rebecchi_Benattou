@@ -104,6 +104,10 @@ public class Controleur implements Initializable {
     private ImageView victoire;
     @FXML
     private ImageView perte;
+    @FXML
+    private ImageView imagePrincesse;
+    @FXML
+    private ImageView imageDragon;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -188,6 +192,18 @@ public class Controleur implements Initializable {
         // survie mode
         else{
             vagueInfini();
+        }
+
+        //changement des images du chateau pour la map2
+        if (mapSelectionnee == 2) {
+            imagePrincesse.setTranslateX(400);
+            imagePrincesse.setTranslateY(-45);
+            imagePrincesse.setFitWidth(66.66);
+            imagePrincesse.setFitHeight(110);
+            imageDragon.setTranslateX(-50);
+            imageDragon.setTranslateY(-25);
+            imageDragon.setFitWidth(48);
+            imageDragon.setFitHeight(66);
         }
 
 
