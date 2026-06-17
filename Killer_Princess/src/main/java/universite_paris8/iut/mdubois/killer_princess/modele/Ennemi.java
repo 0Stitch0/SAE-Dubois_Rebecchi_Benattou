@@ -32,10 +32,15 @@ public abstract class Ennemi extends EnMouvement{
     }
 
     public void enleverPdv(int degats){
-        if(degats>0){
-            this.vie.set(this.vie.get()-degats);
-        }else{
-            System.out.println("valeur invalide");
+//        if(degats>0){
+//            this.vie.set(this.vie.get()-degats);
+//        }else{
+//            System.out.println("valeur invalide");
+//        }
+        if(degats > 0){
+            System.out.println("Avant : " + this.vie.get());
+            this.vie.set(this.vie.get() - degats);
+            System.out.println("Après : " + this.vie.get());
         }
     }
 

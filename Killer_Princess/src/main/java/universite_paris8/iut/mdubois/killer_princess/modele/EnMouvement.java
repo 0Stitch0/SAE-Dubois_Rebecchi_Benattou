@@ -22,7 +22,7 @@ public abstract class EnMouvement extends Entite {
     private int deplX =-1; //va vers la droite sinon -1 pour aller vers la gauche
     private int deplY =0; //pour aller en haut ou en bas
     private boolean esquive;
-    private int directionEsquive, dureeEsquive;
+    private int directionEsquive, dureeEsquive, temps=0;
     private BooleanProperty attaque;
     private Piege piegeCible;
     private final ObservableMap<Object, Object> properties = FXCollections.observableHashMap();
@@ -52,8 +52,10 @@ public abstract class EnMouvement extends Entite {
         int colonne= (int)(x/partie.getCarte().getTailleTuile());
         int ligne= (int)(y/partie.getCarte().getTailleTuile());
 
-        source= partie.getCarte().getCaseAlgo(colonne, ligne);
-        cible= partie.getCarte().trouverTuile(100);
+        source= partie.getCarte().getCaseAlgo(colonne, ligne);//source = point d'apparition
+        //faire un if avec squelette idRecherche different
+        cible = partie.getCarte().trouverTuile(100);//cible = case id 100
+
         bfs= new Bfs(partie.getCarte(), source);
         chemin= bfs.cheminVersSource(cible);
         if(chemin==null || chemin.isEmpty()){
@@ -139,6 +141,31 @@ public abstract class EnMouvement extends Entite {
         if(!partie.getCarte().estObstacle(getX(), nextY,32,32)){
             getYProp().set(nextY);
         }
+    }
+
+    // Attaque de l'ennemie (spécifiquement à barricade)
+    public void attaque(){
+        int deplX= 0;
+        int deplY= 0;
+
+        if (piegeCible instanceof BarricadeBois) {
+            BarricadeBois barricade = (BarricadeBois)piegeCible;
+            if (temps == 60){
+                System.out.println("Attaque du chevalier");
+                barricade.pdvPerdus(5);
+                enleviePointDeVie(barricade.getDegat());
+                System.out.println("Barricade blesse ennemie");
+                temps = 0;
+            }
+            else
+                temps += 1;
+            if (barricade.getVie() <= 0) {
+                partie.getListePieges().remove(barricade);
+                System.out.println("Barricade détruite");
+                attaque.set(true);
+            }
+        }
+
     }
 
     public double getVitesse(){

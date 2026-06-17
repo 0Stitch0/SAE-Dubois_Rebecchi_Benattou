@@ -4,7 +4,7 @@ import javafx.beans.property.*;
 
 import java.util.ArrayList;
 
-public class Entite {
+public abstract class Entite {
 
     Jeu partie;
     private DoubleProperty xProp; //x =  droite gauche en deplacement
@@ -29,30 +29,7 @@ public class Entite {
         this.attaque = new SimpleBooleanProperty(false);
     }
 
-    // Attaque de l'ennemie (spécifiquement à barricade)
-    public void attaque() {
-         int deplX= 0;
-         int deplY= 0;
 
-        if (piegeCible instanceof BarricadeBois) {
-            BarricadeBois barricade = (BarricadeBois)piegeCible;
-            if (temps == 60){
-                System.out.println("Attaque du chevalier");
-                barricade.pdvPerdus(5);
-                enleviePointDeVie(barricade.getDegat());
-                System.out.println("Barricade blesse ennemie");
-                temps = 0;
-            }
-            else
-                temps += 1;
-            if (barricade.getVie() <= 0) {
-                partie.getListePieges().remove(barricade);
-                System.out.println("Barricade détruite");
-                attaque.set(true);
-            }
-        }
-
-    }
     // l'ennemie perd des points de vie
     public void enleviePointDeVie(int degat){
         vie = vie - degat;
@@ -106,6 +83,7 @@ public class Entite {
         return degats;
     }
 
+    public abstract void attaqueE(ArrayList<Ennemi> ennemiSurCase);
 }
 
 /*

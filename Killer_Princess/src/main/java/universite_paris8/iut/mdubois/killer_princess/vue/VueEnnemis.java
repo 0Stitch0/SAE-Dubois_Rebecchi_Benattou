@@ -184,6 +184,8 @@ public class VueEnnemis {
         conteneurMonstre.setTranslateY(-15);
 
         this.paneEntitee.getChildren().add(conteneurMonstre);
+        monstre.getProperties().put("node_barre", conteneurMonstre);//permet a l'image de l'ennemis de disparaitre
+
     }
 
     public void supprimerEnnemiDeLaMap(Ennemi e, Pane pan) {
@@ -192,7 +194,9 @@ public class VueEnnemis {
 
             if (v != null) {
                 pan.getChildren().remove(v);
+                e.getProperties().remove("node_barre");
             }
+            imagesEnnemies.remove(e);
             System.out.println("Ennemi nettoyé de la carte.");
         }
     }

@@ -19,6 +19,11 @@ public abstract class Tour extends Destructible {
         return false;
     }
 
+//    @Override
+//    public void attaqueE() {
+//
+//    }
+
     public void amelioration(){
         super.amelioration();
         this.setPortee(this.portee+2);

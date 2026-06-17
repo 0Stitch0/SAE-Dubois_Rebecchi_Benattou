@@ -22,6 +22,9 @@ public class FabriqueInstance {
                 return new Magma(x, y, partie);
             case "TRAPPE":
                 return new Trappe(x, y, partie);
+                //cree squelette voir apres les attaque des autres pieges
+//            case "SQUELETTE":
+//                return new Squelette(x, y, partie);
             default:
                 return null;
         }

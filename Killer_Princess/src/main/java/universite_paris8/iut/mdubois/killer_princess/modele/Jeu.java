@@ -36,27 +36,6 @@ public class Jeu {
             return this.listeEnnemis;
         }
 
-
-    public IntegerProperty getOr(){
-        return this.or;
-    }
-
-    public IntegerProperty getVague(){
-        return this.vague;
-    }
-
-    public GestionnaireVagues getGestionnaireVagues() {
-        return this.gestionnaireVagues;
-    }
-
-    public Carte getCarte() {
-        return this.carte;
-    }
-
-    public void setOr(int valeur){
-        this.or.set(valeur);
-    }
-
     //à la mort d'un ennemi
     public void ajouterOr(int valeur){
         if (valeur>0) {
@@ -64,13 +43,6 @@ public class Jeu {
         } else {
             System.out.println("valeur invalide");
         }
-    }
-
-    public Piege getDernierPiegeAjoute() {
-        if (this.listePieges.isEmpty()) {
-            return null;
-        }
-        return this.listePieges.get(this.listePieges.size() - 1);
     }
 
     public void depenserOr(int valeur){
@@ -99,14 +71,7 @@ public class Jeu {
         if (getOr().get() < cout) {
             return false;
         }
-//        Piege nouveauPiege = fabriquePiege.creerInstancePiege(type);
-//        if (nouveauPiege != null) {
-//            nouveauPiege.setX(col);
-//            nouveauPiege.setY(lig);
-//            ajouterPiege(nouveauPiege);
-//            depenserOr(cout);
-//            return true;
-//        }
+
         Piege nouveauPiege = fabriquePiege.creerInstancePiege(type, col * 32.0, lig * 32.0);
         if (nouveauPiege != null) {
             // plus besoin de setX/setY, c'est déjà dans le constructeur !
@@ -116,17 +81,6 @@ public class Jeu {
         }
         return false;
     }
-
-    public Piege getPiegeEn(int ligne, int colonne){
-        int i=0;
-        while(listePieges.size()>i && getXCase(listePieges.get(i))!=ligne && getYCase(listePieges.get(i))!=colonne) {
-            i++;
-        }
-        if(i>=listePieges.size()){
-            return null;
-        }
-        return listePieges.get(i);
-    };
 
     public void ajouterPiege(Piege p){
         listePieges.add(p);
@@ -144,42 +98,63 @@ public class Jeu {
         listeEnnemis.remove(e);
     }*/
 
-
-    //public ArrayList<Piege> getListePieges(){return listePieges;}
-
-    //public ArrayList<Ennemi> getListeEnnemis(){return listeEnnemis;}
-
-    public int getXCase(Piege p) {
-        int tailleTuile = carte.getTailleTuile();
-        int col = (int) (p.getX() / tailleTuile);
-        return col;
-    }
-
-    public int getYCase(Piege p) {
-        int tailleTuile = carte.getTailleTuile();
-        int lig = (int) (p.getY() / tailleTuile);
-        return lig;
-    }
-
     public void mettreAJour() {
+        // 1. Ennemis bougent
         for (int i = 0; i < listeEnnemis.size(); i++) {
             Ennemi e = listeEnnemis.get(i);
-            if(e != null) {
+            if (e != null) {
                 e.mouvementAutoVersObjctif();
-                if (e.estMort()){
-                    supprimerEnnemi(e);
-                    ajouterOr(e.getPrime());
-                    i--;
-                }
             }
         }
-        for (int i = 0; i < listePieges.size(); i++) {
-            Piege p = listePieges.get(i);
-            if (!p.enPlace()) {
-                retirerPiege(p);
+
+        // 2. Pièges attaquent uniquement les ennemis vivants
+        ArrayList<Ennemi> ennemisVivants = new ArrayList<>();
+        for (Ennemi e : listeEnnemis) {
+            if (!e.estMort()) ennemisVivants.add(e);
+        }
+        for (Piege p : listePieges) {
+            p.attaqueE(ennemisVivants);
+        }
+
+        // 3. Suppression des ennemis morts
+        for (int i = 0; i < listeEnnemis.size(); i++) {
+            Ennemi e = listeEnnemis.get(i);
+            if (e.estMort()) {
+                supprimerEnnemi(e);
+                ajouterOr(e.getPrime());
                 i--;
             }
         }
+
+        // 4. Suppression des pièges détruits
+        for (int i = 0; i < listePieges.size(); i++) {
+            if (!listePieges.get(i).enPlace()) {
+                retirerPiege(listePieges.get(i));
+                i--;
+            }
+        }
+//        ArrayList<Ennemi> ennemisList = new ArrayList<>(listeEnnemis);
+//
+//        for (int i = 0; i < listeEnnemis.size(); i++) {
+//            Ennemi e = listeEnnemis.get(i);
+//            if(e != null) {
+//                e.mouvementAutoVersObjctif();
+//                if (e.estMort()){
+//                    supprimerEnnemi(e);
+//                    ajouterOr(e.getPrime());
+//                    i--;
+//                }
+//            }
+//        }
+//
+//        for (int i = 0; i < listePieges.size(); i++) {
+//            Piege p = listePieges.get(i);
+//            p.attaqueE(ennemisList); // ← ajout
+//            if (!p.enPlace()) {
+//                retirerPiege(p);
+//                i--;
+//            }
+//        }
     }
 
     public void passerAVagueSuivante() {
@@ -206,10 +181,6 @@ public class Jeu {
         if (p != null) {
             System.out.println("Piège sélectionné" + " (Niveau " + p.getNiveau() + ")");
         }
-    }
-
-    public Piege getPiegeSelectionne() {
-        return this.piegeSelectionne;
     }
 
     public void deselectionner() {
@@ -245,4 +216,62 @@ public class Jeu {
             retirerPiege(piege);
         }
     }
+
+    public int getXCase(Piege p) {
+        int tailleTuile = carte.getTailleTuile();
+        int col = (int) (p.getX() / tailleTuile);
+        return col;
+    }
+
+    public int getYCase(Piege p) {
+        int tailleTuile = carte.getTailleTuile();
+        int lig = (int) (p.getY() / tailleTuile);
+        return lig;
+    }
+
+    public Piege getPiegeSelectionne() {
+        return this.piegeSelectionne;
+    }
+
+    public Piege getPiegeEn(int ligne, int colonne){
+        int i=0;
+        while(listePieges.size()>i && getXCase(listePieges.get(i))!=ligne && getYCase(listePieges.get(i))!=colonne) {
+            i++;
+        }
+        if(i>=listePieges.size()){
+            return null;
+        }
+        return listePieges.get(i);
+    }
+
+    public Piege getDernierPiegeAjoute() {
+        if (this.listePieges.isEmpty()) {
+            return null;
+        }
+        return this.listePieges.get(this.listePieges.size() - 1);
+    }
+
+    public IntegerProperty getOr(){
+        return this.or;
+    }
+
+    public IntegerProperty getVague(){
+        return this.vague;
+    }
+
+    public GestionnaireVagues getGestionnaireVagues() {
+        return this.gestionnaireVagues;
+    }
+
+    public Carte getCarte() {
+        return this.carte;
+    }
+
+    public void setOr(int valeur){
+        this.or.set(valeur);
+    }
+
+    //public ArrayList<Piege> getListePieges(){return listePieges;}
+
+    //public ArrayList<Ennemi> getListeEnnemis(){return listeEnnemis;}
 }

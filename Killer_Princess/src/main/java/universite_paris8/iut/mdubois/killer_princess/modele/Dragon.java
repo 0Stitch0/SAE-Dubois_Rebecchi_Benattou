@@ -19,6 +19,11 @@ public class Dragon extends Piege {
         return eProche;
     }
 
+    @Override
+    public void attaqueE(ArrayList<Ennemi> ennemiSurCase) {
+
+    }
+
     public void attaque(ArrayList<Ennemi> ennemis){
         Ennemi e = EnnemisLePlusProche(ennemis);
         e.enleverPdv(e.pdvProperty().get()-this.getDegat());
