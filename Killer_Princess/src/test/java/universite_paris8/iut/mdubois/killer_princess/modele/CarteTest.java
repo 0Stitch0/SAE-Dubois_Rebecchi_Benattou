@@ -56,27 +56,25 @@ class CarteTest {
 
     }
 
-    @Test
-    void reconnecte() {
-    }
-
-    @Test
-    void deconnecte() {
-    }
-
-    @Test
-    void estDeconnecte() {
-    }
-
-    @Test
-    void adjacents() {
-    }
-
+    // Pose sur un map que des obstacles et vérifie après chaque qu'il n'y a que des obstacles
     @Test
     void poseObstacles() {
+        carte1.poseObstacles(100);
+        carte2.poseObstacles(100);
+        for (Case caseMap : carte1.getSommets()){
+            assertTrue(carte1.estDeconnecte(caseMap));
+        }
+        for (Case caseMap : carte2.getSommets()){
+            assertTrue(carte2.estDeconnecte(caseMap));
+        }
     }
 
+    // Test si on peut poser des pièges sur une map
     @Test
     void peutPoserPiege() {
+        assertTrue(carte1.peutPoserPiege(3 * 32, 0, "BARRICADE"));
+        assertFalse(carte1.peutPoserPiege(7 * 32, 6 * 32, "BARRICADE"));
+        assertTrue(carte2.peutPoserPiege(2 * 32, 2 * 32, "BARRICADE"));
+        assertFalse(carte2.peutPoserPiege(0, 1 * 32, "BARRICADE"));
     }
 }
