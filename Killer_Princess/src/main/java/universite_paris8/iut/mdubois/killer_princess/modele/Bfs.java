@@ -65,13 +65,9 @@ public class Bfs {
         return chemin;
     }
 
-    public ArrayList<Case> getParcours() {
-        return parcours;
-    }
+    public ArrayList<Case> getParcours() { return parcours; }
 
-    public Map<Case, Case> getPredecesseurs() {
-        return predecesseurs;
-    }
+    public Map<Case, Case> getPredecesseurs() {return predecesseurs;}
 
 
     ///de base mis a jour quand change source suite a clic droit
