@@ -69,7 +69,13 @@ class BfsTest {
         assertNull(bfs.getPredecesseurs().get(source2));
     }
 
+    // Test la réinitialisation du BFS après setG() qui réinitialise une map
     @Test
-    void setG() {
+    void testClear() {
+        Case source = carte1.getCaseAlgo(0, 0);
+        Bfs bfs = new Bfs(carte1, source);
+        bfs.setG(carte1);
+
+        assertFalse(bfs.getParcours().isEmpty());
     }
 }
