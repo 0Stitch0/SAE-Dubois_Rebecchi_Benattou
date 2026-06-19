@@ -35,14 +35,25 @@ class CarteTest {
     // test si les obstacles sont reconnus sur les 2 maps
     @Test
     void estObstacle() {
-        assertTrue(carte1.estObstacle(0, 0, 32, 32));
-        assertTrue(carte2.estObstacle(0, 0, 32, 32));
-        assertFalse(carte1.estObstacle(0, 0, 32, 32));
-        assertFalse(carte2.estObstacle(0, 0, 32, 32));
+        assertTrue(carte1.estObstacle(7 * 32, 6 * 32, 32, 32));
+        assertFalse(carte1.estObstacle(3 * 32, 0, 32, 32));
+        assertTrue(carte2.estObstacle(0, 1 * 32, 32, 32));
+        assertFalse(carte2.estObstacle(0, 2 * 32, 32, 32));
     }
 
+    // Test si on peut trouver une tuile selon son indice et si ça renvoit nul si l'indice n'existe pas dans une map
     @Test
     void trouverTuile() {
+        Case caseExistanteMap1 = carte1.trouverTuile(10);
+        Case caseInexistanteMap1 = carte1.trouverTuile(99);
+        Case caseExistanteMap2 = carte2.trouverTuile(21);
+        Case caseInexistanteMap2 = carte2.trouverTuile(99);
+
+        assertNotNull(caseExistanteMap1);
+        assertNotNull(caseExistanteMap2);
+        assertNull(caseInexistanteMap1);
+        assertNull(caseInexistanteMap2);
+
     }
 
     @Test
@@ -63,50 +74,6 @@ class CarteTest {
 
     @Test
     void poseObstacles() {
-    }
-
-    @Test
-    void getSommets() {
-    }
-
-    @Test
-    void getCaseAlgo() {
-    }
-
-    @Test
-    void getCaseBrute() {
-    }
-
-    @Test
-    void testToString() {
-    }
-
-    @Test
-    void getCarte() {
-    }
-
-    @Test
-    void getTailleTuile() {
-    }
-
-    @Test
-    void getColonne() {
-    }
-
-    @Test
-    void getLigne() {
-    }
-
-    @Test
-    void getListHitBox() {
-    }
-
-    @Test
-    void getListPiegeHitBox() {
-    }
-
-    @Test
-    void getCase() {
     }
 
     @Test
