@@ -39,7 +39,7 @@ class BfsTest {
         Case cible2 = carte2.getCaseAlgo(2, 2);
 
         Bfs bfs2 = new Bfs(carte2, source2);
-        ArrayList<Case> chemin2 = bfs.cheminVersSource(cible);
+        ArrayList<Case> chemin2 = bfs.cheminVersSource(cible2);
 
         assertEquals(cible2, chemin2.get(0));
         assertEquals(source2, chemin2.get(chemin2.size() - 1));
@@ -60,12 +60,12 @@ class BfsTest {
 
         // Map 2
 
-        Case source2 = carte1.getCaseAlgo(0, 0);
-        Bfs bfs2 = new Bfs(carte1, source);
-        Case caseMap2= bfs.getParcours().get(1);
+        Case source2 = carte2.getCaseAlgo(0, 0);
+        Bfs bfs2 = new Bfs(carte2, source2);
+        Case caseMap2= bfs2.getParcours().get(1);
 
-        assertNull(bfs.getPredecesseurs().get(source2), "Impossibilté pour une source d'avoir un prédécesseur, carte2");
-        assertNotNull(bfs.getPredecesseurs().get(caseMap2), "test prédécesseur d'une case lambda, carte2");
+        assertNull(bfs2.getPredecesseurs().get(source2), "Impossibilté pour une source d'avoir un prédécesseur, carte2");
+        assertNotNull(bfs2.getPredecesseurs().get(caseMap2), "test prédécesseur d'une case lambda, carte2");
     }
 
     // Test si on mettre un source. Test avec getPredecesseur car seule une source n'a pas de parent.
@@ -81,11 +81,11 @@ class BfsTest {
 
         // Map 2
         Case source3 = carte1.getCaseAlgo(0, 0);
-        Bfs bfs2 = new Bfs(carte1, source1);
+        Bfs bfs2 = new Bfs(carte1, source3);
         Case source4 = carte1.getCaseAlgo(0, 1);
-        bfs.setSource(source2);
+        bfs2.setSource(source4);
 
-        assertNull(bfs.getPredecesseurs().get(source4));
+        assertNull(bfs2.getPredecesseurs().get(source4));
     }
 
     // Test si la réinitialisation du BFS marche et si le parcours se refait après setG()
